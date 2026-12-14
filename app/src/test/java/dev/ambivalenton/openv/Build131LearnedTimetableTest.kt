@@ -221,19 +221,14 @@ class Build131LearnedTimetableTest {
 
     /** The shared board and widget: without a live answer and without a shipped timetable for the station. */
     @Test fun theBoardFallsBackToTheRememberedTimetable() = runBlocking {
-        val learned = LearnedTimetable(app)
-        val today = LocalDate.now(transitZone)
-        val kind = serviceDay(today)
-        // Two earlier days of today's kind within this timetable period, seen just now.
-        val earlier = generateSequence(today.minusDays(1)) { it.minusDays(1) }
-            .filter { serviceDay(it) == kind && timetablePeriod(it) == timetablePeriod(today) }.take(2).toList()
-        if (earlier.size < 2) return@runBlocking // just after the annual change there is nothing to learn from yet
-        val now = System.currentTimeMillis()
-        val minute = java.time.Instant.ofEpochMilli(now).atZone(transitZone).let { it.hour * 60 + it.minute }
-        earlier.forEach { day ->
-            val planned = day.atStartOfDay(transitZone).plusMinutes(((minute + 10) % 1440).toLong()).toInstant().toEpochMilli()
-            learned.observeDepartures(herne, listOf(row("a", "S2", LineType.SUBURBAN, "Dortmund Hbf", planned)))
+        // First three weekdays after the annual change. Never search backwards for
+        // earlier weekdays that cannot exist at the beginning of a timetable period.
+        val learned = timetable()
+        for (day in listOf("2026-12-14", "2026-12-15")) {
+            clock = t(day, "08:00")
+            learned.observeDepartures(herne, listOf(row("a", "S2", LineType.SUBURBAN, "Dortmund Hbf", t(day, "08:10"))))
         }
+        clock = t("2026-12-16", "08:00")
         val locations = (app as OpenVApp).locations
         locations.addBoardStop(herne); locations.selectBoardStop(herne)
         val offline = object : TransitRepository {
@@ -244,8 +239,7 @@ class Build131LearnedTimetableTest {
             override suspend fun journeyPage(query: JourneyQuery, cursor: String?) = error("Unused")
             override suspend fun refresh(trip: Trip) = trip
         }
-        if (minute + 10 >= 1440) return@runBlocking
-        DepartureBoardRepository(locations, { offline }, { false }, RegionalTimetable(app), learned).refresh(force = true, now = now)
+        DepartureBoardRepository(locations, { offline }, { false }, RegionalTimetable(app), learned).refresh(force = true, now = clock)
         val board = locations.state.first().departureBoard
         assertTrue(board.scheduled && board.learned)
         assertEquals(listOf("S2"), board.departures.map { it.lineName })
