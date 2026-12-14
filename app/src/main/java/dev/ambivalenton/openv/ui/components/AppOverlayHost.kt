@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -150,7 +152,7 @@ private const val DIALOG_FROST_PANE=.9f
             // the colour scheme of the call site).
             FrostedDialogGlass(frosted) {
             CompositionLocalProvider(LocalTutorialSurfaceActive provides (state.entries.lastOrNull()?.owner===owner)) {
-                Box((if(currentProperties.usePlatformDefaultWidth) Modifier.fillMaxWidth(.92f).widthIn(max=560.dp) else Modifier)
+                Box((if(currentProperties.usePlatformDefaultWidth) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)).padding(horizontal=10.dp).widthIn(max=560.dp).fillMaxWidth() else Modifier)
                     .pointerInput(Unit) {awaitPointerEventScope {while(true) awaitPointerEvent()}},contentAlignment=Alignment.Center) {
                     currentContent()
                 }
@@ -200,7 +202,7 @@ private const val DIALOG_FROST_PANE=.9f
     val glass=dialogGlass(containerColor)
     AppDialog(onDismissRequest,DialogProperties(usePlatformDefaultWidth=false),scrimVisibility=sheet::scrimVisibility) {
         BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned(sheet::measureContainer),contentAlignment=Alignment.BottomCenter) {
-            Surface(modifier.fillMaxWidth().heightIn(max=maxHeight*.96f).onSizeChanged {sheet.sheetHeight=it.height.toFloat()}
+            Surface(Modifier.widthIn(max=720.dp).then(modifier).fillMaxWidth().heightIn(max=maxHeight*.96f).onSizeChanged {sheet.sheetHeight=it.height.toFloat()}
                 .graphicsLayer {translationY=sheet.offset;alpha=if(sheet.closed) 0f else 1f}
                 .nestedScroll(nested),shape=shape,color=glass,
                 contentColor=contentColor,tonalElevation=tonalElevation) {
@@ -299,12 +301,26 @@ internal const val HOSTED_SHEET_REOPEN_MILLIS=400L
     val glass=dialogGlass(containerColor)
     AppDialog(onDismissRequest,properties) {
         Surface(modifier,shape=shape,color=glass,tonalElevation=tonalElevation) {
-            Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
-                icon?.invoke()
-                title?.let {ProvideTextStyle(MaterialTheme.typography.headlineSmall,it)}
-                text?.let {ProvideTextStyle(MaterialTheme.typography.bodyMedium,it)}
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
-                    dismissButton?.invoke();confirmButton()
+            // Reserve the action row first, even if the body contains its own scrollable list.
+            val compact = LocalWindowLayout.current.short
+            Column(Modifier.padding(if (compact) 12.dp else 20.dp),
+                verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)) {
+                BoxWithConstraints(Modifier.weight(1f, fill = false)) {
+                    val limit = maxHeight
+                    Column(Modifier.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        icon?.invoke()
+                        title?.let { ProvideTextStyle(MaterialTheme.typography.headlineSmall, it) }
+                        text?.let { body ->
+                            Box(Modifier.heightIn(max = limit)) {
+                                ProvideTextStyle(MaterialTheme.typography.bodyMedium, body)
+                            }
+                        }
+                    }
+                }
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    dismissButton?.invoke()
+                    confirmButton()
                 }
             }
         }
@@ -321,9 +337,26 @@ internal const val HOSTED_SHEET_REOPEN_MILLIS=400L
     val glass=dialogGlass(MaterialTheme.colorScheme.surfaceContainerHigh)
     AppDialog(onDismissRequest) {
         Surface(modifier,shape=MaterialTheme.shapes.extraLarge,color=glass) {
-            Column {content();Row(Modifier.fillMaxWidth().padding(12.dp),horizontalArrangement=Arrangement.End) {
-                dismissButton?.invoke();confirmButton()
-            }}
+            Column {
+                BoxWithConstraints(Modifier.weight(1f, fill = false).fillMaxWidth()) {
+                    // Material's month uses seven fixed day cells. A narrow window otherwise
+                    // clips Sunday. Keep system font scaling and full-size dialog actions.
+                    val density = LocalDensity.current
+                    val factor = (maxWidth / 360.dp).coerceIn(.1f, 1f)
+                    val calendarDensity = remember(density, factor) {
+                        if (factor == 1f) density
+                        else androidx.compose.ui.unit.Density(density.density * factor, density.fontScale)
+                    }
+                    CompositionLocalProvider(LocalDensity provides calendarDensity) {
+                        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), content = content)
+                    }
+                }
+                FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.End) {
+                    dismissButton?.invoke()
+                    confirmButton()
+                }
+            }
         }
     }
 }

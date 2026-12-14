@@ -1,0 +1,4 @@
+• The layout gently adapts as you rotate or resize the window. Navigation moves to the side in wide or short landscape windows.
+• On large screens, see search and your network plan together, or compare the chart with a selected journey’s timeline.
+• Date and journey comparison actions stay within reach on short screens.
+• The editor remembers which favourite you were editing when Android recreates the screen.

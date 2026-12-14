@@ -20,6 +20,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import dev.ambivalenton.openv.ui.components.ReadingPane
 import androidx.compose.material3.*
 import dev.ambivalenton.openv.ui.components.AppText as Text
 import androidx.compose.runtime.*
@@ -170,6 +171,10 @@ fun OverviewScreen(
     val overviewStorySeen=remember {mutableMapOf<String,String>()}
     val firstReadyIndex=ui.entries.indexOfFirst {it.trip!=null}
     val pageDensity = androidx.compose.ui.platform.LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val pairs = maxWidth >= 820.dp && ui.entries.size > 1 && settings.shownView != OverviewView.SCREEN &&
+        pinnedState?.session == null && pageDensity.fontScale < 1.6f
+    ReadingPane(if (pairs) 1320.dp else 740.dp) {
     JourneyPullRefresh(ui.loading,onRefresh,enabled=isActive) {
     LazyColumn(
         Modifier.fillMaxSize().testTag("overview-content").onSizeChanged { size ->
@@ -239,7 +244,18 @@ fun OverviewScreen(
             return
         }
         val storySeen = overviewStorySeen
-        itemsIndexed(ui.entries, key = { index, _ -> rowKeys[index] }) { index, entry ->
+        val columns = if (pairs) 2 else 1
+        items(count = (ui.entries.size + columns - 1) / columns, key = { rowKeys[it * columns] }) { row ->
+            Row(Modifier.fillMaxWidth().then(if (calm) Modifier else Modifier.animateItem(
+                fadeInSpec = tween(220), placementSpec = androidx.compose.animation.core.spring(
+                    dampingRatio = .86f, stiffness = 380f,
+                    visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
+                fadeOutSpec = tween(160))), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            repeat(columns) { col ->
+                val index = row * columns + col
+                if (index >= ui.entries.size) { Spacer(Modifier.weight(1f)); return@repeat }
+                val entry = ui.entries[index]
+                key(rowKeys[index]) {
             val trip = remember(entry.trip,walkingSettings.ignoreWalking,walkingSettings.walkingSpeed) {entry.trip?.let {if(walkingSettings.ignoreWalking)assembleTimeline(it,walkingSettings).trip else it}}
             // Build 158: a connection from the saved overview stays dimmed until a live answer confirms it.
             val settled = entry.confirmed || entry.trip == null
@@ -247,10 +263,7 @@ fun OverviewScreen(
                 if (calm) androidx.compose.animation.core.snap() else tween(if (settled) 420 else 0), label = "overview-confirmed")
             val savedState = tr("Gespeicherter Stand, wird aktualisiert")
             Column(
-                (if (calm) Modifier else Modifier.animateItem(fadeInSpec = tween(220),
-                    placementSpec = androidx.compose.animation.core.spring(dampingRatio = .86f, stiffness = 380f,
-                        visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
-                    fadeOutSpec = tween(160)))
+                Modifier.weight(1f)
                     .then(followWave)
                     .graphicsLayer { alpha = dim }
                     .then(if (settled) Modifier else Modifier.semantics { stateDescription = savedState }),
@@ -363,6 +376,9 @@ fun OverviewScreen(
             }
         }
         }
+        }
+        }
+        }
         // Build 136: the overview's two blocks in the order of the "App-Baukasten".
         if (!journeysFirst) headerBlock()
         ui.error?.let { error ->
@@ -379,6 +395,8 @@ fun OverviewScreen(
         if (showJourneys) journeysBlock()
         if (journeysFirst) headerBlock()
         if (!showJourneys && !headerInLayout && ui.entries.isNotEmpty()) item(key = "overview-empty-layout") { EmptyPageHint() }
+    }
+    }
     }
     }
 }

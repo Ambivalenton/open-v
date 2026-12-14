@@ -65,6 +65,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -184,6 +185,7 @@ fun NetworkPlan(
     pinnedState: PinnedJourneyState? = null,
     /** Build 104: the edit bar's delete zone, shared while a favourite is moved. */
     deleteZone: NetworkDeleteZone? = null,
+    maxSide: Dp = 420.dp,
 ) {
     val scheme = MaterialTheme.colorScheme
     // Where the plan lies on screen: the finger's position is compared with the delete zone above it.
@@ -302,7 +304,7 @@ fun NetworkPlan(
     // Build 115: wordless hints in the first hours of use; each ends the first time its gesture is used.
     val hintState = dev.ambivalenton.openv.ui.hints.LocalGestureHints.current
     BoxWithConstraints(modifier.fillMaxWidth().testTag("network-plan"), contentAlignment = Alignment.TopCenter) {
-        val side = minOf(maxWidth, 420.dp)
+        val side = minOf(maxWidth, maxSide)
         val sidePx = with(density) { side.toPx() }
         val panel = dev.ambivalenton.openv.ui.theme.appCorner(28.dp)
         val panelPad = 6.dp

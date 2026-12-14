@@ -70,6 +70,7 @@ fun JourneyDetailsSheet(
     unavailable:Map<String,TripImpossibility> = emptyMap(),
     onSearchOther:(()->Unit)?=null,
     timetableSource:String?=null,
+    embedded:Boolean=false,
 ) {
     if (trips.isEmpty()) return
     val handOff = rememberJourneyHandOff()
@@ -86,7 +87,7 @@ fun JourneyDetailsSheet(
     var headerHeight by remember {mutableStateOf(64.dp)}
     val quiet=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current.reduceMotion
     val density=LocalDensity.current
-    DirectModalSheet({dismissOwner()},scrollTarget,"journey-details-sheet",gesturesEnabled=!guideBlocking && waypointTarget==null,headerHeight=headerHeight) {motion,requestDismiss->
+    DirectModalSheet({dismissOwner()},scrollTarget,"journey-details-sheet",gesturesEnabled=!guideBlocking && waypointTarget==null,headerHeight=headerHeight,embedded=embedded) {motion,requestDismiss->
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
         FirstUseTutorialHost(tutorialPath,
             Modifier.fillMaxSize().testTag("timeline-tutorial-host"),modal=true) {
@@ -94,14 +95,16 @@ fun JourneyDetailsSheet(
             transitionSpec={if(quiet) (EnterTransition.None togetherWith ExitTransition.None) else fadeIn(tween(JOURNEY_TRANSITION_MILLIS)) togetherWith fadeOut(tween(JOURNEY_TRANSITION_MILLIS))}) { listVisible ->
         if (listVisible) {
             Column(Modifier.fillMaxSize()) {
-                TopAppBar(title = { FittedText(tr("Verbindungen")) },windowInsets=WindowInsets(0,0,0,0),
+                TopAppBar(title = { FittedText(tr("Verbindungen")) }, actions = {
+                    if (embedded) IconButton(requestDismiss) { AppIcon(R.drawable.ic_close,tr("Details schließen")) }
+                },windowInsets=WindowInsets(0,0,0,0),
                     modifier=Modifier.onSizeChanged {headerHeight=with(density) {it.height.toDp()}})
                 TransitSourceAttribution(Modifier.padding(horizontal=16.dp),compact=true)
                 val listScroll=rememberLazyListState()
                 val listTarget=rememberJourneyScrollTarget(listScroll)
                 SideEffect {if(isListViewVisible) scrollTarget=listTarget}
                 LazyColumn(
-                    state=listScroll,userScrollEnabled=false,
+                    state=listScroll,userScrollEnabled=embedded,
                     modifier=Modifier.weight(1f).testTag("connection-list").semantics {scrollBy {_,y->
                         motion.cancelContentFling();listScroll.dispatchRawDelta(y);true
                     }},
@@ -122,9 +125,13 @@ fun JourneyDetailsSheet(
                     initialPage = trips.indexOfFirst { it.id == selectedId }.coerceAtLeast(0),
                     pageCount = { trips.size },
                 )
-            LaunchedEffect(detailPager, trips.map { it.id }) {
+            // The adjacent chart can select a different connection while this pager is visible.
+            LaunchedEffect(detailPager, trips.map { it.id }, selectedId) {
+                val target = trips.indexOfFirst { it.id == selectedId }
+                if (embedded && target >= 0 && detailPager.settledPage != target)
+                    detailPager.scrollToPage(target)
                 snapshotFlow { detailPager.settledPage }
-                    .collect { page -> if (!motion.closing) trips.getOrNull(page)?.let { onSelected(it.id) } }
+                    .collect { page -> if (!motion.closing) trips.getOrNull(page)?.takeIf { it.id != selectedId }?.let { onSelected(it.id) } }
             }
             val pageKeys=uniqueRenderKeys(trips.map {pageIdentities[it.id] ?: it.id})
             HorizontalPager(
@@ -175,7 +182,7 @@ fun JourneyDetailsSheet(
                     Column(
                         Modifier.fillMaxSize()
                             .testTag("journey-details-scroll-${trip.id}")
-                            .verticalScroll(detailsScroll,enabled=false,overscrollEffect=null)
+                            .verticalScroll(detailsScroll,enabled=embedded,overscrollEffect=null)
                             .semantics {
                                 verticalScrollAxisRange=ScrollAxisRange({detailsScroll.value.toFloat()},{detailsScroll.maxValue.toFloat()})
                                 scrollBy {_,y->motion.cancelContentFling();detailsScroll.dispatchRawDelta(y);true}

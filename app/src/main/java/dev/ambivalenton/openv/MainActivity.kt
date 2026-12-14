@@ -166,6 +166,8 @@ class MainActivity : ComponentActivity() {
         },250)
         nonce = savedInstanceState?.getLong("link_nonce") ?: SystemClock.elapsedRealtimeNanos()
         commands.value = parseLink(intent, nonce)
+        val multiWindow = mutableStateOf(isInMultiWindowMode)
+        addOnMultiWindowModeChangedListener { multiWindow.value = it.isInMultiWindowMode }
         setContent {
             val app = application as OpenVApp
             val vm: AppViewModel =
@@ -222,7 +224,14 @@ class MainActivity : ComponentActivity() {
                     LocalFavoritePlaces provides ui.store.favorites,
                     LocalWaypointRoutingGateway provides remember(vm) {WaypointRoutingGateway(vm::routeWaypoints)},
                     LocalWalkingNavigationOrigin provides ui.store.routingPosition()
-                ) {OpenVNavigation(ui, vm, overview, overviewVm, command, app)}
+                ) {
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        val layout = windowLayout(maxWidth, maxHeight, multiWindow.value)
+                        CompositionLocalProvider(LocalWindowLayout provides layout) {
+                            OpenVNavigation(ui, vm, overview, overviewVm, command, app)
+                        }
+                    }
+                }
             }
             }
         }
@@ -1011,16 +1020,19 @@ private fun OpenVNavigation(
     // Build 137: the overview hidden in the "App-Baukasten" – the pinned journey has no page; it rests on the pill.
     val dockedCard=!singlePage && HomeTab.OVERVIEW !in homeTabs && !needsIntroduction && hasPinnedSession && !isPinned
     // Build 107: while the plan is edited its page keeps the pill's room, so the plan does not move.
+    val layout = LocalWindowLayout.current
+    val rail = layout.rail && !dockedCard && !singlePage
+    val sideSpace = if (rail && (pillShown || planEditingHere)) SidePillWidth else 0.dp
     val bottomClear=pillShown || hoverCard || (navVisible && planEditingHere)
     val navDensity=LocalDensity.current
     var navHeight by remember {mutableStateOf(88.dp)}
     // Without the pill, content still keeps clear of the system's gesture bar.
     val systemBottom=WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val clearance=if(bottomClear) navHeight else if(navVisible) systemBottom+8.dp else 0.dp
+    val clearance=if(bottomClear && !rail) navHeight else if(navVisible) systemBottom+8.dp else 0.dp
     // Build 124: sheets and dialogs only keep clear of a pill that is really there. While the plan is edited the
     // page keeps the pill's room (so the plan does not move), but a sheet opened from the edit bar (favourite
     // settings) used to end above that empty room – a wide dark band at the bottom.
-    val modalClearance=if(pillShown || hoverCard) navHeight else if(navVisible) systemBottom+8.dp else 0.dp
+    val modalClearance=if((pillShown || hoverCard) && !rail) navHeight else if(navVisible) systemBottom+8.dp else 0.dp
     // 0 = the pill in place, 1 = below the screen edge. Out with a short lift and a drop, back in with a spring.
     val pillOffset=remember {androidx.compose.animation.core.Animatable(if(pillShown) 0f else 1f)}
     LaunchedEffect(pillShown,navVisible,quiet) {
@@ -1055,7 +1067,7 @@ private fun OpenVNavigation(
         dev.ambivalenton.openv.ui.components.LocalWaveImprint provides waveImprint,
         dev.ambivalenton.openv.ui.components.LocalLiquidStage provides liquidStage,
         dev.ambivalenton.openv.ui.theme.LocalFrostSource provides frost) {
-    Box(Modifier.fillMaxSize().appThemeBackground().imePadding().testTag("floating-navigation-root")) {
+    Box(Modifier.fillMaxSize().appThemeBackground().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).imePadding().testTag("floating-navigation-root")) {
     AppOverlayHost(overlays,Modifier.fillMaxSize().frostPagesCapture(frost.takeIf {frostChrome}),modalBottomPadding=modalClearance,
         foreground={
             SnackbarHost(snackbar,Modifier.align(Alignment.BottomCenter).padding(bottom=clearance+8.dp)) {data->
@@ -1065,7 +1077,7 @@ private fun OpenVNavigation(
     FirstUseTutorialHost(tutorialPath,Modifier.fillMaxSize()) {
     Scaffold(
         contentWindowInsets=WindowInsets(0,0,0,0),
-        modifier=Modifier.appThemeBackground(capture=true, motifPageCenter=motifPageCenter),
+        modifier=Modifier.padding(start=sideSpace).appThemeBackground(capture=true, motifPageCenter=motifPageCenter),
         containerColor=androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             if(route=="settings") SettingsAppBar(settingsNavigation,{nav.popBackStack()},{enabled->vm.settings {it.withQuietMode(enabled)}},personalThemeUi,
@@ -1126,7 +1138,7 @@ private fun OpenVNavigation(
             if(titleBottom<0f) 16.dp else ((padding.calculateTopPadding().toPx()-titleBottom)/density).coerceIn(4f,40f).dp
         }
         CompositionLocalProvider(dev.ambivalenton.openv.ui.components.LocalScreenTitleGap provides titleGap) {
-        Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
+        Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().windowMotion()) {
                 NavHost(
                     nav,
                     startDestination = "search",
@@ -1309,10 +1321,15 @@ private fun OpenVNavigation(
     }
     }
     }
-    if(navVisible && !(pillGone && !pillShown)) Box(Modifier.align(Alignment.BottomCenter).onSizeChanged {navHeight=with(navDensity) {it.height.toDp()}}
+    if(navVisible && !(pillGone && !pillShown) && !(rail && overlays.visibleCount > 0)) Box(
+        Modifier.align(if (rail) Alignment.CenterStart else Alignment.BottomCenter)
+        .then(if (rail) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical))
+            else Modifier.widthIn(max = 620.dp).onSizeChanged {navHeight=with(navDensity) {it.height.toDp()}})
+        .windowMotion(if (rail) -1f else 0f)
         .graphicsLayer {
             val out=pillOffset.value
-            translationY=out*(size.height+16.dp.toPx())
+            if (rail) translationX = -out * (size.width + 16.dp.toPx())
+            else translationY=out*(size.height+16.dp.toPx())
             // A little jelly: slimmer and taller while it flies, wider and flatter where the spring dips below its place.
             val swing=(-out).coerceIn(-.12f,.12f)
             transformOrigin=androidx.compose.ui.graphics.TransformOrigin(.5f,1f)
@@ -1343,19 +1360,22 @@ private fun OpenVNavigation(
                 onRemove={removingPinnedId=pinned.session?.id},docked=true,modifier=Modifier.testTag("pinned-docked-card"))
             }
         }
-        ExpressivePillNavigationTo(homePager,homeTabs.map {tab->when(tab) {
+        val destinations = homeTabs.map {tab->when(tab) {
             HomeTab.OVERVIEW->if(underWay) PillDestination(tr("Unterwegs"),R.drawable.ic_navigation) else PillDestination(tr("Übersicht"),R.drawable.ic_overview)
             HomeTab.SEARCH->PillDestination(tr("Suchen"),if(route=="results" && !ui.trips.value.isNullOrEmpty() && !ui.isListViewVisible && ui.selectedTripId==null) R.drawable.ic_dashboard else R.drawable.ic_search)
             HomeTab.DEPARTURES->PillDestination(tr("Abfahrten"),R.drawable.ic_train)
         }}.mapIndexed {index,tab->
                 tab.copy(timeline=(isPinned || overviewPreview!=null || ui.selectedTripId!=null) &&
                     index==(if(route=="results") searchPage ?: -1 else homePager.currentPage))
-            },if(route=="results") searchPage else null,tabTarget,::selectHomeTab)
+            }
+        val overridePage = if(route=="results") searchPage else null
+        if (rail) SidePill(destinations, (tabTarget ?: overridePage ?: homePager.currentPage).coerceIn(destinations.indices), ::selectHomeTab)
+        else ExpressivePillNavigationTo(homePager,destinations,overridePage,tabTarget,::selectHomeTab)
         }
         }
         }
     }
-    androidx.compose.animation.AnimatedVisibility(hoverCard,Modifier.align(Alignment.BottomCenter),
+    androidx.compose.animation.AnimatedVisibility(hoverCard,Modifier.align(Alignment.BottomCenter).widthIn(max=640.dp),
         enter=if(quiet) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.slideInVertically(
             androidx.compose.animation.core.spring(dampingRatio=.72f,stiffness=420f)) {it}+androidx.compose.animation.fadeIn(),
         exit=if(quiet) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.slideOutVertically {it}+androidx.compose.animation.fadeOut()) {

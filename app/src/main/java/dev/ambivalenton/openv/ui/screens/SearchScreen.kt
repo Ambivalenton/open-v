@@ -183,14 +183,17 @@ fun SearchScreen(
     var screenOrigin by remember { mutableStateOf(Offset.Zero) }
     var controlsHeight by remember { mutableIntStateOf(0) }
     androidx.activity.compose.BackHandler(originOpen) { originOpen = false }
-    var edit by remember { mutableStateOf<Favorite?>(null) }
+    var editingId by rememberSaveable { mutableStateOf<String?>(null) }
+    val edit = ui.store.favorites.firstOrNull { it.id == editingId }
     var editing by rememberSaveable {mutableStateOf(false)}
     val reportEditing by rememberUpdatedState(onPlanEditing)
     DisposableEffect(editing) { reportEditing(editing); onDispose { reportEditing(false) } }
     var edgeMenu by rememberSaveable {mutableStateOf<String?>(null)}
     var connectFrom by rememberSaveable {mutableStateOf<String?>(null)}
     var trayPick by rememberSaveable {mutableStateOf<String?>(null)}
-    var addAt by remember {mutableStateOf<GridPoint?>(null)}
+    val pointSaver = remember { androidx.compose.runtime.saveable.Saver<GridPoint?, IntArray>(
+        save = { point -> point?.let { intArrayOf(it.x, it.y) } }, restore = { GridPoint(it[0], it[1]) }) }
+    var addAt by rememberSaveable(stateSaver = pointSaver) { mutableStateOf<GridPoint?>(null) }
     var removedEdge by remember {mutableStateOf<Pair<NetworkEdge,Int>?>(null)}
     // Build 104: the delete zone of the edit bar, shared with the plan while a favourite is moved.
     val deleteZone = remember { dev.ambivalenton.openv.ui.network.NetworkDeleteZone() }
@@ -203,7 +206,7 @@ fun SearchScreen(
     LaunchedEffect(removedEdge) {if(removedEdge!=null){kotlinx.coroutines.delay(dev.ambivalenton.openv.ui.network.recommendedUndoMillis(undoContext));removedEdge=null}}
     var add by rememberSaveable { mutableStateOf(false) }
     var addLocation by rememberSaveable(stateSaver=locationSaver) {mutableStateOf<Location?>(null)}
-    LaunchedEffect(addFavorite) { if (addFavorite > 0) { addAt = null; edit = null; addLocation = null; add = true } }
+    LaunchedEffect(addFavorite) { if (addFavorite > 0) { addAt = null; editingId = null; addLocation = null; add = true } }
     var revealSerial by rememberSaveable {mutableIntStateOf(0)}
     var revealedSerial by rememberSaveable {mutableIntStateOf(0)}
     var actionMounted by remember {mutableStateOf(false)}
@@ -521,6 +524,9 @@ fun SearchScreen(
             }
         }) {
     val viewport = maxHeight
+    val split = maxWidth >= 740.dp && !planner && PageBlock.SEARCH_ROUTE in searchBlocks &&
+        PageBlock.SEARCH_FAVORITES in searchBlocks
+    val favoritesGrid = rememberLazyListState()
     val density = LocalDensity.current
     val placement = searchActionPlacement(viewport, navigation, with(density) { controlsHeight.toDp() },
         minimumMap = if (planner) 280.dp else 0.dp)
@@ -552,15 +558,7 @@ fun SearchScreen(
                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
-    LazyColumn(
-        Modifier.fillMaxSize().nestedScroll(pullStart.connection).graphicsLayer { translationY = pullStart.offset }
-            .testTag("search-list"),
-        state=grid,
-        // Build 134: in the planner the page ends above its floating search button.
-        contentPadding = PaddingValues(start=20.dp,end=20.dp,top=8.dp,
-            bottom=8.dp+navigation+(if (planner) dev.ambivalenton.openv.ui.components.searchButtonHeight() + PlannerButtonAbovePill + 12.dp else 0.dp)),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
+    fun androidx.compose.foundation.lazy.LazyListScope.searchItems(blocks: List<PageBlock>) {
         fun routeBlock() {
         item(key = "search-controls") {
             // Below the controls lies the search area (map and button). Its height grows and shrinks
@@ -601,7 +599,7 @@ fun SearchScreen(
                         if(it?.routable==true){mapAnchor=it;revealSerial++}},
                     modifier=fieldModifier.graphicsLayer { alpha = if (swapGhosts != null) swapFieldReveal(swapProgress) else 1f }
                         .onGloballyPositioned {val b=it.boundsInRoot();destinationEdge=Offset(b.center.x,b.bottom);destinationBounds=b.translate(-screenOrigin)},
-                    onSuggestionLongClick={addLocation=it;edit=null;add=true},
+                    onSuggestionLongClick={addLocation=it;editingId=null;add=true},
                     expressive = true,
                     onTextChange = { destinationText = it },
                     focusRequester = destinationFocus,
@@ -633,7 +631,7 @@ fun SearchScreen(
                             PlaceSearchField(label, slot.entry.place, providerKey, vm::findLocations,
                                 { picked -> setPlannerRoute(plannerWithPlace(plannerRoute, slot.entry.id, picked)) },
                                 modifier = m.then(roleModifier), expressive = true,
-                                onSuggestionLongClick = { addLocation = it; edit = null; add = true },
+                                onSuggestionLongClick = { addLocation = it; editingId = null; add = true },
                                 onFocusChange = slot.onFocusChange,
                                 onTextChange = { if (slot.role == PlannerRole.DESTINATION) destinationText = it },
                                 focusRequester = slot.focusRequester,
@@ -783,7 +781,7 @@ fun SearchScreen(
                     dev.ambivalenton.openv.ui.network.NetworkEditBar(editing,
                         onEdit = { editing = true },
                         onSettings = { manage = true },
-                        onAdd = { addAt = null; edit = null; addLocation = null; add = true },
+                        onAdd = { addAt = null; editingId = null; addLocation = null; add = true },
                         onDone = { editing = false; trayPick = null },
                         modifier = Modifier.fillMaxWidth(),
                         deleteZone = deleteZone)
@@ -824,7 +822,7 @@ fun SearchScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 dev.ambivalenton.openv.ui.network.NetworkPlan(ui.store, now, editing, anchorNodeId, countdown, trayPick,
                     dev.ambivalenton.openv.ui.network.NetworkPlanActions(
-                        onNodeTap = { id -> if (editing) edit = ui.store.favorites.firstOrNull { it.id == id } else favoriteSearch(id, selectedTime ?: System.currentTimeMillis(), mode) },
+                        onNodeTap = { id -> if (editing) editingId = id else favoriteSearch(id, selectedTime ?: System.currentTimeMillis(), mode) },
                         // Einstellungen → Favoriten → "Favorit im Netzplan gedrückt halten".
                         onNodeHold = { id ->
                             when (settings.holdAction) {
@@ -840,7 +838,7 @@ fun SearchScreen(
                         onEdgeMenu = { id -> edgeMenu = id },
                         onMove = { id, point -> vm.moveNode(id, point); if (trayPick == id) trayPick = null },
                         onConnect = { a, b -> vm.connectNodes(a, b) },
-                        onFreePoint = { point -> addAt = point; edit = null; addLocation = null; add = true },
+                        onFreePoint = { point -> addAt = point; editingId = null; addLocation = null; add = true },
                         onToTray = { id -> vm.nodeToTray(id) },
                         onConnectRequest = { id -> connectFrom = id },
                         onAmbiguousTap = { nodes, lines -> targetChoice = nodes to lines },
@@ -848,7 +846,9 @@ fun SearchScreen(
                         onDelete = { id -> vm.deleteFavoriteWithUndo(id)?.let(onFavoriteRemoved) },
                         // Build 119: a held line bursts and is removed; "Rückgängig" below the plan brings it back.
                         onEdgeDelete = { id -> removedEdge = vm.removeEdge(id); edgeMenu = null },
-                    ), pinnedState=pinnedState ?: activePin?.let {PinnedJourneyState(session=it)}, deleteZone = deleteZone)
+                    ), pinnedState=pinnedState ?: activePin?.let {PinnedJourneyState(session=it)}, deleteZone = deleteZone,
+                    // Use the whole pane on a monitor, but leave room for the edit bar.
+                    maxSide = if (split) (viewport - navigation - 132.dp).coerceIn(300.dp, 600.dp) else 420.dp)
                 NetworkPlanFooter(ui.store, editing, trayPick, { id -> trayPick = if (trayPick == id) null else id },
                     removedEdge?.let { removed -> { vm.restoreEdge(removed.first, removed.second); removedEdge = null } },
                     removedEdge?.first?.let { edge ->
@@ -977,7 +977,7 @@ fun SearchScreen(
         }
         // Build 136: the blocks of the "App-Baukasten" in the person's order; time stays inside the route block
         // while it directly follows it (as it always stood), otherwise it is a block of its own.
-        for (block in searchBlocks) when (block) {
+        for (block in blocks) when (block) {
             PageBlock.SEARCH_ROUTE -> {
                 routeBlock()
                 // Build 170: every layout can still search for another time or an arrival.
@@ -999,6 +999,25 @@ fun SearchScreen(
             else -> Unit
         }
         if (searchBlocks.isEmpty()) item(key = "search-empty-layout") { EmptyPageHint() }
+    }
+    val routeBlocks = if (split) searchBlocks.filter { it == PageBlock.SEARCH_ROUTE || it == PageBlock.SEARCH_TIME } else searchBlocks
+    Row(Modifier.align(Alignment.TopCenter).widthIn(max = if (split) 1320.dp else 720.dp).fillMaxSize()) {
+        LazyColumn(
+            Modifier.weight(1f).fillMaxHeight().nestedScroll(pullStart.connection)
+                .graphicsLayer { translationY = pullStart.offset }.testTag("search-list"),
+            state = grid,
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp,
+                bottom = 8.dp + navigation + if (planner) searchButtonHeight() + PlannerButtonAbovePill + 12.dp else 0.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) { searchItems(routeBlocks) }
+        if (split) {
+            LazyColumn(Modifier.weight(1f).fillMaxHeight().windowMotion(1f, enter = true).testTag("search-favorites-pane"),
+                state = favoritesGrid, verticalArrangement = Arrangement.spacedBy(16.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 20.dp,
+                    top = NetworkEditBarGeometry.INFO_HEIGHT + 8.dp, bottom = navigation + 16.dp)) {
+                searchItems(searchBlocks.filterNot { it in routeBlocks })
+            }
+        }
     }
     // Build 134: the planner's search button floats over the whole page, fixed above the navigation pill; it can be
     // pressed whatever is in view. It makes room while the keyboard is open and while the network plan is edited.
@@ -1030,14 +1049,14 @@ fun SearchScreen(
                 } else {
                     vm.favorite(it)
                     add = false
-                    edit = null
+                    editingId = null
                     addLocation = null
                     addAt = null
                 }
             },
             {
                 add = false
-                edit = null
+                editingId = null
                 addLocation = null
                 addAt = null
             },
@@ -1070,7 +1089,7 @@ fun SearchScreen(
             text = { Text(tr("Direkt danach kannst du das Entfernen mit allen Verbindungen rückgängig machen.")) },
             confirmButton = { TextButton({
                 val removal = vm.deleteFavoriteWithUndo(favorite.id)
-                deletingFavorite = null; edit = null
+                deletingFavorite = null; editingId = null
                 removal?.let(onFavoriteRemoved)
             }, Modifier.heightIn(min = 48.dp).testTag("favorite-delete-confirm")) { Text(tr("Entfernen"), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton({ deletingFavorite = null }, Modifier.heightIn(min = 48.dp).testTag("favorite-delete-keep")) { Text(tr("Behalten")) } })
@@ -1092,8 +1111,8 @@ fun SearchScreen(
     }
     // The same menu as Einstellungen → Favoriten, as a sheet that closes by pulling it down.
     if (manage) FavoriteSettingsSheet(ui.store,
-        onAdd = { manage = false; addAt = null; edit = null; addLocation = null; add = true },
-        onEdit = { manage = false; edit = it },
+        onAdd = { manage = false; addAt = null; editingId = null; addLocation = null; add = true },
+        onEdit = { manage = false; editingId = it.id },
         onSettings = vm::settings, onGridSize = vm::setGridSize, onDismiss = { manage = false })
 }
 
