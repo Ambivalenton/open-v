@@ -132,6 +132,7 @@ fun OeffiTimelineGraph(
     columns:ChartColumns?=null,
     /** Where (px, in root) the lowest arrival may end, e.g. just above the navigation pill. */
     fitBottomInRoot:(()->Float)?=null,
+    highlightedId:String?=null,
 ) {
     val settings=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current
     val projected=remember(trips,settings.timelineShowWalking,settings.walkingSpeed,settings.ignoreWalking) {trips.map {assembleTimeline(it,settings).trip}}
@@ -143,7 +144,7 @@ fun OeffiTimelineGraph(
     OeffiTimelineGraphBody(projected,{onTripSelected(original[it.id] ?: it)},modifier,
         onTripLongPress?.let {callback->{t:Trip->callback(original[t.id] ?: t)}},scrollState,minimumHeight,
         onSnapped?.let {callback->{t:Trip->callback(original[t.id] ?: t)}},headerAnchor,onPullToPast,onPullToFuture,staleTripIds,onEdgeReached,
-        columns,fitBottomInRoot)
+        columns,fitBottomInRoot,highlightedId)
     }
 }
 
@@ -163,6 +164,7 @@ private fun OeffiTimelineGraphBody(
     onEdgeReached:((later:Boolean)->Unit)?=null,
     columnsOverride: ChartColumns? = null,
     fitBottomInRoot: (() -> Float)? = null,
+    highlightedId: String? = null,
 ) {
     val palette = timelineColorPalette()
     val settings=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current
@@ -352,6 +354,9 @@ private fun OeffiTimelineGraphBody(
                                 .then(if (onTripLongPress != null && index == scrollState.firstVisibleItemIndex)
                                     Modifier.gestureHint(dev.ambivalenton.openv.data.model.GestureHintKeys.CHART_HOLD, dev.ambivalenton.openv.ui.hints.HintKind.HOLD, 2400L) else Modifier)
                                 .clip(RoundedCornerShape(16.dp))
+                                .then(if (trip.id == highlightedId) Modifier
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = .14f))
+                                    .semantics { selected = true }.testTag("selected-chart-column") else Modifier)
                                 .combinedClickable(
                                     role = Role.Button,
                                     onClickLabel = tr("Verbindungsdetails öffnen"),

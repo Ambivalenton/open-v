@@ -74,6 +74,8 @@ fun SplitDateTimePicker(
             Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
     }
     if (dialog == "date") {
+        // The calendar needs the whole height on short displays. Keep the date rollers in place.
+        if (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 720) RequestPillAside()
         val previous = timeMillis ?: System.currentTimeMillis()
         val state =
             rememberDatePickerState(initialSelectedDateMillis = pickerDateMillis(previous, zone),
@@ -99,7 +101,9 @@ fun SplitDateTimePicker(
             },
             dismissButton = { TextButton({ dialog = null }) { Text(tr("Abbrechen")) } },
         ) {
-            DatePicker(state, showModeToggle = true)
+            if (LocalWindowLayout.current.short)
+                DatePicker(state, showModeToggle = true, title = null, headline = null)
+            else DatePicker(state, showModeToggle = true)
         }
     }
     if (dialog == "time") {

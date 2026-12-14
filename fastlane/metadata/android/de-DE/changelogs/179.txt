@@ -1,0 +1,4 @@
+• Beim Drehen und im Fenstermodus ordnet sich die Oberfläche sanft neu. In flachen Fenstern wandert die Navigationspille an die Seite.
+• Auf großen Displays siehst du Suche und Netzplan oder Balkendiagramm und Zeitstrahl nebeneinander.
+• Die Bestätigung im Kalender und die Auswahl beim Fahrtenvergleich bleiben auch bei wenig Platz erreichbar.
+• Der Favoriteneditor merkt sich, welchen Favoriten du bearbeitest.

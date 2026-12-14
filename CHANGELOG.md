@@ -4,6 +4,13 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.5.7] (179) · 2026-12-14
+
+- Beim Drehen und beim Wechsel in den Fenstermodus passt sich die Oberfläche mit einer kurzen Federbewegung an. Der Ruhemodus überspringt den Übergang.
+- In flachen Querformaten rückt die Navigationspille an die Seite. Kalender und Fahrtenvergleich halten Platz für die Bestätigung frei.
+- Auf breiten Fenstern teilen sich Suche und Netzplan, Abfahrten und Haltestellen sowie Einstellungen und Kategorien die Fläche. Der Zeitstrahl kann direkt neben den ausgewählten Balken rücken.
+- Der Favoriteneditor merkt sich den gewählten Favoriten und ein freies Planfeld beim Neuaufbau der Ansicht.
+
 ## [1.2.5.6] (178) · 2026-12-09
 
 - Die Wetteranzeige in der Übersicht bleibt beim Wechseln des Tabs und beim Zurückkehren in die App sichtbar, solange die Prognose zur Verbindung passt.

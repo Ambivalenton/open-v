@@ -146,8 +146,12 @@ fun ResultsScreen(
     val window = ui.journeyWindow
     val minimal = ui.store.settings.minimalistMode
     var areaTop by remember { mutableFloatStateOf(0f) }
+    val detailsShown = selected != null || ui.isListViewVisible
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    val docked = detailsShown && maxWidth >= 940.dp && maxHeight >= 400.dp
+    Row(Modifier.widthIn(max = if (docked) 1550.dp else 1120.dp).fillMaxSize()) {
     // Build 175: the header (search details down to the wave) becomes a liquid that the loading wave presses in.
-    BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { areaTop = it.positionInRoot().y }
+    BoxWithConstraints(Modifier.weight(1f).fillMaxHeight().windowMotion(-1f, docked).onGloballyPositioned { areaTop = it.positionInRoot().y }
         .headerLiquid(waveImprint, minimal)) {
         // The chart fills the screen down to the navigation; its bars fit between the duration
         // row and just above the navigation pill. The minimalist status band keeps a fixed height
@@ -156,11 +160,28 @@ fun ResultsScreen(
         val navigation = LocalNavigationClearance.current
         // Keep a little material above the highest crest, even when the title has a short descender gap.
         val titleGap = dev.ambivalenton.openv.ui.components.LocalScreenTitleGap.current.coerceAtLeast(18.dp)
-        val chartHeight = (maxHeight - if (minimal) titleGap else 8.dp).coerceAtLeast(200.dp)
         val fontScale = density.fontScale
-        val columns = remember(constraints.maxWidth, fontScale, density.density) {
+        val flat = maxHeight < 420.dp
+        // Short windows can scroll vertically. Keep enough space for both clocks and the line
+        // label instead of fitting the entire time range into the gap below the query header.
+        val chartHeight = (maxHeight - if (minimal) titleGap else 8.dp)
+            .coerceAtLeast(if (flat) 244.dp * fontScale.coerceIn(1f, 1.5f) else 200.dp)
+        val columns = remember(constraints.maxWidth, fontScale, density.density, flat) {
             dev.ambivalenton.openv.ui.components.chartColumns(constraints.maxWidth - with(density) { timelineAxisWidth(fontScale).roundToPx() },
-                with(density) { timelineColumnWidth(fontScale).toPx() })
+                with(density) { timelineColumnWidth(fontScale).toPx() },
+                minimum = if (fontScale > 1.25f || maxWidth < 320.dp) 3 else 5).let { fit ->
+                if (flat && fit.count > 6) ChartColumns(6,
+                    (constraints.maxWidth - with(density) { timelineAxisWidth(fontScale).roundToPx() }) / 6)
+                else fit
+            }
+        }
+        LaunchedEffect(docked, selectedId, columns.count) {
+            if (docked && selectedId != null) {
+                val index = trips.indexOfFirst { it.id == selectedId }
+                val first = chartScroll.firstVisibleItemIndex
+                if (index >= 0 && index !in first until first + columns.count)
+                    chartScroll.scrollToItem((index - columns.count / 2).coerceAtLeast(0))
+            }
         }
         val pillTop = with(density) { (maxHeight - navigation + dev.ambivalenton.openv.ui.components.PillNavigationTop -
             dev.ambivalenton.openv.ui.components.CHART_ABOVE_PILL).toPx() }
@@ -169,7 +190,7 @@ fun ResultsScreen(
         LazyColumn(
             Modifier.fillMaxSize().testTag("results-content"),
             state = resultsScroll,
-            contentPadding = PaddingValues(top=if (minimal) 0.dp else 20.dp,bottom=if (trips.isEmpty()) 20.dp+navigation else 0.dp),
+            contentPadding = PaddingValues(top=if (minimal || flat) 0.dp else 20.dp,bottom=when { trips.isEmpty() -> 20.dp+navigation; flat -> navigation; else -> 0.dp }),
             verticalArrangement = Arrangement.Top,
         ) {
             // Collapsed by default (destination or favourite name and the time range); the
@@ -259,7 +280,8 @@ fun ResultsScreen(
                             onPullToFuture=onFutureConnections.takeIf {!ui.showingRegionalPlan && !ui.futureLoading && ui.canLoadFuture},
                             onEdgeReached={later->if(later)onFutureConnections()else onHistoricalConnections()},
                             columns = columns,
-                            fitBottomInRoot = fitBottom,
+                            fitBottomInRoot = if (flat) null else fitBottom,
+                            highlightedId = selectedId.takeIf { docked },
                         )
                     }
                 }
@@ -283,7 +305,8 @@ fun ResultsScreen(
             WaypointPlannerDialog(query,trip,waypointGateway,{waypointTarget=null}){updated,result->waypointTarget=null;onWaypointRouted?.invoke(updated,result)}
         }
     }
-    if (selected != null || ui.isListViewVisible)
+    if (detailsShown) Box(if (docked) Modifier.weight(.88f).fillMaxHeight().padding(12.dp)
+        .windowMotion(1f, docked, enter = true).testTag("results-detail-pane") else Modifier) {
         JourneyDetailsSheet(
             // 2.2: a journey that left the offer while it is open stays in its sheet with an explanation.
             (trips + listOfNotNull(selected?.takeIf { it.id in removed })).sortedBy { it.startTime },
@@ -291,12 +314,16 @@ fun ResultsScreen(
             onCloseDetails,
             onConnectionSelected,
             isListViewVisible = ui.isListViewVisible,
+            embedded = docked,
             onShowList = onShowList,
             onPinRequested=onPinRequested.takeUnless { ui.showingRegionalPlan },pinTransition=pinTransition,
             onBookmark=onBookmark.takeUnless { ui.showingRegionalPlan },
             journeyQuery=ui.query,onWaypointRouted=onWaypointRouted.takeUnless { ui.showingRegionalPlan },
             unavailable=removed,onSearchOther={onCloseDetails();onSearchOther()},timetableSource=timetableSource,
         )
+    }
+    }
+    }
 }
 
 /** H08: the small state that reopens a search after the process was ended (no trips, no positions). */

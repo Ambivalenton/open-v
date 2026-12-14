@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import dev.ambivalenton.openv.ui.components.ReadingPane
+import dev.ambivalenton.openv.ui.components.windowMotion
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -120,15 +122,15 @@ fun DeparturesScreen(ui: AppUiState, vm: AppViewModel, onPermission: () -> Unit,
             vm.nearby()
     }
     val departureBlocks = settings.layout.visibleBlocks(HomeTab.DEPARTURES)
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val split = maxWidth >= 800.dp && departureBlocks.size > 1 && PageBlock.DEPARTURES_BOARD in departureBlocks && !settings.minimalistMode
+    ReadingPane(if (split) 1320.dp else 760.dp) {
     if(settings.minimalistMode && settings.layout.shows(PageBlock.DEPARTURES_BOARD)) {
         SharedDepartureBoard(ui.store,{stopsSheet=true},vm::toggleNearestBoard,
             modifier=Modifier.fillMaxSize().padding(start=20.dp,end=20.dp,top=8.dp,bottom=8.dp+LocalNavigationClearance.current),fillHeight=true,onJourney=onJourney,onComparison=onComparison,onRowsRequired=vm::requireBoardRows,
             nearest=shownNearest,onDesign={designPicker=true},nearbySource=nearestShown)
-    } else LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start=20.dp,end=20.dp,top=20.dp,bottom=20.dp+dev.ambivalenton.openv.ui.components.LocalNavigationClearance.current),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
+    } else {
+        fun androidx.compose.foundation.lazy.LazyListScope.departureItems(blocks: List<PageBlock>) {
         fun boardBlock() {
             item(key = "shared-board") {
                 dev.ambivalenton.openv.ui.components.SectionHeading(tr("Anzeigetafel"), Modifier.padding(bottom = 10.dp))
@@ -222,13 +224,27 @@ fun DeparturesScreen(ui: AppUiState, vm: AppViewModel, onPermission: () -> Unit,
         }
         }
         // Build 136: the blocks of the "App-Baukasten" in the person's order; minimalism keeps the board only.
-        for (block in departureBlocks) when (block) {
+        for (block in blocks) when (block) {
             PageBlock.DEPARTURES_BOARD -> boardBlock()
             PageBlock.DEPARTURES_NEARBY -> if (!settings.minimalistMode) nearbyBlock()
             PageBlock.DEPARTURES_OTHER -> if (!settings.minimalistMode) otherBlock()
             else -> Unit
         }
         if (departureBlocks.isEmpty()) item(key = "departures-empty-layout") { EmptyPageHint() }
+    }
+        val spacing = Arrangement.spacedBy(14.dp)
+        val padding = PaddingValues(start=20.dp, end=20.dp, top=20.dp, bottom=20.dp+LocalNavigationClearance.current)
+        Row(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.weight(1f).fillMaxHeight(), contentPadding = padding, verticalArrangement = spacing) {
+                departureItems(if (split) listOf(PageBlock.DEPARTURES_BOARD) else departureBlocks)
+            }
+            if (split) LazyColumn(Modifier.weight(.9f).fillMaxHeight().windowMotion(1f, enter = true).testTag("nearby-pane"),
+                contentPadding = padding, verticalArrangement = spacing) {
+                departureItems(departureBlocks.filterNot { it == PageBlock.DEPARTURES_BOARD })
+            }
+        }
+    }
+    }
     }
     if (designPicker) BoardDesignPicker(ui.store, { design -> vm.settings { it.copy(board = it.board.copy(design = design)) } },
         { designPicker = false }, update = vm::settings)

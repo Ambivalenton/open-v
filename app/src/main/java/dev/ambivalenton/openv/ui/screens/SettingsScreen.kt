@@ -57,7 +57,8 @@ fun SettingsScreen(ui: AppUiState, vm: AppViewModel,navigation: SettingsNavigati
     var boardPicker by rememberSaveable {mutableStateOf(false)}
     var services by rememberSaveable {mutableStateOf(false)}
     var favoriteEditor by rememberSaveable {mutableStateOf(false)}
-    var editFavorite by remember {mutableStateOf<Favorite?>(null)}
+    var editId by rememberSaveable { mutableStateOf<String?>(null) }
+    val editFavorite = ui.store.favorites.firstOrNull { it.id == editId }
     var glossary by rememberSaveable {mutableStateOf(false)}
     var secretDesign by rememberSaveable {mutableStateOf(false)}
     var vibecoded by rememberSaveable {mutableStateOf(false)}
@@ -71,7 +72,16 @@ fun SettingsScreen(ui: AppUiState, vm: AppViewModel,navigation: SettingsNavigati
         if(renderHeader) SettingsAppBar(navigation,{},{enabled->vm.settings {it.withQuietMode(enabled)}},personalThemeUi,
             settings=settings,onDayNight={vm.toggleDayNight(systemDark)},updateSettings=vm::settings)
         CompositionLocalProvider(LocalSettingsNavigation provides navigation) {
-        AnimatedContent(page,modifier=Modifier.weight(1f),label="settings-page",
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
+        val split = maxWidth >= 900.dp && page != SettingsPage.ROOT
+        Row(Modifier.widthIn(max = if (split) 1200.dp else 720.dp).fillMaxSize()) {
+            if (split) Column(Modifier.fillMaxWidth(.35f).fillMaxHeight().padding(bottom = LocalNavigationClearance.current)
+                .verticalScroll(rememberScrollState()).padding(16.dp).testTag("settings-categories"),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                SettingsSearch { entry -> navigation.openAt(entry.page, entry.anchor) }
+                SettingsMenu(SettingsPage.ROOT, navigation::open, onSecretHold = {secretDesign=true})
+            }
+        AnimatedContent(page,modifier=Modifier.weight(1f).windowMotion(1f, split),label="settings-page",
             // Build 157: pages spring in from the side they lie on – deeper pages from the right, the way back from the left.
             transitionSpec={
                 val deeper=targetState!=SettingsPage.ROOT
@@ -139,7 +149,7 @@ fun SettingsScreen(ui: AppUiState, vm: AppViewModel,navigation: SettingsNavigati
                         SettingsPage.TIMELINE -> TimelineDesignSettings(ui.store,vm)
                         SettingsPage.NETWORK_PLAN -> dev.ambivalenton.openv.ui.network.NetworkPlanDesignSettings(settings,options=true,update=vm::settings)
                         SettingsPage.FAVORITES -> FavoriteSettingsContent(ui.store,
-                            onAdd={editFavorite=null;favoriteEditor=true},onEdit={editFavorite=it;favoriteEditor=true},
+                            onAdd={editId=null;favoriteEditor=true},onEdit={editId=it.id;favoriteEditor=true},
                             onSettings=vm::settings,onGridSize=vm::setGridSize)
                         // 2.4: framed groups; the transport-mode filter moved here from the search screen.
                         SettingsPage.SEARCH -> ConnectionSearchSettings(settings,vm::settings)
@@ -175,6 +185,8 @@ fun SettingsScreen(ui: AppUiState, vm: AppViewModel,navigation: SettingsNavigati
         }
     }
     }
+    }
+    }
     PersonalThemeSaveDialog(personalThemeUi,ui.store){name->vm.savePersonalTheme(name,currentLogo)}
     pendingPersonalTheme?.let{theme->dev.ambivalenton.openv.ui.components.AppAlertDialog(onDismissRequest={pendingPersonalTheme=null},title={Text(tr("Persönliches Theme anwenden?"))},
         text={Text(tr("Übernimmt das gesamte gespeicherte Design einschließlich App-Logo. Android kann die App beim Aktualisieren des Symbols kurz neu öffnen."))},
@@ -190,7 +202,7 @@ fun SettingsScreen(ui: AppUiState, vm: AppViewModel,navigation: SettingsNavigati
         update=vm::settings)
     if(vibecoded) VibecodedEasterEggDialog {vibecoded=false}
     legalDocument?.let {document->LegalDocumentSheet(document) {legalDocument=null}}
-    if(favoriteEditor) dev.ambivalenton.openv.ui.dialogs.FavoriteEditDialog(editFavorite,
+    if(favoriteEditor && (editId == null || editFavorite != null)) dev.ambivalenton.openv.ui.dialogs.FavoriteEditDialog(editFavorite,
         "${settings.engine}:${settings.geocodingEndpoint}",vm::findLocations,
         {vm.favorite(it);if(editFavorite!=null) favoriteEditor=false},{favoriteEditor=false},
         scheduleConflict={windows->ui.store.scheduleConflict(editFavorite?.id,windows)},

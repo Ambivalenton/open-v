@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -117,6 +118,21 @@ class JourneySheetScrollTarget(val consume:(Float)->Float)
     val top by rememberUpdatedState(sheetTop);val headerEnd by rememberUpdatedState(headerHeight)
     val decay=rememberSplineBasedDecay<Float>()
     return if(!enabled) this else pointerInput(motion) {
+        // This sheet owns vertical gestures, so its list has native scrolling disabled.
+        // Route unconsumed wheel/trackpad deltas to the list without dragging the sheet.
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent()
+                if (event.type != PointerEventType.Scroll || motion.closing) continue
+                val destination = scroll ?: continue
+                for (change in event.changes) {
+                    if (change.isConsumed || change.position.y < top + motion.offset || change.scrollDelta.y == 0f) continue
+                    motion.cancelContentFling()
+                    if (destination.consume(change.scrollDelta.y * 48.dp.toPx()) != 0f) change.consume()
+                }
+            }
+        }
+    }.pointerInput(motion) {
         awaitEachGesture {
             val down=awaitFirstDown(requireUnconsumed=false,pass=PointerEventPass.Initial)
             if(down.position.y<top+motion.offset || motion.closing) return@awaitEachGesture

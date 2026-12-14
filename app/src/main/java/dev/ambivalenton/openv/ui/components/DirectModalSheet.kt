@@ -78,8 +78,19 @@ private class DirectSheetWindow {
     tag:String,gesturesEnabled:Boolean=true,fraction:Float=.95f,headerHeight:androidx.compose.ui.unit.Dp=64.dp,
     animateEntry:Boolean=true,color:Color=MaterialTheme.colorScheme.surfaceContainerLow,
     onNavigationDismiss:(()->Unit)?=null,
+    embedded:Boolean=false,
     content:@Composable (JourneySheetMotion,()->Unit)->Unit) {
     val quiet=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current.reduceMotion
+    if (embedded) {
+        // Docked details share the same pager, pin and bookmark actions, without modal input capture.
+        val motion = remember { JourneySheetMotion(1f, 1f, 1f, 1f, initiallyShown=true, reduceMotion=true) }
+        DisposableEffect(motion) { onDispose { motion.dispose() } }
+        BackHandler(gesturesEnabled) { onDismiss() }
+        Surface(Modifier.fillMaxSize().testTag(tag), shape=RoundedCornerShape(24.dp), color=color) {
+            content(motion, onDismiss)
+        }
+        return
+    }
     val owner by rememberUpdatedState(onDismiss)
     val windowOwner=remember {DirectSheetWindow()}
     var removed by rememberSaveable(tag) {mutableStateOf(false)}
@@ -106,7 +117,8 @@ private class DirectSheetWindow {
             // Build 102: the keyboard makes the window shorter. The sheet keeps its upper edge (measured on
             // the tallest window seen) and only its lower part gives way. Before, the motion was rebuilt
             // with every height and the sheet slid in a second time when a field took the focus.
-            val tallestSeen=remember {floatArrayOf(0f)}
+            val tallestSeen=remember(maxWidth, density.density) {floatArrayOf(0f)}
+            if (WindowInsets.ime.getBottom(density) == 0) tallestSeen[0] = height
             tallestSeen[0]=maxOf(tallestSeen[0],height)
             val sheetHeight=(tallestSeen[0]*fraction).roundToInt().toFloat()
             val sheetTop=tallestSeen[0]-sheetHeight
@@ -130,7 +142,7 @@ private class DirectSheetWindow {
                 sheetTop,with(density) {headerHeight.toPx()},scrollTarget,complete)) {
                 Box(Modifier.fillMaxSize().graphicsLayer {alpha=(1f-motion.offset/motion.height).coerceIn(0f,1f)}
                     .background(Color.Black.copy(alpha=scrim)).clickable(enabled=gesturesEnabled,onClick=dismiss))
-                Surface(Modifier.align(Alignment.TopCenter).padding(top=with(density) {sheetTop.toDp()}).fillMaxWidth().fillMaxHeight()
+                Surface(Modifier.align(Alignment.TopCenter).padding(top=with(density) {sheetTop.toDp()}).widthIn(max=780.dp).fillMaxWidth().fillMaxHeight()
                     .graphicsLayer {translationY=motion.offset}
                     .testTag(tag).semantics {this[DirectSheetOffsetKey]=motion.offset},color=color,
                     shape=RoundedCornerShape(topStart=28.dp,topEnd=28.dp)) {
