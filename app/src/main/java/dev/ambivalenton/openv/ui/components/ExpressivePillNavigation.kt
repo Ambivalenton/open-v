@@ -278,7 +278,8 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
                 val destination=destinationState.value;val head=body.head;val tail=body.tail
                 val geometry=pillVisualGeometry(size.width,size.height,tabs.size,inset,
                     if(reduced || quiet) destination else head,if(reduced || quiet) destination else tail,if(reduced || quiet) 0f else body.squash)
-                val amount=if(reduced || quiet) 0f else softRange(body.bulge,-.42f,1.15f)*8.5.dp.toPx()
+                // Build 181: the bar may be pressed in as far as about 5 dp (it swells up to about 10 dp).
+                val amount=if(reduced || quiet) 0f else softRange(body.bulge,-.6f,1.15f)*8.5.dp.toPx()
                 val outline=themedPillPath(shellShape,Rect(inset,inset,size.width-inset,size.height-inset),density,direction,
                     geometry.inflationCenterX,geometry.inflationWidth,amount,roundness=roundness)
                 // Several antialiased, low-opacity contour strokes form a soft shadow.

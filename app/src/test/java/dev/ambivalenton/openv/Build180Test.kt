@@ -78,10 +78,14 @@ class Build180Test {
                 assertTrue("target $target: shape stood still for $still frames at ${b.t}s", still < 3)
                 // Smooth: no frame jumps, and the rate of change itself changes gently (no jolt).
                 assertTrue("width step ${b.width - a.width} at ${b.t}", abs(b.width - a.width) < .13f)
-                assertTrue("bulge step ${b.bulge - a.bulge} at ${b.t}", abs(b.bulge - a.bulge) < .13f)
+                // Build 181: the pill swings further (swells, then is pressed in): about 2 dp per frame at most,
+                // and its speed changes gently from frame to frame.
+                assertTrue("bulge step ${b.bulge - a.bulge} at ${b.t}", abs(b.bulge - a.bulge) < .26f)
                 if (i >= 2) {
                     val jolt = (b.width - a.width) - (a.width - frames[i - 2].width)
                     assertTrue("target $target: width jolt $jolt at ${b.t}", abs(jolt) < .05f)
+                    val swellJolt = (b.bulge - a.bulge) - (a.bulge - frames[i - 2].bulge)
+                    assertTrue("target $target: bulge jolt $swellJolt at ${b.t}", abs(swellJolt) < .07f)
                 }
             }
             // The start grows in instead of jumping with the first frame.
@@ -99,7 +103,7 @@ class Build180Test {
         val after = frames.filter { it.t > arrival.t && it.t < arrival.t + .3f }
         // Braking presses the body together (its squash turns negative) while the length still flows back.
         assertTrue("compressed after braking: ${after.minOf { it.squash }}", after.minOf { it.squash } < -.02f)
-        assertTrue("bar bulges with the motion: ${frames.maxOf { it.bulge }}", frames.maxOf { it.bulge } in .5f..1.1f)
+        assertTrue("bar bulges with the motion: ${frames.maxOf { it.bulge }}", frames.maxOf { it.bulge } in .6f..1.3f)
         // The bulge follows the capsule a little later, like a real shell, then fades.
         assertTrue(frames.maxBy { it.bulge }.t > widest.t)
         val last = frames.last()
@@ -134,6 +138,15 @@ class Build180Test {
             // The overshoot of the position and the compression belong to the same moment (one motion, no stages).
             val furthest = frames.maxBy { it.x }
             assertTrue("$target: overshoot ${furthest.t} near the compression ${pressed.t}", abs(furthest.t - pressed.t) < .12f)
+            // The pill itself too: it swells on the way, is pressed in as the capsule is compressed, swings back a little past rest.
+            val swelling = frames.maxBy { it.bulge }
+            val dent = frames.filter { it.t > swelling.t }.minBy { it.bulge }
+            val swingBack = frames.filter { it.t > dent.t }.maxBy { it.bulge }
+            assertTrue("$target: pill swells ${swelling.bulge}", swelling.bulge > .8f)
+            assertTrue("$target: pill pressed in ${dent.bulge}", dent.bulge in -.8f..-.25f)
+            assertTrue("$target: pill swings back ${swingBack.bulge}", swingBack.bulge in .05f..0.35f)
+            assertTrue("$target: pill follows the capsule a moment later", swelling.t < pressed.t && dent.t > pressed.t && dent.t - pressed.t < .15f)
+            assertTrue("$target: at rest ${frames.last().bulge}", abs(frames.last().bulge) < .01f)
         }
     }
 
