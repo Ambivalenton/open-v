@@ -38,7 +38,8 @@ internal fun elasticCapsuleRect(width: Float,height: Float,slots: Int,inset: Flo
     val stretch=softCeiling(smoothAbs(head-tail)*.72f,.78f)
     val pressed=softRange(squash,-.22f,.14f)
     val w=(slot*.82f*(1+stretch+pressed)).coerceIn(slot*.6f,minOf(width-2*inset,slot*1.5f))
-    val h=((height-2*inset)*.70f/(1+stretch*.18f+pressed*.28f)).coerceAtMost(height-2*inset-8f)
+    // Build 181: a compressed body rises visibly (liquid keeps its volume), a stretched one flattens a little.
+    val h=((height-2*inset)*.70f/(1+stretch*.18f+pressed*.4f)).coerceAtMost(height-2*inset-8f)
     val cx=(inset+slot*((head+tail)/2+.5f)).coerceIn(inset+w/2,width-inset-w/2)
     return Rect(cx-w/2,(height-h)/2,cx+w/2,(height+h)/2)
 }
@@ -56,13 +57,18 @@ internal fun softRange(x:Float,low:Float,high:Float)=if(x<0f) low*tanh(x/low) el
  * pages had settled followed each other as stages: stretch, pause, contract, pause, bulge. Here one
  * small simulation carries everything, so every part of the motion grows out of the one before:
  *
- * - The middle follows its target on a slightly underdamped spring. The target itself is eased over
+ * - The middle is pulled towards its target like a drop through a viscous liquid (build 181): the pull grows
+ *   with the distance only up to [PILL_REACH] tabs and then stays constant, against a drag proportional to
+ *   the speed. A far jump therefore glides at an even speed instead of shooting off, and every jump arrives
+ *   with about the same small overshoot (4–6 % of a tab) before it settles. The target itself is eased over
  *   [PILL_AIM_LAG] s, so the capsule starts with growing instead of sudden acceleration.
  * - Its length comes from its speed (a fast body is drawn long: [PILL_LEAD] · tanh(v / [PILL_LEAD_SPEED])),
  *   signed, so front and back exchange without a kink. The length follows that speed through its own
  *   small spring, so it grows and shrinks in an S-curve instead of jumping with the first frame.
- * - Its squash is a damped oscillator driven by inertia: speeding up lengthens it, braking compresses
- *   it, and it springs back by itself – the landing is no longer a separate impulse.
+ * - Its squash is a lightly damped oscillator driven by inertia: speeding up lengthens it, braking
+ *   compresses it (to about 87 % of its length, taller), and it springs back past its rest length once –
+ *   the landing is no longer a separate impulse. Stretch, compression, overshoot and rebound overlap, so
+ *   the sequence reads as one liquid motion without a pause.
  * - The bar's bulge is a third, slower spring that follows the capsule's speed (and the finger while it
  *   holds the pages) and is pushed up a little more where the capsule squashes. It lags behind like a
  *   real elastic shell and swings softly past rest.
@@ -114,7 +120,7 @@ internal fun softRange(x:Float,low:Float,high:Float)=if(x<0f) low*tanh(x/low) el
         repeat(steps) {
             // A finger moves the target smoothly already; only jumps (a tapped tab) are eased.
             aim=if(held) target else aim+(target-aim)*(h/PILL_AIM_LAG).coerceAtMost(1f)
-            val a=k*(aim-x)-damping*v
+            val a=k*PILL_REACH*tanh((aim-x)/PILL_REACH)-damping*v
             // Inertia along the direction of travel: positive while speeding up, negative while braking.
             val push=PILL_SQUASH_FORCE*tanh(a*tanh(v/PILL_SQUASH_SPEED)/PILL_SQUASH_ACCELERATION)
             val la=wl*wl*(PILL_LEAD*tanh(v/PILL_LEAD_SPEED)-l)-2*PILL_LEAD_DAMPING*wl*leadSpeed
@@ -133,19 +139,21 @@ internal fun softRange(x:Float,low:Float,high:Float)=if(x<0f) low*tanh(x/low) el
 
 internal const val PILL_STEP=1f/480f
 internal const val PILL_STIFFNESS=600f
-internal const val PILL_DAMPING=.8f
+internal const val PILL_DAMPING=.6f
+/** Distance (tabs) up to which the pull grows; beyond it the pull stays constant (liquid glide). */
+internal const val PILL_REACH=.5f
 internal const val PILL_AIM_LAG=.035f
-internal const val PILL_LEAD=.7f
+internal const val PILL_LEAD=.55f
 internal const val PILL_LEAD_SPEED=10f
-internal const val PILL_LEAD_RATE=22f
-internal const val PILL_LEAD_DAMPING=.8f
-internal const val PILL_SQUASH_RATE=22f
-internal const val PILL_SQUASH_DAMPING=.45f
-internal const val PILL_SQUASH_FORCE=150f
-internal const val PILL_SQUASH_ACCELERATION=360f
+internal const val PILL_LEAD_RATE=40f
+internal const val PILL_LEAD_DAMPING=.85f
+internal const val PILL_SQUASH_RATE=17f
+internal const val PILL_SQUASH_DAMPING=.4f
+internal const val PILL_SQUASH_FORCE=280f
+internal const val PILL_SQUASH_ACCELERATION=300f
 internal const val PILL_SQUASH_SPEED=4f
 internal const val PILL_BULGE_RATE=18f
-internal const val PILL_BULGE_DAMPING=.7f
+internal const val PILL_BULGE_DAMPING=.6f
 internal const val PILL_BULGE_SPEED=6f
 internal const val PILL_BULGE_SPEED_SHARE=.9f
 internal const val PILL_HELD_BULGE=.55f
