@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.5.9] (181) · 2026-12-18
+
+- Die Kapsel der Navigationspille verhält sich wie eine Flüssigkeit: Sie streckt sich unterwegs, während sich die Pille wölbt, staucht beim Ankommen sichtbar (kürzer und etwas höher), schießt minimal über ihren Platz hinaus und federt zurück – alles in einer Bewegung ohne Pause. Nahe und weite Sprünge kommen mit demselben kleinen Überschwingen an.
+
 ## [1.2.5.8] (180) · 2026-12-18
 
 - Die Kapsel der Navigationspille bewegt sich als ein zusammenhängender Körper: Sie streckt sich mit dem Tempo, staucht beim Abbremsen leicht und federt zurück, während die Wölbung der Pille ohne Pausen mitläuft.

@@ -1,0 +1,1 @@
+• The navigation capsule now behaves like a liquid: it stretches, squashes as it arrives, overshoots a touch and springs back – all in one motion without a pause.

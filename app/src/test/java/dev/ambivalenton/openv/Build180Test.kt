@@ -104,12 +104,37 @@ class Build180Test {
         assertTrue(frames.maxBy { it.bulge }.t > widest.t)
         val last = frames.last()
         assertEquals(1f, last.x, .002f); assertEquals(1f, last.width, .01f); assertEquals(0f, last.bulge, .01f)
-        // Reaches rest within a second.
+        // Reaches rest in well over half a second, below one and a half.
         val body = PillBody(0f); var t = 0f
         while (!body.resting(1f, false) && t < 2f) { body.step(1f / 60f, 1f, false); t += 1f / 60f }
-        assertTrue("rests after $t s", t < 1.1f)
+        assertTrue("rests after $t s", t < 1.4f)
         body.settle(1f, false)
         assertEquals(1f, body.position, 0f); assertEquals(0f, body.squash, 0f); assertEquals(0f, body.bulge, 0f)
+    }
+
+    /**
+     * Build 181 · the liquid sequence for near and far jumps alike: the body stretches (and the bar bulges) on the way,
+     * is visibly compressed – shorter and taller – as it arrives, shoots a little past its place and springs back past its
+     * rest length once before it settles. The phases follow each other in this order and overlap (no frame stands still).
+     */
+    @Test fun theCapsuleBehavesLikeALiquidInOneMotion() {
+        for (target in listOf(1f, 2f, 3f)) {
+            val frames = run(target, seconds = 1.6f)
+            val widest = frames.maxBy { it.width }
+            val arrival = frames.indexOfFirst { it.x > target * .97f }
+            val pressed = frames.drop(arrival).minBy { it.width }
+            val rebound = frames.filter { it.t > pressed.t }.maxBy { it.width }
+            val overshoot = frames.maxOf { it.x } - target
+            assertTrue("$target: stretched ${widest.width}", widest.width > 1.2f)
+            assertTrue("$target: compressed ${pressed.width}", pressed.width in .8f..0.93f)
+            assertTrue("$target: taller while compressed ${pressed.height}", pressed.height > 1.025f)
+            assertTrue("$target: springs back past rest ${rebound.width}", rebound.width in 1.015f..1.1f)
+            assertTrue("$target: overshoots a little $overshoot", overshoot in .02f..0.08f)
+            assertTrue("$target: in order", widest.t < pressed.t && pressed.t < rebound.t)
+            // The overshoot of the position and the compression belong to the same moment (one motion, no stages).
+            val furthest = frames.maxBy { it.x }
+            assertTrue("$target: overshoot ${furthest.t} near the compression ${pressed.t}", abs(furthest.t - pressed.t) < .12f)
+        }
     }
 
     @Test fun theMotionDoesNotDependOnTheFrameRate() {
