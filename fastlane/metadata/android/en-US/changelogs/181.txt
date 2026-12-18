@@ -1,1 +1,1 @@
-• The navigation capsule now behaves like a liquid: it stretches, squashes as it arrives, overshoots a touch and springs back – all in one motion without a pause.
+• The navigation capsule and pill now behave like a liquid: they swell and stretch, squash on arrival, overshoot a touch and spring back – in one motion without a pause.

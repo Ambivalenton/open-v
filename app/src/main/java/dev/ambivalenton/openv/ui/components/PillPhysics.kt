@@ -70,8 +70,10 @@ internal fun softRange(x:Float,low:Float,high:Float)=if(x<0f) low*tanh(x/low) el
  *   the landing is no longer a separate impulse. Stretch, compression, overshoot and rebound overlap, so
  *   the sequence reads as one liquid motion without a pause.
  * - The bar's bulge is a third, slower spring that follows the capsule's speed (and the finger while it
- *   holds the pages) and is pushed up a little more where the capsule squashes. It lags behind like a
- *   real elastic shell and swings softly past rest.
+ *   holds the pages) and its squash with the same sign (build 181): the bar swells while the capsule
+ *   stretches on its way (up to about 8 dp), is pressed in as the capsule is compressed on arrival (about
+ *   3–4 dp) and swings back a little past rest – the whole pill moves like a liquid, a moment behind the
+ *   capsule, like a shell that gives way.
  *
  * The integration runs in fixed small steps, so the result does not depend on the display's frame rate.
  * Units: positions in tabs, time in seconds.
@@ -93,7 +95,7 @@ internal fun softRange(x:Float,low:Float,high:Float)=if(x<0f) low*tanh(x/low) el
     val tail get()=position-lead/2
 
     private fun bulgeTarget(held:Boolean)=maxOf(PILL_BULGE_SPEED_SHARE*tanh(abs(velocity)/PILL_BULGE_SPEED),if(held) PILL_HELD_BULGE else 0f)+
-        PILL_SQUASH_BULGE*maxOf(0f,-squash)
+        PILL_SQUASH_BULGE*squash
 
     fun snap(target:Float) {
         aim=target;position=target;velocity=0f;lead=0f;leadSpeed=0f;squash=0f;squashSpeed=0f;bulge=0f;bulgeSpeed=0f
@@ -125,7 +127,8 @@ internal fun softRange(x:Float,low:Float,high:Float)=if(x<0f) low*tanh(x/low) el
             val push=PILL_SQUASH_FORCE*tanh(a*tanh(v/PILL_SQUASH_SPEED)/PILL_SQUASH_ACCELERATION)
             val la=wl*wl*(PILL_LEAD*tanh(v/PILL_LEAD_SPEED)-l)-2*PILL_LEAD_DAMPING*wl*leadSpeed
             val sa=-ws*ws*s-2*PILL_SQUASH_DAMPING*ws*squashSpeed+push
-            val goal=maxOf(PILL_BULGE_SPEED_SHARE*tanh(abs(v)/PILL_BULGE_SPEED),if(held) PILL_HELD_BULGE else 0f)+PILL_SQUASH_BULGE*maxOf(0f,-s)
+            // The bar shares the capsule's rhythm: it swells while the body stretches and is pressed in while it is compressed.
+            val goal=maxOf(PILL_BULGE_SPEED_SHARE*tanh(abs(v)/PILL_BULGE_SPEED),if(held) PILL_HELD_BULGE else 0f)+PILL_SQUASH_BULGE*s
             val ba=wb*wb*(goal-b)-2*PILL_BULGE_DAMPING*wb*bulgeSpeed
             // Semi-implicit Euler: velocities first, then positions – stable for these stiff springs at this step.
             v+=a*h;x+=v*h
@@ -152,12 +155,12 @@ internal const val PILL_SQUASH_DAMPING=.4f
 internal const val PILL_SQUASH_FORCE=280f
 internal const val PILL_SQUASH_ACCELERATION=300f
 internal const val PILL_SQUASH_SPEED=4f
-internal const val PILL_BULGE_RATE=18f
-internal const val PILL_BULGE_DAMPING=.6f
+internal const val PILL_BULGE_RATE=15f
+internal const val PILL_BULGE_DAMPING=.55f
 internal const val PILL_BULGE_SPEED=6f
 internal const val PILL_BULGE_SPEED_SHARE=.9f
 internal const val PILL_HELD_BULGE=.55f
-internal const val PILL_SQUASH_BULGE=1.5f
+internal const val PILL_SQUASH_BULGE=3f
 /** A drop landing on the bar presses the capsule by about 12 %. */
 internal const val PILL_KICK=4f
 
