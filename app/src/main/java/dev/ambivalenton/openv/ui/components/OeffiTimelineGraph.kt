@@ -17,6 +17,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
@@ -167,6 +168,9 @@ private fun OeffiTimelineGraphBody(
     highlightedId: String? = null,
 ) {
     val palette = timelineColorPalette()
+    // Build 180: the journey's start and destination times stand out with two accents of the theme.
+    val endAccents = rememberTimelineEndAccents()
+    val graphicBorder = dev.ambivalenton.openv.ui.theme.LocalAppVisuals.current.theme.chartGraphicBorder()
     val settings=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current
     val barStyle=dev.ambivalenton.openv.ui.theme.LocalTimelineTheme.current.style
     // The same silhouette the bars cast their shadow with.
@@ -430,18 +434,25 @@ private fun OeffiTimelineGraphBody(
                             @Composable fun Chip(placed: PlacedClock, leavingChip: Boolean) {
                                 val clock = placed.label
                                 val segment = trip.segments.getOrNull(clock.segmentIndex)?.takeUnless { it.isWalk } ?: return
+                                val end = timelineClockEnd(trip, clock.key)
                                 TimelineClockChip(clockTime(clock.time), clock.placement, palette[segment.lineType].rail,
                                     Modifier.liveSpan(topOf(placed), alpha = alphaOf(placed, leavingChip)).width(chipWidth).height(clockHeight)
-                                        .clearAndSetSemantics {if (!leavingChip) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement}},
-                                    tuckPx = if (barStyle.open) null else { { tuckUnder(rides.value[clock.segmentIndex]) } })
+                                        .clearAndSetSemantics {if (!leavingChip) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
+                                            end?.let {this[TimelineClockEndKey]=it}}},
+                                    tuckPx = if (barStyle.open) null else { { tuckUnder(rides.value[clock.segmentIndex]) } },
+                                    emphasis = endAccents.of(end))
                             }
                             @Composable fun Inside(placed: PlacedClock, leavingClock: Boolean) {
                                 val clock = placed.label
                                 val segment = trip.segments.getOrNull(clock.segmentIndex)?.takeUnless { it.isWalk } ?: return
+                                val end = timelineClockEnd(trip, clock.key)
+                                val emphasis = endAccents.of(end)?.let { timelineChipColors(palette[segment.lineType].rail).emphasised(it, graphicBorder) }
                                 InsideBarClock(clockTime(clock.time), palette[segment.lineType].content,
                                     Modifier.align(Alignment.TopCenter).liveSpan(topOf(placed), alpha = alphaOf(placed, leavingClock))
                                         .width(barWidth).height(clockHeight)
-                                        .clearAndSetSemantics {if (!leavingClock) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement}})
+                                        .clearAndSetSemantics {if (!leavingClock) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
+                                            end?.let {this[TimelineClockEndKey]=it}}},
+                                    emphasis = emphasis, chipWidth = chipWidth)
                             }
                             fun chipsOf(list: List<PlacedClock>) = list.filter {
                                 it.label.placement == TimelineClockPlacement.ABOVE_BAR || it.label.placement == TimelineClockPlacement.BELOW_BAR
@@ -492,7 +503,9 @@ private fun OeffiTimelineGraphBody(
                                             @Composable fun ClockInFrame(placed: PlacedClock, leavingClock: Boolean) {
                                                 val clock = placed.label
                                                 val clockAccent = if (clock.walking) null else trip.segments.getOrNull(clock.segmentIndex)?.let { palette[it.lineType].rail }
-                                                val ink = timelineChipColors(clockAccent).ink
+                                                val end = if (clock.walking) null else timelineClockEnd(trip, clock.key)
+                                                val frameColors = timelineChipColors(accent)
+                                                val ink = endAccents.of(end)?.let { timelineEndInk(it, frameColors.container) } ?: timelineChipColors(clockAccent).ink
                                                 val alignment = if (clock.placement == TimelineClockPlacement.WALK_TOP) Alignment.TopCenter else Alignment.BottomCenter
                                                 val requiredRoom = if (labels.size > 1 && placed != preferred) clockHeightPx * 2f else clockHeightPx - 2f * d
                                                 TimelineClockText(clockTime(clock.time), ink, vehicle = !clock.walking,
@@ -503,6 +516,7 @@ private fun OeffiTimelineGraphBody(
                                                         }.clearAndSetSemantics {
                                                             if (!leavingClock) {
                                                                 testTag = "timeline-${clock.key}-${trip.id}"
+                                                                end?.let { this[TimelineClockEndKey] = it }
                                                                 this[TimelineClockForm] = clock.placement
                                                             }
                                                         })
@@ -603,7 +617,20 @@ private fun Modifier.liveSpan(top: () -> Float, height: (() -> Int)? = null, alp
 internal const val INSIDE_CLOCK_CONTOUR_PX=2f
 
 /** A departure or arrival time inside its bar, without a frame. */
-@Composable internal fun InsideBarClock(text:String,ink:Color,modifier:Modifier=Modifier) {
+@Composable internal fun InsideBarClock(text:String,ink:Color,modifier:Modifier=Modifier,
+    /** Build 180: a journey end sits on a small chip of its accent inside the bar instead of plain text. */
+    emphasis:TimelineChipColors?=null,chipWidth:Dp?=null) {
+    if(emphasis!=null) {
+        Box(modifier,contentAlignment=Alignment.Center) {
+            Box(Modifier.then(if(chipWidth!=null) Modifier.width(chipWidth) else Modifier.fillMaxWidth()).fillMaxHeight().padding(vertical=1.dp)
+                .background(emphasis.container,androidx.compose.foundation.shape.RoundedCornerShape(50))
+                .border(emphasis.border,emphasis.contour,androidx.compose.foundation.shape.RoundedCornerShape(50))
+                .padding(horizontal=4.dp),contentAlignment=Alignment.Center) {
+                TimelineClockText(text,emphasis.ink,vehicle=true)
+            }
+        }
+        return
+    }
     val density=LocalDensity.current
     val contour=if(ink.luminance()>.5f) Color.Black else Color.White
     val base=timelineClockStyle(vehicle = true).copy(textAlign=TextAlign.Center)
@@ -614,6 +641,9 @@ internal const val INSIDE_CLOCK_CONTOUR_PX=2f
         FittedText(text, Modifier.fillMaxWidth(), style=base, color=ink, maxLines=1)
     }
 }
+
+/** Build 180 · which journey end a time marks (for tests; not read out). */
+internal val TimelineClockEndKey = androidx.compose.ui.semantics.SemanticsPropertyKey<TimelineClockEnd>("TimelineClockEnd")
 
 /** The form a time is shown in (for tests; not read out, the column has its own description). */
 internal val TimelineClockForm = androidx.compose.ui.semantics.SemanticsPropertyKey<TimelineClockPlacement>("TimelineClockForm")

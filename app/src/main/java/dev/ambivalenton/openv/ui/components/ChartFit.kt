@@ -23,7 +23,10 @@ import kotlin.math.*
 data class ChartColumns(val count: Int, val widthPx: Int)
 
 /** At least [minimum] columns; wider screens show more, never a cut column once snapped. */
-internal fun chartColumns(plotWidthPx: Int, preferredWidthPx: Float, minimum: Int = 5): ChartColumns {
+/** Build 180 · the chart always shows at least this many bars side by side. */
+internal const val CHART_MIN_COLUMNS = 5
+
+internal fun chartColumns(plotWidthPx: Int, preferredWidthPx: Float, minimum: Int = CHART_MIN_COLUMNS): ChartColumns {
     val width = plotWidthPx.coerceAtLeast(1)
     val count = max(minimum, floor(width / preferredWidthPx.coerceAtLeast(1f)).toInt()).coerceAtLeast(1)
     return ChartColumns(count, (width / count).coerceAtLeast(1))

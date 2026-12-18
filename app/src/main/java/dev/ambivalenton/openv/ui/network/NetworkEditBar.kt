@@ -82,14 +82,46 @@ internal object NetworkEditBarGeometry {
     val BOX_HEIGHT = OPEN_HEIGHT - 8.dp
     /** Inset of the outer buttons from the bar's ends. */
     val INSET = (HEIGHT - BUTTON) / 2
-    /** Room of the check at the right end (no box of its own). */
-    val CHECK_AREA = INSET + BUTTON + 10.dp
     /** Gap between the two boxes in the middle of the bar. */
     val BOX_GAP = 6.dp
+    /**
+     * Build 180 · how far the ends of the open bar keep the check and the boxes from its sides. With large corners
+     * (the corner setting turned up, leaf-shaped themes) the fixed [INSET] let the bar's rounded end cut the check.
+     * The check counts as a circle (with its shadow), a box as its rounded end; both must lie inside [shape] at
+     * the bar's open size of [width] × [height] px.
+     */
+    fun endInsets(shape: androidx.compose.foundation.shape.CornerBasedShape, width: Float, height: Float,
+        density: androidx.compose.ui.unit.Density): EndInsets = with(density) {
+        val middle = (OPEN_HEIGHT / 2).toPx()
+        // The clearance is the middle of a circle 2 dp larger than the button; the button keeps that margin to the outline.
+        val check = cornerClearance(shape, width, height, density, middle, (BUTTON / 2 + 2.dp).toPx()) - (BUTTON / 2).toPx()
+        val box = cornerClearance(shape, width, height, density, middle, (BOX_HEIGHT / 2).toPx()) - (BOX_HEIGHT / 2).toPx()
+        EndInsets(maxOf(INSET, check.toDp()), maxOf(INSET, box.toDp()))
+    }
+    data class EndInsets(val check: Dp, val box: Dp) {
+        /** Room of the check at its end of the bar. */
+        val checkArea get() = check + BUTTON + 10.dp
+    }
     /** Reveal of each element as a share of the morph, right to left: check, plus, gear. */
     const val CHECK_START = .12f
     const val ADD_START = .3f
     const val SETTINGS_START = .46f
+}
+
+/**
+ * Build 180 · the distance of a circle's middle from the side of [shape] (a box of [width] × [height] px) at which the
+ * circle – of [radius], its middle [fromEdge] px from the upper or lower edge – lies wholly inside the outline.
+ */
+internal fun cornerClearance(shape: androidx.compose.foundation.shape.CornerBasedShape, width: Float, height: Float,
+    density: androidx.compose.ui.unit.Density, fromEdge: Float, radius: Float): Float {
+    var need = radius
+    for (i in 0..32) {
+        val angle = -Math.PI / 2 + Math.PI * i / 32
+        val dy = (kotlin.math.sin(angle) * radius).toFloat(); val dx = (kotlin.math.cos(angle) * radius).toFloat()
+        val inset = dev.ambivalenton.openv.ui.components.capsuleSideInset(shape, width, height, density, fromEdge + dy)
+        need = maxOf(need, inset + dx)
+    }
+    return need
 }
 
 internal fun stagger(progress: Float, start: Float) = ((progress - start) / (1f - start)).coerceAtLeast(0f)
@@ -189,8 +221,14 @@ fun NetworkEditBar(
                 val toolFill = lerp(container, if (dark) Color.White else scheme.surface, if (dark) .24f else .85f).compositeOver(scheme.surface)
                 val toolInk = contrastContentColor(toolFill)
                 val boxInk = contrastContentColor(boxFill)
+                // Build 180: the ends keep the check and the boxes inside the bar's corners, however round they are.
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val openShape = appCorner(geometry.OPEN_HEIGHT / 2)
+                val ends = remember(openShape, full, density) {
+                    with(density) { geometry.endInsets(openShape, full.toPx(), (geometry.OPEN_HEIGHT + geometry.INFO_HEIGHT).toPx(), density) }
+                }
                 // Both boxes share the room left of the check equally, so neither label is cut.
-                val boxWidth = ((full - geometry.CHECK_AREA - geometry.INSET - geometry.BOX_GAP) / 2).coerceAtLeast(geometry.BUTTON)
+                val boxWidth = ((full - ends.checkArea - ends.box - geometry.BOX_GAP) / 2).coerceAtLeast(geometry.BUTTON)
                 val middleWidth = boxWidth
                 val leftWidth = boxWidth
                 // Build 104: the gestures of the edit mode in three short cells across the whole bar.
@@ -204,16 +242,16 @@ fun NetworkEditBar(
                     translationY = 10.dp.toPx() * zoneIn
                 }
                 Box(Modifier.matchParentSize().then(toolsHidden)) {
-                ToolBox(rightGap = geometry.CHECK_AREA + boxWidth + geometry.BOX_GAP, boxWidth = leftWidth, reveal = stagger(progress, geometry.SETTINGS_START),
+                ToolBox(rightGap = ends.checkArea + boxWidth + geometry.BOX_GAP, boxWidth = leftWidth, reveal = stagger(progress, geometry.SETTINGS_START),
                     active = active && !deleting, label = tr("Favoriten-Einstellungen"), tag = "network-settings", boxFill = boxFill, boxInk = boxInk,
                     fill = toolFill, icon = R.drawable.ic_settings, tint = toolInk, motion = IconTapMotion.NUDGE, onClick = onSettings,
                     shape = null, buttonSize = geometry.BUTTON)
-                ToolBox(rightGap = geometry.CHECK_AREA, boxWidth = middleWidth, reveal = stagger(progress, geometry.ADD_START),
+                ToolBox(rightGap = ends.checkArea, boxWidth = middleWidth, reveal = stagger(progress, geometry.ADD_START),
                     active = active && !deleting, label = tr("Favorit hinzufügen"), tag = "network-add", boxFill = boxFill, boxInk = boxInk,
                     fill = toolFill, icon = R.drawable.ic_add, tint = toolInk, motion = IconTapMotion.QUARTER_TURN, onClick = onAdd,
                     shape = contrastingAddShape(), buttonSize = geometry.ADD_BUTTON)
                 ToolButton(
-                    slotEnd = geometry.INSET, reveal = stagger(progress, geometry.CHECK_START), active = active && !deleting,
+                    slotEnd = ends.check, reveal = stagger(progress, geometry.CHECK_START), active = active && !deleting,
                     label = tr("Fertig"), tag = "network-done", fill = scheme.primary,
                     icon = R.drawable.ic_check, tint = scheme.onPrimary, motion = IconTapMotion.DRAW, onClick = onDone,
                 )

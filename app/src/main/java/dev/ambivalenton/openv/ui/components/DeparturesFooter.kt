@@ -141,15 +141,21 @@ import dev.ambivalenton.openv.ui.theme.contrastContentColor
                 val toolFill = lerp(container, if (dark) Color.White else scheme.surface, if (dark) .24f else .85f).compositeOver(scheme.surface)
                 val toolInk = contrastContentColor(toolFill)
                 val boxInk = contrastContentColor(boxFill)
-                val boxWidth = ((full - geometry.CHECK_AREA - geometry.INSET - geometry.BOX_GAP) / 2).coerceAtLeast(geometry.BUTTON)
-                ToolButton(slotEnd = geometry.INSET, reveal = stagger(progress, geometry.CHECK_START), active = editing,
+                // Build 180: like the network plan's bar, the ends keep the check and the boxes inside round corners.
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val openShape = appCorner(geometry.OPEN_HEIGHT / 2)
+                val ends = remember(openShape, full, density) {
+                    with(density) { geometry.endInsets(openShape, full.toPx(), geometry.OPEN_HEIGHT.toPx(), density) }
+                }
+                val boxWidth = ((full - ends.checkArea - ends.box - geometry.BOX_GAP) / 2).coerceAtLeast(geometry.BUTTON)
+                ToolButton(slotEnd = ends.check, reveal = stagger(progress, geometry.CHECK_START), active = editing,
                     label = tr("Fertig"), tag = "board-edit-done", fill = scheme.primary, icon = R.drawable.ic_check, tint = scheme.onPrimary,
                     motion = IconTapMotion.DRAW, onClick = onDone, fromStart = true)
-                ToolBox(rightGap = geometry.CHECK_AREA, boxWidth = boxWidth, reveal = stagger(progress, geometry.ADD_START), active = editing,
+                ToolBox(rightGap = ends.checkArea, boxWidth = boxWidth, reveal = stagger(progress, geometry.ADD_START), active = editing,
                     label = tr("Liste bearbeiten"), tag = "board-edit-list", boxFill = boxFill, boxInk = boxInk, fill = toolFill,
                     icon = R.drawable.ic_list, tint = toolInk, motion = IconTapMotion.NUDGE, onClick = onStops, shape = null,
                     buttonSize = geometry.BUTTON, fromStart = true)
-                ToolBox(rightGap = geometry.CHECK_AREA + boxWidth + geometry.BOX_GAP, boxWidth = boxWidth,
+                ToolBox(rightGap = ends.checkArea + boxWidth + geometry.BOX_GAP, boxWidth = boxWidth,
                     reveal = stagger(progress, geometry.SETTINGS_START), active = editing, label = tr("Design"), tag = "board-edit-design",
                     boxFill = boxFill, boxInk = boxInk, fill = toolFill, icon = R.drawable.ic_palette, tint = toolInk,
                     motion = IconTapMotion.WIGGLE, onClick = onDesign, shape = null, buttonSize = geometry.BUTTON, fromStart = true)

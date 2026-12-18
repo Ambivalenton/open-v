@@ -1,0 +1,5 @@
+• Die Kapsel der Navigationspille gleitet in einer fließenden Bewegung von Tab zu Tab.
+• Start- und Zielzeit sind im Balkendiagramm leicht hervorgehoben. Es zeigt immer mindestens fünf Balken.
+• Überschriften stehen linksbündig über einer ruhigen, flachen Welle.
+• Der Tauschen-Pfeil leuchtet auch mit dem Standort als Start.
+• Der Haken der Netzplan-Leiste bleibt bei runden Ecken sichtbar.
