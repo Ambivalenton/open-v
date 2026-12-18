@@ -44,33 +44,32 @@ import kotlin.math.PI
 import kotlin.math.abs
 
 /*
- * Build 175 · the heading wave is a quiet ornament, no loading bar. The word stands in the middle of the screen; a wave
- * runs across the whole width behind it. It starts flat at both screen edges and grows towards the middle until, where
- * the word begins, it reaches a quarter of its original height. The word and the trailing button cut the wave out;
- * every piece keeps its rounded ends. The wave is mirror-symmetric about the middle, so with the cut-outs filled in it
- * would look the same on both sides; next to a button it is therefore already higher than at the same place on the
- * left edge. It drifts outwards very slowly (one wavelength in about 16 s); with reduced motion the line is straight.
+ * Build 180 · the heading wave is a divider line that is just recognisable as a wave. One small, constant height over
+ * the whole row (no envelope that starts flat and grows any more) and a long wavelength; it drifts very slowly, away
+ * from the word. Headings on the pages (Suchen, Übersicht, Abfahrten) stand at the start of the row and the wave runs
+ * from the word to the end; the group headings of the settings stay in the middle with the wave on both sides,
+ * mirror-symmetric. The word and a trailing button cut the wave out, every piece keeps its rounded ends. With reduced
+ * motion the line is straight.
  */
 
-/** Size of one heading wave: line width, gap around the cut-outs, the smallest wavelength. */
-private class HeadingWave(val stroke: Dp, val gap: Dp, val minWavelength: Dp)
+/** Size of one heading wave: line width, gap around the cut-outs, the wave's constant height and its wavelength. */
+private class HeadingWave(val stroke: Dp, val gap: Dp, val amplitude: Dp, val wavelength: Dp)
 
-private val SectionWave = HeadingWave(stroke = 2.4.dp, gap = 7.dp, minWavelength = 40.dp)
-private val GroupWave = HeadingWave(stroke = 1.8.dp, gap = 6.dp, minWavelength = 32.dp)
+private val SectionWave = HeadingWave(stroke = 2.4.dp, gap = 8.dp, amplitude = HEADING_WAVE_AMPLITUDE_DP.dp, wavelength = 64.dp)
+private val GroupWave = HeadingWave(stroke = 1.8.dp, gap = 6.dp, amplitude = (HEADING_WAVE_AMPLITUDE_DP * .8f).dp, wavelength = 48.dp)
 
+/** Build 180: the wave's height on either side of its middle line – small enough to read as a divider. */
+internal const val HEADING_WAVE_AMPLITUDE_DP = 1.4f
 /** Seconds for the wave to drift by one wavelength; the phase is written about 15 times a second. */
-internal const val HEADING_WAVE_PERIOD_SECONDS = 16f
+internal const val HEADING_WAVE_PERIOD_SECONDS = 20f
 private const val HEADING_FRAME_NANOS = 66_000_000L
 
 /**
- * Height of the heading wave at [x] (pure, never NaN): 0 at both edges of a row [width] wide, rising smoothly to 1 at
- * [reach] from the edge (where the word begins) and staying 1 beyond. Symmetric about the middle of the row.
+ * Offset of the heading wave from its middle line at [distance] px from the word (pure): the same height
+ * everywhere, travelling away from the word as [phase] grows.
  */
-internal fun headingWaveEnvelope(x: Float, width: Float, reach: Float): Float {
-    if (!(width > 0f) || !(reach > 0f)) return 0f
-    val fromEdge = minOf(x, width - x).coerceAtLeast(0f)
-    return smoothstep(0f, reach, fromEdge)
-}
+internal fun headingWaveOffset(distance: Float, amplitude: Float, wavelength: Float, phase: Float): Float =
+    if (!(wavelength > 0f)) 0f else amplitude * kotlin.math.sin(distance * 2f * PI.toFloat() / wavelength - phase)
 
 /** The parts of [0, width] that remain when every interval of [cuts] is taken out (pure). */
 internal fun headingWavePieces(width: Float, cuts: List<ClosedFloatingPointRange<Float>>): List<ClosedFloatingPointRange<Float>> {
@@ -83,28 +82,28 @@ internal fun headingWavePieces(width: Float, cuts: List<ClosedFloatingPointRange
 }
 
 /**
- * A heading that stands on the page itself ("Favoriten", "Häufig gesucht", "Anzeigetafel" …). It spans the whole row
- * and centres its word on the screen. [trailing] is a control at the end of the row (a delete button, a filter): the
- * word stays clear of it and the wave is cut out there. [endReserve] does the same for a control that lies over the
- * heading from outside (the pencil of the favourites, which opens into a bar across the row).
+ * A heading that stands on the page itself ("Favoriten", "Häufig gesucht", "Anzeigetafel" …). It spans the whole row,
+ * its word at the start (build 180) and the wave running from it to the end. [trailing] is a control at the end of the
+ * row (a delete button, a filter): the word stays clear of it and the wave is cut out there. [endReserve] does the same
+ * for a control that lies over the heading from outside (the pencil of the favourites, which opens into a bar).
  */
 @Composable
 fun SectionHeading(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleLarge,
     endReserve: Dp = 0.dp, trailing: (@Composable () -> Unit)? = null) {
     WaveHeading(text, modifier.testTag("section-heading"), style.copy(fontWeight = FontWeight.SemiBold), SectionWave,
-        textTag = "section-heading-text", endReserve = endReserve, trailing = trailing)
+        textTag = "section-heading-text", endReserve = endReserve, trailing = trailing, centered = false)
 }
 
-/** Build 173 · the heading of a group of settings ("Deine Daten & Hilfe" …), in the same language, smaller. */
+/** Build 173 · the heading of a group of settings ("Deine Daten & Hilfe" …), in the same language, smaller and centred. */
 @Composable
 fun GroupHeading(text: String, modifier: Modifier = Modifier) {
-    WaveHeading(text, modifier, MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold), GroupWave,
-        textTag = null, endReserve = 0.dp, trailing = null)
+    WaveHeading(text, modifier.testTag("group-heading"), MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold), GroupWave,
+        textTag = "group-heading-text", endReserve = 0.dp, trailing = null, centered = true)
 }
 
 @Composable
 private fun WaveHeading(text: String, modifier: Modifier, style: TextStyle, wave: HeadingWave, textTag: String?, endReserve: Dp,
-    trailing: (@Composable () -> Unit)?) {
+    trailing: (@Composable () -> Unit)?, centered: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val ink = headingInk(scheme, LocalWallpaperStage.current?.average(scheme.background))
     val quiet = LocalAppSettings.current.reduceMotion
@@ -126,11 +125,11 @@ private fun WaveHeading(text: String, modifier: Modifier, style: TextStyle, wave
     var placed by remember { mutableStateOf<Rect?>(null) }
     var lineSpan by remember { mutableStateOf<Pair<Float, Float>?>(null) }
     val path = remember { Path() }
-    // The width of the trailing control, measured; the word keeps the same distance from both screen edges.
+    // The width of the trailing control, measured; a centred word keeps the same distance from both screen edges.
     var trailingWidth by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
     val reserve = maxOf(endReserve, trailingWidth)
-    Box(modifier.fillMaxWidth().semantics { heading() }, contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().semantics { heading() }, contentAlignment = if (centered) Alignment.Center else Alignment.CenterStart) {
         Canvas(Modifier.matchParentSize()) {
             val box = placed ?: return@Canvas
             val (inkLeft, inkRight) = lineSpan ?: return@Canvas
@@ -140,16 +139,13 @@ private fun WaveHeading(text: String, modifier: Modifier, style: TextStyle, wave
             val width = size.width
             if (width < 2f) return@Canvas
             val cy = word.center.y
-            val amplitude = ((word.height - stroke) / 2f).coerceIn(0f, 16.dp.toPx()) * .25f
-            val wavelength = maxOf(wave.minWavelength.toPx(), word.height * 1.9f)
+            val amplitude = wave.amplitude.toPx()
+            val wavelength = wave.wavelength.toPx()
             val mid = width / 2f
-            // Symmetric about the middle: the word's half-width decides where the full height is reached on both sides.
-            val reach = (mid - word.width / 2f - gap).coerceAtLeast(1f)
             val cuts = buildList {
-                add((mid - word.width / 2f - gap)..(mid + word.width / 2f + gap))
+                add((word.left - gap)..(word.right + gap))
                 if (reserve > 0.dp) add((width - reserve.toPx() - gap)..width)
             }
-            val k = 2f * PI.toFloat() / wavelength
             val shift = if (quiet) 0f else phase.floatValue
             for (piece in headingWavePieces(width, cuts)) {
                 // Round caps reach half a line beyond the ends; pull the ends in so each cap ends at the cut.
@@ -161,19 +157,22 @@ private fun WaveHeading(text: String, modifier: Modifier, style: TextStyle, wave
                     path.moveTo(x0, cy)
                     path.lineTo(x1, cy)
                 } else path.waveThrough(x0, x1, 1.5.dp.toPx()) { x ->
-                    // Ripples run outwards from the middle, the same on both sides.
-                    cy + amplitude * headingWaveEnvelope(x, width, reach) * kotlin.math.sin(abs(x - mid) * k - shift)
+                    // Ripples run away from the word: outwards from the middle, or from the word to the end of the row.
+                    val distance = if (centered) abs(x - mid) else x - word.right
+                    cy + headingWaveOffset(distance, amplitude, wavelength, shift)
                 }
                 drawWave(path, fill, stroke, shadow = !quiet)
             }
         }
-        FittedText(text, Modifier.padding(horizontal = reserve + wave.gap + wave.stroke, vertical = 2.dp)
+        FittedText(text, Modifier.padding(start = if (centered) reserve + wave.gap + wave.stroke else 0.dp,
+                end = reserve + wave.gap + wave.stroke, top = 2.dp, bottom = 2.dp)
             .onPlaced { coordinates ->
                 val bounds = coordinates.boundsInParent()
                 if (placed != bounds) placed = bounds
             }
             .then(if (textTag != null) Modifier.testTag(textTag) else Modifier), color = fill,
-            style = style.copy(shadow = Shadow(halo.copy(alpha = .55f), Offset.Zero, glow)), textAlign = TextAlign.Center,
+            style = style.copy(shadow = Shadow(halo.copy(alpha = .55f), Offset.Zero, glow)),
+            textAlign = if (centered) TextAlign.Center else TextAlign.Start,
             onTextLayout = { layout ->
                 val lines = (0 until layout.lineCount)
                 val extent = if (lines.isEmpty()) null

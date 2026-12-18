@@ -654,7 +654,9 @@ fun SearchScreen(
                     // it the box may use the whole width (and stays as narrow as its text otherwise).
                     // Build 122: the swap button is always there (faint without a destination), so it is found.
                     val arrowShown = !originOpen
-                    val swapReady = effectiveStart != null && destination?.routable == true
+                    // Build 180: with the location as start the swap works without a fix on screen (swapPlaces measures one
+                    // first), so the arrow is lit as soon as a destination is chosen – not only after the first swap.
+                    val swapReady = dev.ambivalenton.openv.ui.components.swapArrowReady(destination?.routable == true, effectiveStart != null, gpsOn)
                     val arrowRoom by androidx.compose.animation.core.animateDpAsState(if (arrowShown) 56.dp else 0.dp,
                         if (motionOff) androidx.compose.animation.core.snap() else spring(dampingRatio = .7f, stiffness = 380f), label = "swap-arrow-room")
                     SwapPlacesArrow(arrowShown, {

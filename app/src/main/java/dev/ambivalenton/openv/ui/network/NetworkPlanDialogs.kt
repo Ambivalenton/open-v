@@ -20,7 +20,7 @@ import dev.ambivalenton.openv.localization.tr
 import dev.ambivalenton.openv.ui.components.FavoriteBadge
 import dev.ambivalenton.openv.ui.components.FittedText
 
-/** Below the plan: edit hints, the tray and the undo of a removal. */
+/** Below the plan: the tray and the undo of a removal. */
 @Composable
 fun NetworkPlanFooter(store: StoredState, editing: Boolean, trayPick: String?,
                       onTrayPick: (String) -> Unit, onUndo: (() -> Unit)?,
@@ -29,9 +29,7 @@ fun NetworkPlanFooter(store: StoredState, editing: Boolean, trayPick: String?,
     val scheme = MaterialTheme.colorScheme
     // No summary line ("Ab …: …") below the plan any more; the times sit on the lines.
     if (editing) {
-        if (dev.ambivalenton.openv.ui.components.hintsShown)
-            Text(tr("Kurz halten und ziehen verschiebt · Wischen von Favorit zu Favorit verbindet · Tippen bearbeitet · Linie antippen wählt die Richtung"),
-                style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+        // Build 180: no gesture text below the plan any more; the open edit bar above it explains the gestures.
         val tray = store.favorites.filter { store.network.node(it.id)?.point == null }
         if (tray.isNotEmpty()) {
             Text(tr("Ablage"), style = MaterialTheme.typography.titleSmall)

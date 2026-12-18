@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
@@ -122,6 +123,72 @@ internal data class TimelineChipColors(val container: Color, val contour: Color,
         visuals.theme.chartBorderWidth().coerceAtMost(2.dp))
 }
 
+/** Build 180 · the two ends of a journey in the chart: the first vehicle's departure and the last vehicle's arrival. */
+enum class TimelineClockEnd { START, DESTINATION }
+
+/** Which end of [trip] the time with [key] marks (walks before and after do not count), or null. */
+fun timelineClockEnd(trip: dev.ambivalenton.openv.data.model.Trip, key: String): TimelineClockEnd? {
+    val first = trip.segments.indexOfFirst { !it.isWalk }
+    if (first < 0) return null
+    val last = trip.segments.indexOfLast { !it.isWalk }
+    return when (key) {
+        "ride-start-$first" -> TimelineClockEnd.START
+        "ride-end-$last" -> TimelineClockEnd.DESTINATION
+        else -> null
+    }
+}
+
+/** The two accent colours of the journey's ends. */
+internal data class TimelineEndAccents(val start: Color, val destination: Color) {
+    fun of(end: TimelineClockEnd?) = when (end) { TimelineClockEnd.START -> start; TimelineClockEnd.DESTINATION -> destination; null -> null }
+}
+
+/**
+ * Build 180 · start and destination take two accents of the theme instead of a bar's line colour, so they stand
+ * apart from every bar design (filled, outlined, striped, …) and line colour: the start the primary colour, the
+ * destination the tertiary one. Where a palette has no second hue (tertiary and secondary as close to the primary
+ * as in many single-colour themes), the destination turns the primary's hue by 150°; greys stay grey.
+ */
+internal fun timelineEndAccents(primary: Color, secondary: Color, tertiary: Color): TimelineEndAccents {
+    fun far(a: Color, b: Color): Boolean {
+        val dr = a.red - b.red; val dg = a.green - b.green; val db = a.blue - b.blue
+        return kotlin.math.sqrt(dr * dr + dg * dg + db * db) > .22f
+    }
+    val destination = when {
+        far(tertiary, primary) -> tertiary
+        far(secondary, primary) -> secondary
+        else -> {
+            val hct = dev.ambivalenton.openv.color.utilities.Hct.fromInt(primary.toArgb())
+            if (hct.chroma < 12.0) primary
+            else Color(dev.ambivalenton.openv.color.utilities.Hct.from((hct.hue + 150.0) % 360.0, hct.chroma, hct.tone).toInt())
+        }
+    }
+    return TimelineEndAccents(primary, destination)
+}
+
+@Composable internal fun rememberTimelineEndAccents(): TimelineEndAccents {
+    val scheme = MaterialTheme.colorScheme
+    return remember(scheme.primary, scheme.secondary, scheme.tertiary) { timelineEndAccents(scheme.primary, scheme.secondary, scheme.tertiary) }
+}
+
+/**
+ * Build 180 · a chip of an end time, lightly raised: its surface takes a faint tint of [accent], the contour the
+ * accent itself (graphic designs keep their ink outline), the digits the accent at a readable tone (AA on the chip).
+ */
+internal fun TimelineChipColors.emphasised(accent: Color, graphicBorder: Boolean): TimelineChipColors {
+    val tinted = androidx.compose.ui.graphics.lerp(container, accent.copy(alpha = 1f), TIMELINE_END_TINT).compositeOver(container)
+    return TimelineChipColors(tinted, if (graphicBorder) contour else accent.copy(alpha = 1f).compositeOver(tinted),
+        timelineEndInk(accent, tinted), maxOf(border, 1.5.dp))
+}
+
+/** The accent as a readable ink on [background] (contrast at least 4.5:1). */
+internal fun timelineEndInk(accent: Color, background: Color): Color =
+    Color(dev.ambivalenton.openv.ui.theme.readableForeground(accent.copy(alpha = 1f).toArgb().toLong() and 0xffffffffL,
+        background.copy(alpha = 1f).toArgb().toLong() and 0xffffffffL).toInt())
+
+/** How strongly an end chip's surface takes its accent. */
+internal const val TIMELINE_END_TINT = .16f
+
 /**
  * The digits of a chart time. An actually changed time rolls in with a short spring (new delay or
  * caught-up delay); "Bewegung reduzieren" swaps it without motion. [vehicle] times are bold.
@@ -167,9 +234,12 @@ internal fun TimelineClockChip(
     accent: Color?,
     modifier: Modifier,
     tuckPx: (() -> Float)? = null,
+    /** Build 180: the accent of a journey end (start or destination), which raises the chip lightly. */
+    emphasis: Color? = null,
 ) {
     val visuals = LocalAppVisuals.current
-    val colors = timelineChipColors(accent)
+    val plain = timelineChipColors(accent)
+    val colors = if (emphasis == null) plain else plain.emphasised(emphasis, visuals.theme.chartGraphicBorder())
     val shape = remember(visuals, placement, tuckPx != null) { timelineClockChipShape(visuals, placement, tuckPx != null) }
     Box(
         modifier.drawWithCache {

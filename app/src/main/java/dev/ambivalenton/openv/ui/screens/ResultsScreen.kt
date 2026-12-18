@@ -168,8 +168,8 @@ fun ResultsScreen(
             .coerceAtLeast(if (flat) 244.dp * fontScale.coerceIn(1f, 1.5f) else 200.dp)
         val columns = remember(constraints.maxWidth, fontScale, density.density, flat) {
             dev.ambivalenton.openv.ui.components.chartColumns(constraints.maxWidth - with(density) { timelineAxisWidth(fontScale).roundToPx() },
-                with(density) { timelineColumnWidth(fontScale).toPx() },
-                minimum = if (fontScale > 1.25f || maxWidth < 320.dp) 3 else 5).let { fit ->
+                // Build 180: always at least five bars side by side, also with large type or a narrow window.
+                with(density) { timelineColumnWidth(fontScale).toPx() }, minimum = dev.ambivalenton.openv.ui.components.CHART_MIN_COLUMNS).let { fit ->
                 if (flat && fit.count > 6) ChartColumns(6,
                     (constraints.maxWidth - with(density) { timelineAxisWidth(fontScale).roundToPx() }) / 6)
                 else fit

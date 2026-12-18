@@ -1902,7 +1902,6 @@ internal val englishStrings: Map<String, String> = buildMap {
     put("Kupfer", "Copper")
     put("Kupferglas", "Copper Glass")
     put("Kupferplatine", "Copper Circuit")
-    put("Kurz halten und ziehen verschiebt · Wischen von Favorit zu Favorit verbindet · Tippen bearbeitet · Linie antippen wählt die Richtung", "Hold briefly and drag to move · Swipe from favourite to favourite to connect · Tap to edit · Tap a line to choose its direction")
     put("Kurz halten, dann das Rechteck auf die gewünschte Größe ziehen (3 × 3 bis 12 × 12). Beim Vergrößern bleiben Favoriten, Linien und Richtungen erhalten. Beim Verkleinern kommen Favoriten außerhalb des Rasters in die Ablage; ihre Linien bleiben gespeichert.", "Hold briefly, then drag the rectangle to the size you want (3 × 3 to 12 × 12). Enlarging keeps favourites, lines and directions. Shrinking moves favourites outside the grid to the tray; their lines stay saved.")
     put("Kurz pausiert · %1\$s", "Briefly paused · %1\$s")
     put("Kurze Anleitung", "Quick guide")

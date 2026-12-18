@@ -61,6 +61,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
 import androidx.compose.ui.graphics.TransformOrigin
@@ -124,7 +125,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
     val direction=androidx.compose.ui.platform.LocalLayoutDirection.current
     val view=LocalView.current;val scope=rememberCoroutineScope()
     val quiet=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current.reduceMotion
-    val shell=remember {PillShellMotion()};val flash=remember {Animatable(0f)}
+    val flash=remember {Animatable(0f)}
     var flashTab by remember {mutableIntStateOf(-1)}
     var flashJob by remember {mutableStateOf<Job?>(null)}
     val select by rememberUpdatedState(onSelect)
@@ -144,20 +145,38 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
         val position=(overrideNow?.toFloat() ?: (pager.currentPage+pager.currentPageOffsetFraction)).coerceIn(0f,lastTab.toFloat())
         (aimedNow?.toFloat() ?: position)+lean
     }}
-    val headEdge=remember {Animatable(destinationState.value)}
-    val tailEdge=remember {Animatable(destinationState.value)}
-    LaunchedEffect(destinationState,quiet) {
-        snapshotFlow {destinationState.value}.collect {d->
-            if(quiet) {headEdge.snapTo(d);tailEdge.snapTo(d)}
-            else {
-                launch {headEdge.animateTo(d,spring(dampingRatio=PILL_HEAD_DAMPING,stiffness=650f))}
-                launch {tailEdge.animateTo(d,spring(dampingRatio=PILL_TAIL_DAMPING,stiffness=285f))}
+    // Build 180: capsule, squash and the bar's bulge are one simulated body (see PillBody) instead of springs
+    // started one after another; it is stepped once per frame while it moves and sleeps while it rests.
+    val body=remember {PillBody(destinationState.value)}
+    val dragged by pager.interactionSource.collectIsDraggedAsState()
+    val heldNow by rememberUpdatedState(dragged || lean!=0f)
+    LaunchedEffect(body,quiet) {
+        var last=0L
+        while(isActive) {
+            if(quiet || reduced) {
+                body.snap(destinationState.value)
+                snapshotFlow {!(quiet || reduced) || destinationState.value!=body.position}.first {it}
+                continue
+            }
+            if(body.resting(destinationState.value,heldNow)) {
+                body.settle(destinationState.value,heldNow)
+                snapshotFlow {Triple(destinationState.value,heldNow,body.kicks) to reduced}
+                    .first {(state,off)->off || !body.resting(state.first,state.second)}
+                last=0L
+                continue
+            }
+            // Slowed or sped-up system animations scale the body's time like every other animation.
+            val scale=(coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f).coerceAtLeast(.01f)
+            withFrameNanos {now->
+                val seconds=if(last==0L) 1f/60f else (now-last)/1e9f
+                last=now
+                body.step((seconds/scale).coerceIn(0f,.05f),destinationState.value,heldNow)
             }
         }
     }
     // What composing needs (the colour of symbols and words) changes in small steps only.
     val inkMiddle by remember {derivedStateOf {
-        val m=if(reduced || quietNow) destinationState.value else (headEdge.value+tailEdge.value)/2
+        val m=if(reduced || quietNow) destinationState.value else body.position
         kotlin.math.round(m*PILL_INK_STEPS)/PILL_INK_STEPS
     }}
     // Build 106: every symbol answers the capsule – a small hop where it passes underneath, a full hop
@@ -165,8 +184,8 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
     val hops=remember(tabs.size) {List(tabs.size) {Animatable(0f)}}
     LaunchedEffect(hops,quiet) {
         if(quiet) return@LaunchedEffect
-        val inside=BooleanArray(hops.size) {abs((headEdge.value+tailEdge.value)/2-it)<PILL_HIT_RADIUS}
-        snapshotFlow {(headEdge.value+tailEdge.value)/2}.collect {middle->
+        val inside=BooleanArray(hops.size) {abs(body.position-it)<PILL_HIT_RADIUS}
+        snapshotFlow {body.position}.collect {middle->
             val aim=destinationState.value
             for(i in hops.indices) {
                 val hit=abs(middle-i)<PILL_HIT_RADIUS
@@ -180,16 +199,14 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
     }
     LaunchedEffect(pager.isScrollInProgress,aimed,quiet) {
         reduced=quiet || !ValueAnimator.areAnimatorsEnabled() || coroutineContext[MotionDurationScale]?.scaleFactor==0f
-        if(reduced || quiet) shell.amount.snapTo(0f)
-        else if(pager.isScrollInProgress || aimed!=null) shell.inflate() else shell.settle()
     }
     var last by remember {mutableIntStateOf(selectedOverride ?: pager.settledPage)}
     LaunchedEffect(pager,selectedOverride) {
         snapshotFlow {selectedOverride ?: pager.settledPage}.distinctUntilChanged().collect {page ->
             if(page!=last) {
                 last=page
+                // The landing squash comes from the body's own braking (Build 180), not from a second push here.
                 if(!quiet) view.performHapticFeedback(if(Build.VERSION.SDK_INT>=34) HapticFeedbackConstants.SEGMENT_TICK else HapticFeedbackConstants.CLOCK_TICK)
-                if(!reduced && !quiet) launch {shell.land()}
             }
         }
     }
@@ -244,7 +261,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
         DisposableEffect(stage) {onDispose {stage.pill=null}}
         LaunchedEffect(stage,quiet) {
             var seen=stage.impacts
-            snapshotFlow {stage.impacts}.collect {count->if(count!=seen) {seen=count;if(!quiet&&!reduced) launch {shell.land()}}}
+            snapshotFlow {stage.impacts}.collect {count->if(count!=seen) {seen=count;if(!quiet&&!reduced) body.kick()}}
         }
     }
     Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal=10.dp,vertical=PillNavigationPadding)) {
@@ -258,10 +275,10 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
             .gestureHint(dev.ambivalenton.openv.data.model.GestureHintKeys.PAGES,dev.ambivalenton.openv.ui.hints.HintKind.SWIPE,5200L)) {
             Canvas(Modifier.fillMaxSize().then(if(frost!=null) Modifier.onGloballyPositioned {barOrigin=it.positionInRoot()} else Modifier)) {
                 val inset=7.dp.toPx();val slot=(size.width-2*inset)/tabs.size
-                val destination=destinationState.value;val head=headEdge.value;val tail=tailEdge.value
+                val destination=destinationState.value;val head=body.head;val tail=body.tail
                 val geometry=pillVisualGeometry(size.width,size.height,tabs.size,inset,
-                    if(reduced || quiet) destination else head,if(reduced || quiet) destination else tail,if(reduced || quiet) 0f else shell.landing.value)
-                val amount=if(reduced || quiet) 0f else shell.amount.value.coerceIn(-.42f,1.15f)*8.5.dp.toPx()
+                    if(reduced || quiet) destination else head,if(reduced || quiet) destination else tail,if(reduced || quiet) 0f else body.squash)
+                val amount=if(reduced || quiet) 0f else softRange(body.bulge,-.42f,1.15f)*8.5.dp.toPx()
                 val outline=themedPillPath(shellShape,Rect(inset,inset,size.width-inset,size.height-inset),density,direction,
                     geometry.inflationCenterX,geometry.inflationWidth,amount,roundness=roundness)
                 // Several antialiased, low-opacity contour strokes form a soft shadow.

@@ -97,6 +97,13 @@ fun unambiguousPlace(text: String, suggestions: List<Location>): Location? {
 private const val PUSH = 7.5f
 
 /** The arrow's spring: a lively but short bounce. */
+/**
+ * Build 180 · whether the swap arrow is lit: a chosen destination and a start – a known place, or the location
+ * in use (the swap measures a position itself if none is on screen yet).
+ */
+internal fun swapArrowReady(destinationChosen: Boolean, startKnown: Boolean, locationStart: Boolean): Boolean =
+    destinationChosen && (startKnown || locationStart)
+
 private val ArrowSpring = spring<Float>(dampingRatio = .52f, stiffness = 420f)
 
 /**

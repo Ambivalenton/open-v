@@ -4,6 +4,15 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.5.8] (180) · 2026-12-18
+
+- Die Kapsel der Navigationspille bewegt sich als ein zusammenhängender Körper: Sie streckt sich mit dem Tempo, staucht beim Abbremsen leicht und federt zurück, während die Wölbung der Pille ohne Pausen mitläuft.
+- Im Balkendiagramm sind die erste Abfahrt und die letzte Ankunft einer Verbindung (ohne Fußwege) in zwei Akzentfarben des Designs leicht hervorgehoben.
+- Das Balkendiagramm zeigt immer mindestens fünf Balken nebeneinander, auch bei großer Schrift oder schmalem Fenster.
+- Überschriften auf den Seiten stehen linksbündig. Die Welle daneben ist durchgehend gleich flach und wirkt wie eine Trennlinie. In den Einstellungen bleiben die Gruppentitel mittig.
+- Der Pfeil zum Tauschen von Start und Ziel ist hervorgehoben, sobald ein Ziel gewählt ist und der Standort als Start dient.
+- Bei stark gerundeten Ecken bleibt der Haken der geöffneten Netzplan-Leiste vollständig sichtbar. Der Hinweistext unter dem Netzplan entfällt, weil die Leiste die Gesten erklärt.
+
 ## [1.2.5.7] (179) · 2026-12-14
 
 - Beim Drehen und beim Wechsel in den Fenstermodus passt sich die Oberfläche mit einer kurzen Federbewegung an. Der Ruhemodus überspringt den Übergang.

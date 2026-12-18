@@ -27,7 +27,7 @@ import dev.ambivalenton.openv.ui.components.SectionHeading
 import dev.ambivalenton.openv.ui.components.WaveImprint
 import dev.ambivalenton.openv.ui.components.rememberLoadingWaveMotion
 import dev.ambivalenton.openv.ui.components.waveEnds
-import dev.ambivalenton.openv.ui.components.headingWaveEnvelope
+import dev.ambivalenton.openv.ui.components.headingWaveOffset
 import dev.ambivalenton.openv.ui.screens.SettingsPage
 import dev.ambivalenton.openv.ui.components.SettingsTileKind
 import dev.ambivalenton.openv.ui.theme.OpenVTheme
@@ -98,9 +98,10 @@ class Build174Test {
         // The ends of every loading wave fade in instead of starting at full height.
         assertEquals(0f, waveEnds(10f, 10f, 100f, 20f), 0f)
         assertEquals(1f, waveEnds(60f, 10f, 100f, 20f), 0f)
-        // Build 174 drew no heading wave on devices: its envelope was NaN at the end of the row. Build 175 is finite everywhere.
-        for (x in listOf(-5f, 0f, 1f, 50f, 199f, 200f, 205f)) assertFalse(headingWaveEnvelope(x, 200f, 60f).isNaN())
-        assertEquals(0f, headingWaveEnvelope(0f, 0f, 60f), 0f)
+        // Build 174 drew no heading wave on devices: its envelope was NaN at the end of the row. Since build 180 the wave has
+        // one constant height (no envelope); its offset is finite everywhere, also for degenerate sizes.
+        for (x in listOf(-5f, 0f, 1f, 50f, 199f, 200f, 205f)) assertFalse(headingWaveOffset(x, 3f, 60f, .4f).isNaN())
+        assertEquals(0f, headingWaveOffset(5f, 3f, 0f, 0f), 0f)
     }
 
     @Test fun withoutARegisteredWaveThereIsNoImprint() {
