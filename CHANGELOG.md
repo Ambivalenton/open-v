@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.6.1] (183) · 2026-12-19
+
+- Start- und Zielzeit im Balkendiagramm teilen sich die Akzentfarbe des gewählten Designs. Verspätete Abfahrts- und Ankunftszeiten erscheinen in dessen rötlicher Warnfarbe, auch beim Umstieg.
+
 ## [1.2.6.0] (182) · 2026-12-19
 
 - Im Balkendiagramm stehen Startzeit und Zielzeit jeder Verbindung (erste Abfahrt und letzte Ankunft, ohne Fußwege) ohne Rahmen: größer, mit Kontur und Schlagschatten. Ihre Ziffern tragen zwei Akzentfarben des gewählten Designs, sodass Start und Ziel auch auf dunklen und farbigen Balken zu erkennen sind.

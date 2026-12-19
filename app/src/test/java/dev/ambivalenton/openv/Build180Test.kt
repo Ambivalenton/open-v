@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -223,25 +225,53 @@ class Build180Test {
         assertNull(timelineClockEnd(Trip("w", listOf(seg("w", a, b, now, now + 600_000, LineType.WALK, "Fußweg")), "VRR", now), "ride-start-0"))
     }
 
-    @Test fun startAndDestinationTakeTwoDistinctReadableAccents() {
-        fun far(x: Color, y: Color) = abs(x.red - y.red) + abs(x.green - y.green) + abs(x.blue - y.blue) > .2f
-        // A palette with a second hue uses it.
-        val two = timelineEndAccents(Color(0xFF1565C0), Color(0xFF546E7A), Color(0xFFC2185B))
-        assertEquals(Color(0xFFC2185B), two.destination)
-        // A single-hue palette turns the primary's hue.
-        val mono = timelineEndAccents(Color(0xFF1565C0), Color(0xFF1A68C2), Color(0xFF1767C1))
-        assertTrue(far(mono.start, mono.destination))
-        // Greys stay grey (both ends share the accent; the chips still stand out from the others).
-        val grey = timelineEndAccents(Color(0xFF606060), Color(0xFF646464), Color(0xFF626262))
-        assertEquals(grey.start, grey.destination)
-        // The accent digits stay readable on whatever lies behind them (build 182: no tinted chip any more – a bar, a walk
-        // frame or the chart itself – and a contour in the opposite ink around them), in light and dark charts, whatever the accent.
-        for (background in listOf(Color.White, Color(0xFFF3EDF7), Color(0xFF1D1B20), Color.Black, Color(0xFF1565C0), Color(0xFF5E6573)))
-            for (accent in listOf(Color(0xFF1565C0), Color(0xFFFFEB3B), Color(0xFF2E7D32), Color(0xFFC2185B))) {
-                val ink = timelineEndInk(accent, background)
-                assertTrue("ink on $background / $accent", contrastRatio(ink, background) >= TIMELINE_END_CONTRAST - .1)
-                assertTrue("full contrast as asked", contrastRatio(timelineEndInk(accent, background, 4.5), background) >= 4.4)
+    @Test fun journeyEndsShareThePrimaryAccentWhileDelayedTimesTakeTheWarningInk() {
+        val schemes = listOf(
+            lightColorScheme(primary = Color(0xFF1565C0), tertiary = Color(0xFFC2185B), background = Color.White),
+            darkColorScheme(primary = Color(0xFFFF8FA3), error = Color(0xFFFFB4AB), background = Color(0xFF1D1B20)),
+        )
+        for (scheme in schemes) {
+            val background = scheme.background
+            val normal = scheme.onSurface
+            assertEquals(scheme.primary, timelineClockInk(scheme, background, normal, TimelineClockEnd.START))
+            assertEquals(scheme.primary, timelineClockInk(scheme, background, normal, TimelineClockEnd.DESTINATION))
+            assertEquals(normal, timelineClockInk(scheme, background, normal))
+            assertEquals(scheme.error, timelineClockInk(scheme, background, normal, delayed = true))
+            for (surface in listOf(background, Color(0xFF1565C0), Color(0xFF5E6573))) {
+                for (end in listOf(null, TimelineClockEnd.START, TimelineClockEnd.DESTINATION)) {
+                    if (end != null) {
+                        assertTrue(contrastRatio(timelineClockInk(scheme, surface, normal, end), surface) >= TIMELINE_END_CONTRAST)
+                    }
+                    val warning = timelineClockInk(scheme, surface, normal, delayed = true)
+                    assertEquals(warning, timelineClockInk(scheme, surface, normal, end, delayed = true))
+                    assertTrue(contrastRatio(warning, surface) >= 4.5)
+                }
             }
+        }
+    }
+
+    @Test fun delaysUseEachClockEventIndependently() {
+        val ride = trip(0).segments[1]
+        fun departure(segment: TripSegment) = TimelineClockLabel("ride-start-1", 1, segment.startTime, 0f)
+        fun arrival(segment: TripSegment) = TimelineClockLabel("ride-end-1", 1, segment.endTime, 0f)
+
+        assertFalse(departure(ride).isDelayed(ride))
+        assertFalse(arrival(ride).isDelayed(ride))
+        val lateStart = ride.copy(startTime = ride.startTime + 120_000L, delay = DelayInfo(departureSeconds = 120))
+        assertTrue(departure(lateStart).isDelayed(lateStart))
+        assertFalse(arrival(lateStart).isDelayed(lateStart))
+        val lateFinish = ride.copy(endTime = ride.endTime + 180_000L)
+        assertFalse(departure(lateFinish).isDelayed(lateFinish))
+        assertTrue(arrival(lateFinish).isDelayed(lateFinish))
+        val reportedOnly = ride.copy(delay = DelayInfo(arrivalSeconds = 120))
+        assertFalse(departure(reportedOnly).isDelayed(reportedOnly))
+        assertTrue(arrival(reportedOnly).isDelayed(reportedOnly))
+        val early = ride.copy(endTime = ride.endTime - 60_000L, delay = DelayInfo(arrivalSeconds = -60))
+        assertFalse(arrival(early).isDelayed(early))
+        val cancelled = lateStart.copy(delay = lateStart.delay.copy(cancelled = true))
+        assertFalse(departure(cancelled).isDelayed(cancelled))
+        val walk = lateStart.copy(lineType = LineType.WALK)
+        assertFalse(departure(walk).copy(walking = true).isDelayed(walk))
     }
 
     @Test fun theChartMarksStartAndDestinationTimes() {

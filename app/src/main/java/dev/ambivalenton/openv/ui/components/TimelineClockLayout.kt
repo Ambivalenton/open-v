@@ -32,6 +32,15 @@ data class TimelineClockLabel(val key:String,val segmentIndex:Int,val time:Long,
     val walking:Boolean=false,val insideVehicle:Boolean=false,
     val placement:TimelineClockPlacement=TimelineClockPlacement.INSIDE,val walkIndex:Int?=null)
 
+/** Use this event's forecast, with its own delay field as a fallback for older journey data. */
+internal fun TimelineClockLabel.isDelayed(segment: TripSegment): Boolean {
+    if (walking || segment.isWalk || segment.delay.cancelled) return false
+    val departure = key == "ride-start-$segmentIndex"
+    val planned = if (departure) segment.plannedStartTime else segment.plannedEndTime
+    val reportedDelay = if (departure) segment.delay.departureSeconds else segment.delay.arrivalSeconds
+    return time > planned || (time == planned && (reportedDelay ?: 0) > 0)
+}
+
 /**
  * A walk in the comparison chart (build 175): a time frame that follows the walk on the time axis
  * instead of a line of footprints or a wave. A free edge can grow to make the frame at least one clock high.

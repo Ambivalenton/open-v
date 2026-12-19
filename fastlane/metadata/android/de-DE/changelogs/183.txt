@@ -1,0 +1,1 @@
+• Im Balkendiagramm haben Start- und Zielzeit dieselbe Akzentfarbe. Bei Verspätung färbt sich die betroffene Uhrzeit rötlich, auch beim Umstieg.

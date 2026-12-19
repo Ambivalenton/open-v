@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,7 +32,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
-import kotlin.math.abs
 
 /**
  * Build 182 · the duration row close below the header in minimalist mode; start and destination of every connection as
@@ -96,16 +96,14 @@ class Build182Test {
         assertEquals((MINIMAL_CHART_TOP + LoadingWaveDrop).value, dp(header.top - top), .5f)
     }
 
-    /** On dark and colourful bars the ends keep their hues (before, the 4.5:1 rule bleached both to near white). */
-    @Test fun startAndDestinationStayApartOnEveryBar() {
-        val ends = timelineEndAccents(Color(0xFF415F91), Color(0xFF565F71), Color(0xFF705575))
+    @Test fun startAndDestinationShareReadableInkOnEveryBar() {
+        val scheme = lightColorScheme(primary = Color(0xFF415F91), tertiary = Color(0xFF705575))
         for (bar in listOf(Color(0xFF5E6573), Color(0xFF14733B), Color(0xFF145AA8), Color(0xFF8646A1), Color(0xFFF5C542), Color(0xFFDDE3E3))) {
-            val start = timelineEndInk(ends.start, bar)
-            val destination = timelineEndInk(ends.destination, bar)
-            assertTrue("start on $bar", contrastRatio(start, bar) >= TIMELINE_END_CONTRAST - .05)
-            assertTrue("destination on $bar", contrastRatio(destination, bar) >= TIMELINE_END_CONTRAST - .05)
-            val apart = abs(start.red - destination.red) + abs(start.green - destination.green) + abs(start.blue - destination.blue)
-            assertTrue("start $start and destination $destination apart on $bar: $apart", apart > .2f)
+            val start = timelineClockInk(scheme, bar, scheme.onSurface, TimelineClockEnd.START)
+            val destination = timelineClockInk(scheme, bar, scheme.onSurface, TimelineClockEnd.DESTINATION)
+            assertEquals("shared ink on $bar", start, destination)
+            assertTrue("contrast on $bar", contrastRatio(start, bar) >= TIMELINE_END_CONTRAST - .05)
+            assertTrue("blue hue on $bar", start.blue > start.red && start.blue > start.green)
         }
     }
 

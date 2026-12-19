@@ -1,0 +1,1 @@
+• Start and destination times share the theme accent in the bar chart. The affected time is tinted red when a departure or arrival is delayed, including at transfers.
