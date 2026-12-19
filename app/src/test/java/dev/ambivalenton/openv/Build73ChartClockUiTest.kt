@@ -144,7 +144,12 @@ class Build73ChartClockUiTest {
 
     @Test fun theWalkFrameAndVehicleChipAreThreeQuartersOfTheirPriorWidth() {
         val walk = connection(0, 9)
-        val ride = connection(1, 2).let { it.copy(id = "ride", segments = it.segments.filterNot { leg -> leg.isWalk }) }
+        // Build 182 · start and destination stand frameless as wide as the bar, so the chip is measured at a change in between.
+        val ride = connection(1, 2).let { trip ->
+            val first = trip.segments.single { !it.isWalk }
+            val second = TripSegment("r1b", herne, home, first.endTime + 24 * minute, first.endTime + 40 * minute, LineType.SUBURBAN, "S1")
+            trip.copy(id = "ride", segments = listOf(first, second))
+        }
         var oldClockWidth = 0f
         compose.setContent {
             OpenVTheme(AppSettings(quietMode = true)) {
@@ -157,7 +162,8 @@ class Build73ChartClockUiTest {
         val walkBar = bounds("timeline-segment-c0-1").width
         val rideBar = bounds("timeline-segment-ride-0").width
         assertEquals(.75f * minOf(oldClockWidth + 14f * d, walkBar), bounds("timeline-walk-c0-0").width, 1f)
-        assertEquals(.75f * minOf(oldClockWidth + 12f * d, rideBar), bounds("timeline-ride-start-0-ride").width, 1f)
+        assertEquals(.75f * minOf(oldClockWidth + 12f * d, bounds("timeline-segment-ride-1").width), bounds("timeline-ride-start-1-ride").width, 1f)
+        assertEquals(rideBar, bounds("timeline-ride-start-0-ride").width, 1f)
     }
 
     @Test fun quietModeKeepsTheChipsOnTheBar() {
