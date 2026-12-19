@@ -15,3 +15,9 @@ val LocalScreenTitleGap = compositionLocalOf { 16.dp }
 
 /** Distance (dp) the lowest arrival in the comparison chart keeps above the navigation pill. */
 internal val CHART_ABOVE_PILL = 10.dp
+
+/**
+ * Build 182 · in minimalist mode the duration row of the comparison chart sits this close below the header (before, it
+ * repeated the title gap of at least 18 dp, which left an empty strip). A loading wave makes its own room meanwhile.
+ */
+internal val MINIMAL_CHART_TOP = 6.dp

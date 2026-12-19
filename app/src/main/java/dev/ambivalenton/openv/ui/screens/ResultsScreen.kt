@@ -154,17 +154,18 @@ fun ResultsScreen(
     BoxWithConstraints(Modifier.weight(1f).fillMaxHeight().windowMotion(-1f, docked).onGloballyPositioned { areaTop = it.positionInRoot().y }
         .headerLiquid(waveImprint, minimal)) {
         // The chart fills the screen down to the navigation; its bars fit between the duration
-        // row and just above the navigation pill. The minimalist status band keeps a fixed height
-        // based on the title gap, with enough room for the header's wave edge.
+        // row and just above the navigation pill. Build 182: in minimalist mode the duration row sits
+        // close below the header ([MINIMAL_CHART_TOP]); a loading wave makes its own room by pushing the
+        // content down. Without motion there is no push, so the band opens by the same amount while it shows.
         val density = LocalDensity.current
         val navigation = LocalNavigationClearance.current
-        // Keep a little material above the highest crest, even when the title has a short descender gap.
-        val titleGap = dev.ambivalenton.openv.ui.components.LocalScreenTitleGap.current.coerceAtLeast(18.dp)
+        val quietWave = LocalAppSettings.current.reduceMotion || !android.animation.ValueAnimator.areAnimatorsEnabled()
+        val minimalBand = MINIMAL_CHART_TOP + if (quietWave && waveMotion.visible) LoadingWaveDrop else 0.dp
         val fontScale = density.fontScale
         val flat = maxHeight < 420.dp
         // Short windows can scroll vertically. Keep enough space for both clocks and the line
         // label instead of fitting the entire time range into the gap below the query header.
-        val chartHeight = (maxHeight - if (minimal) titleGap else 8.dp)
+        val chartHeight = (maxHeight - if (minimal) MINIMAL_CHART_TOP else 8.dp)
             .coerceAtLeast(if (flat) 244.dp * fontScale.coerceIn(1f, 1.5f) else 200.dp)
         val columns = remember(constraints.maxWidth, fontScale, density.density, flat) {
             dev.ambivalenton.openv.ui.components.chartColumns(constraints.maxWidth - with(density) { timelineAxisWidth(fontScale).roundToPx() },
@@ -206,15 +207,15 @@ fun ResultsScreen(
             }
             item(key = "results-status-band") {
                 val retry = bandRetry
-                // In minimalist mode the loading wave sits inside the fixed margin.
-                Box(Modifier.fillMaxWidth().height(if (minimal) titleGap else dev.ambivalenton.openv.ui.components.LoadingWaveBand),
+                // In minimalist mode the wave's band is centred on the narrow margin and reaches beyond it.
+                Box(Modifier.fillMaxWidth().height(if (minimal) minimalBand else dev.ambivalenton.openv.ui.components.LoadingWaveBand),
                     contentAlignment = if (minimal) Alignment.Center else Alignment.TopStart) {
                     LoadingWave(waveMotion,
-                        when {
+                        (if (minimal) Modifier.wrapContentHeight(unbounded = true) else Modifier).then(when {
                             bandStanding -> Modifier.testTag("results-paging-error")
                             waveMotion.visible -> Modifier.testTag("results-loading")
                             else -> Modifier
-                        },
+                        }),
                         onRetry = retry?.let { r -> {
                             if (r.past) onHistoricalConnections()
                             if (r.future) onFutureConnections()

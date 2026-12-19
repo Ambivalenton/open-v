@@ -28,6 +28,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.addOutline
@@ -94,14 +99,27 @@ internal data class TimelineChipColors(val container: Color, val contour: Color,
     }
 }
 
-@Composable internal fun timelineClockStyle(vehicle: Boolean): TextStyle {
+/**
+ * Build 182 · a journey end (the first departure, the last arrival) is set larger and extra bold, every time in between
+ * smaller, so the eye finds start and destination first and the transfers stay quiet.
+ */
+@Composable internal fun timelineClockStyle(vehicle: Boolean, end: Boolean = false): TextStyle {
     val base = MaterialTheme.typography.labelMedium
     return base.copy(
-        fontSize = base.fontSize * .9f,
-        fontWeight = if (vehicle) FontWeight.Bold else FontWeight.SemiBold,
+        fontSize = base.fontSize * .9f * (if (end) TIMELINE_END_SCALE else TIMELINE_BETWEEN_SCALE),
+        fontWeight = when {
+            end -> FontWeight.ExtraBold
+            vehicle -> FontWeight.Bold
+            else -> FontWeight.SemiBold
+        },
         fontFeatureSettings = "tnum",
+        textAlign = TextAlign.Center,
     )
 }
+
+/** Build 182 · size of a journey end's digits and of the times in between, relative to the former chart time. */
+internal const val TIMELINE_END_SCALE = 1.08f
+internal const val TIMELINE_BETWEEN_SCALE = .86f
 
 /**
  * The contour speaks the app theme's border language: the bar's line colour at the bars' 60 % (as the
@@ -172,36 +190,72 @@ internal fun timelineEndAccents(primary: Color, secondary: Color, tertiary: Colo
 }
 
 /**
- * Build 180 · a chip of an end time, lightly raised: its surface takes a faint tint of [accent], the contour the
- * accent itself (graphic designs keep their ink outline), the digits the accent at a readable tone (AA on the chip).
+ * The accent as the ink of a journey end on [background]. Build 182: the digits carry a contour in the opposite ink, which
+ * separates them from any background, so 3:1 against the background is enough – the accent keeps its hue instead of being
+ * bleached to near white on dark or saturated bars (4.5:1 did that, and start and destination no longer stood apart).
  */
-internal fun TimelineChipColors.emphasised(accent: Color, graphicBorder: Boolean): TimelineChipColors {
-    val tinted = androidx.compose.ui.graphics.lerp(container, accent.copy(alpha = 1f), TIMELINE_END_TINT).compositeOver(container)
-    return TimelineChipColors(tinted, if (graphicBorder) contour else accent.copy(alpha = 1f).compositeOver(tinted),
-        timelineEndInk(accent, tinted), maxOf(border, 1.5.dp))
+internal fun timelineEndInk(accent: Color, background: Color, minimum: Double = TIMELINE_END_CONTRAST): Color {
+    val bg = background.copy(alpha = 1f).toArgb()
+    val fg = accent.copy(alpha = 1f).toArgb()
+    fun contrast(c: Int) = androidx.core.graphics.ColorUtils.calculateContrast(c, bg)
+    if (contrast(fg) >= minimum && (fgLight(fg) == lightInk(bg))) return Color(fg)
+    // The digits take the side a bar's own label takes (light on dark, dark on light), so they read like it and the
+    // contour around them is the same; within that side the tone nearest to the accent's own.
+    val source = dev.ambivalenton.openv.color.utilities.Hct.fromInt(fg)
+    val light = lightInk(bg)
+    val candidates = (4..98).map { dev.ambivalenton.openv.color.utilities.Hct.from(source.hue, source.chroma, it.toDouble()).toInt() }
+        .filter { contrast(it) >= minimum }
+    val chosen = candidates.filter { fgLight(it) == light }.ifEmpty { candidates }
+        .minByOrNull { kotlin.math.abs(dev.ambivalenton.openv.color.utilities.Hct.fromInt(it).tone - source.tone) }
+    return Color(chosen ?: if (light) android.graphics.Color.WHITE else android.graphics.Color.BLACK)
 }
 
-/** The accent as a readable ink on [background] (contrast at least 4.5:1). */
-internal fun timelineEndInk(accent: Color, background: Color): Color =
-    Color(dev.ambivalenton.openv.ui.theme.readableForeground(accent.copy(alpha = 1f).toArgb().toLong() and 0xffffffffL,
-        background.copy(alpha = 1f).toArgb().toLong() and 0xffffffffL).toInt())
+/** Whether a label on [background] is light, by the same rule as a bar's own line label (the higher contrast). */
+private fun lightInk(background: Int): Boolean =
+    androidx.core.graphics.ColorUtils.calculateContrast(android.graphics.Color.WHITE, background) >=
+        androidx.core.graphics.ColorUtils.calculateContrast(android.graphics.Color.BLACK, background)
 
-/** How strongly an end chip's surface takes its accent. */
-internal const val TIMELINE_END_TINT = .16f
+/** Whether [ink] counts as light, i.e. a black contour sets it off better than a white one. */
+private fun fgLight(ink: Int): Boolean = !lightInk(ink)
+
+/** The contour of digits in [ink]: black or white, whichever sets them off more. */
+internal fun timelineClockContour(ink: Color): Color = if (fgLight(ink.copy(alpha = 1f).toArgb())) Color.Black else Color.White
+
+/** Build 182 · the least contrast of a journey end's contoured digits to what lies behind them. */
+internal const val TIMELINE_END_CONTRAST = 3.0
 
 /**
  * The digits of a chart time. An actually changed time rolls in with a short spring (new delay or
  * caught-up delay); "Bewegung reduzieren" swaps it without motion. [vehicle] times are bold.
+ *
+ * Build 182: [contoured] digits (on a bar, without a frame) carry a thin contour in the opposite ink, exactly
+ * [INSIDE_CLOCK_CONTOUR_PX] wide. A journey [end] is larger and extra bold, always contoured (a little wider) and
+ * casts a soft drop shadow tinted with its ink – the start and destination look of the chart. Times in between
+ * keep only the light contour.
  */
-@Composable internal fun TimelineClockText(text: String, ink: Color, vehicle: Boolean, modifier: Modifier = Modifier) {
+@Composable internal fun TimelineClockText(text: String, ink: Color, vehicle: Boolean, modifier: Modifier = Modifier,
+    end: Boolean = false, contoured: Boolean = end) {
     val quiet = LocalAppSettings.current.reduceMotion
+    val density = LocalDensity.current
+    val style = timelineClockStyle(vehicle, end)
+    val outline = contoured || end
+    val contour = timelineClockContour(ink)
+    val contourStyle = remember(style, outline, end, ink, density) {
+        if (!outline) null else with(density) {
+            val width = if (end) maxOf(INSIDE_CLOCK_CONTOUR_PX, TIMELINE_END_CONTOUR.toPx()) else INSIDE_CLOCK_CONTOUR_PX
+            style.copy(
+                drawStyle = Stroke(width, join = StrokeJoin.Round),
+                shadow = if (end) Shadow(lerp(Color.Black, ink.copy(alpha = 1f), .3f).copy(alpha = .44f),
+                    Offset(0f, 1.dp.toPx()), 1.8.dp.toPx()) else null,
+            )
+        }
+    }
     @Composable
-    fun Clock(value: String) = FittedText(
-        value,
-        style = timelineClockStyle(vehicle),
-        color = ink,
-        maxLines = 1,
-    )
+    fun Clock(value: String) = Box(contentAlignment = Alignment.Center) {
+        // Both layers get the same text, style and space, so they fit to the same size and lie exactly on each other.
+        if (contourStyle != null) FittedText(value, style = contourStyle, color = contour, maxLines = 1)
+        FittedText(value, style = style, color = ink, maxLines = 1)
+    }
     Box(modifier, contentAlignment = Alignment.Center) {
         if (quiet) Clock(text)
         else AnimatedContent(
@@ -217,6 +271,13 @@ internal const val TIMELINE_END_TINT = .16f
         ) { Clock(it) }
     }
 }
+
+/** 2 px stroke centred on the glyph edge: the fill covers the inner half, exactly 1 physical pixel of
+ * contour in the opposite ink stays visible. */
+internal const val INSIDE_CLOCK_CONTOUR_PX = 2f
+
+/** Build 182 · the contour of a journey end's digits: about half a dp stays visible outside the glyphs. */
+internal val TIMELINE_END_CONTOUR = 1.dp
 
 /**
  * One vehicle time of the comparison chart as a chip (build 73), flush on its bar edge.
@@ -234,12 +295,9 @@ internal fun TimelineClockChip(
     accent: Color?,
     modifier: Modifier,
     tuckPx: (() -> Float)? = null,
-    /** Build 180: the accent of a journey end (start or destination), which raises the chip lightly. */
-    emphasis: Color? = null,
 ) {
     val visuals = LocalAppVisuals.current
-    val plain = timelineChipColors(accent)
-    val colors = if (emphasis == null) plain else plain.emphasised(emphasis, visuals.theme.chartGraphicBorder())
+    val colors = timelineChipColors(accent)
     val shape = remember(visuals, placement, tuckPx != null) { timelineClockChipShape(visuals, placement, tuckPx != null) }
     Box(
         modifier.drawWithCache {

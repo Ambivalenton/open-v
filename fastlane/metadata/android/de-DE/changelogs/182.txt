@@ -1,0 +1,2 @@
+• Balkendiagramm: Start- und Zielzeit stehen ohne Rahmen, größer, mit Kontur und Schatten in zwei Akzentfarben des Designs; Umstiegszeiten sind kleiner und ruhiger.
+• Minimalismus-Modus: Die Gesamtminuten rücken näher an die Kopfleiste.

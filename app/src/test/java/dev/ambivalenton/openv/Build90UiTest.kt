@@ -61,17 +61,18 @@ class Build90UiTest {
         results()
         val top=bounds("results-content").top
         val header=bounds("trip-duration-header")
-        // Even a short title gap leaves room for the crests of the loading wave.
-        assertEquals(18f,header.top-top,1f)
+        // Build 182: the duration row sits close below the header (the loading wave makes its own room while it shows).
+        assertEquals(MINIMAL_CHART_TOP.value,header.top-top,1f)
         compose.onNodeWithTag("connection-chart").performTouchInput {swipeUp(startY=height*.8f,endY=height*.2f)}
         compose.onNodeWithTag("connection-chart").performTouchInput {swipeDown(startY=height*.2f,endY=height*.8f)}
         compose.waitForIdle()
         assertEquals(header.top,bounds("trip-duration-header").top,.5f)
     }
 
-    @Test fun theMinimalistChartKeepsALargerTitleGap() {
+    /** Build 182: the margin no longer repeats the title gap (that left an empty strip above the duration row). */
+    @Test fun theMinimalistChartMarginDoesNotDependOnTheTitleGap() {
         results(titleGap=24.dp)
-        assertEquals(24f,bounds("trip-duration-header").top-bounds("results-content").top,1f)
+        assertEquals(MINIMAL_CHART_TOP.value,bounds("trip-duration-header").top-bounds("results-content").top,1f)
     }
 
     @Test fun aSwipeAlwaysRestsOnWholeColumnsThatShowCompletely() {
