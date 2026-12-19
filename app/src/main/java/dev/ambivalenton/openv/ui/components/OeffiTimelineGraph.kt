@@ -17,7 +17,6 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
@@ -42,19 +41,14 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.translate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -168,9 +162,10 @@ private fun OeffiTimelineGraphBody(
     highlightedId: String? = null,
 ) {
     val palette = timelineColorPalette()
-    // Build 180: the journey's start and destination times stand out with two accents of the theme.
+    // Build 180/182: the journey's start and destination times stand out with two accents of the theme (in their digits).
     val endAccents = rememberTimelineEndAccents()
-    val graphicBorder = dev.ambivalenton.openv.ui.theme.LocalAppVisuals.current.theme.chartGraphicBorder()
+    // What lies behind a frameless time above or below a bar.
+    val chartGround = MaterialTheme.colorScheme.background.copy(alpha = 1f)
     val settings=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current
     val barStyle=dev.ambivalenton.openv.ui.theme.LocalTimelineTheme.current.style
     // The same silhouette the bars cast their shadow with.
@@ -435,24 +430,27 @@ private fun OeffiTimelineGraphBody(
                                 val clock = placed.label
                                 val segment = trip.segments.getOrNull(clock.segmentIndex)?.takeUnless { it.isWalk } ?: return
                                 val end = timelineClockEnd(trip, clock.key)
-                                TimelineClockChip(clockTime(clock.time), clock.placement, palette[segment.lineType].rail,
-                                    Modifier.liveSpan(topOf(placed), alpha = alphaOf(placed, leavingChip)).width(chipWidth).height(clockHeight)
-                                        .clearAndSetSemantics {if (!leavingChip) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
-                                            end?.let {this[TimelineClockEndKey]=it}}},
-                                    tuckPx = if (barStyle.open) null else { { tuckUnder(rides.value[clock.segmentIndex]) } },
-                                    emphasis = endAccents.of(end))
+                                val box = Modifier.liveSpan(topOf(placed), alpha = alphaOf(placed, leavingChip)).height(clockHeight)
+                                    .clearAndSetSemantics {if (!leavingChip) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
+                                        end?.let {this[TimelineClockEndKey]=it}}}
+                                val accent = endAccents.of(end)
+                                // Build 182: a journey end needs no chip – it stands at the bar in its larger, contoured accent digits.
+                                if (accent != null) TimelineClockText(clockTime(clock.time), timelineEndInk(accent, chartGround), vehicle = true,
+                                    box.width(barWidth).padding(horizontal = 3.dp), end = true)
+                                else TimelineClockChip(clockTime(clock.time), clock.placement, palette[segment.lineType].rail, box.width(chipWidth),
+                                    tuckPx = if (barStyle.open) null else { { tuckUnder(rides.value[clock.segmentIndex]) } })
                             }
                             @Composable fun Inside(placed: PlacedClock, leavingClock: Boolean) {
                                 val clock = placed.label
                                 val segment = trip.segments.getOrNull(clock.segmentIndex)?.takeUnless { it.isWalk } ?: return
                                 val end = timelineClockEnd(trip, clock.key)
-                                val emphasis = endAccents.of(end)?.let { timelineChipColors(palette[segment.lineType].rail).emphasised(it, graphicBorder) }
-                                InsideBarClock(clockTime(clock.time), palette[segment.lineType].content,
+                                val ink = palette[segment.lineType]
+                                InsideBarClock(clockTime(clock.time), endAccents.of(end)?.let { timelineEndInk(it, ink.container) } ?: ink.content,
                                     Modifier.align(Alignment.TopCenter).liveSpan(topOf(placed), alpha = alphaOf(placed, leavingClock))
                                         .width(barWidth).height(clockHeight)
                                         .clearAndSetSemantics {if (!leavingClock) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
                                             end?.let {this[TimelineClockEndKey]=it}}},
-                                    emphasis = emphasis, chipWidth = chipWidth)
+                                    end = end != null)
                             }
                             fun chipsOf(list: List<PlacedClock>) = list.filter {
                                 it.label.placement == TimelineClockPlacement.ABOVE_BAR || it.label.placement == TimelineClockPlacement.BELOW_BAR
@@ -505,11 +503,13 @@ private fun OeffiTimelineGraphBody(
                                                 val clockAccent = if (clock.walking) null else trip.segments.getOrNull(clock.segmentIndex)?.let { palette[it.lineType].rail }
                                                 val end = if (clock.walking) null else timelineClockEnd(trip, clock.key)
                                                 val frameColors = timelineChipColors(accent)
-                                                val ink = endAccents.of(end)?.let { timelineEndInk(it, frameColors.container) } ?: timelineChipColors(clockAccent).ink
+                                                val endAccent = endAccents.of(end)
+                                                val ink = endAccent?.let { timelineEndInk(it, frameColors.container) } ?: timelineChipColors(clockAccent).ink
                                                 val alignment = if (clock.placement == TimelineClockPlacement.WALK_TOP) Alignment.TopCenter else Alignment.BottomCenter
                                                 val requiredRoom = if (labels.size > 1 && placed != preferred) clockHeightPx * 2f else clockHeightPx - 2f * d
+                                                // Build 182: a journey end takes nearly the frame's full width for its larger digits.
                                                 TimelineClockText(clockTime(clock.time), ink, vehicle = !clock.walking,
-                                                    Modifier.align(alignment).fillMaxWidth().height(clockHeight).padding(horizontal = 4.dp)
+                                                    Modifier.align(alignment).fillMaxWidth().height(clockHeight).padding(horizontal = if (endAccent != null) 1.dp else 4.dp)
                                                         .graphicsLayer {
                                                             val fits = ((span.freeHeight - requiredRoom + .5f) / (2f * d)).coerceIn(0f, 1f)
                                                             alpha = fits * morph.alpha(placed, leavingClock)
@@ -519,7 +519,7 @@ private fun OeffiTimelineGraphBody(
                                                                 end?.let { this[TimelineClockEndKey] = it }
                                                                 this[TimelineClockForm] = clock.placement
                                                             }
-                                                        })
+                                                        }, end = endAccent != null)
                                             }
                                             leavingWalkClocks[index].orEmpty().forEach { key("out-${it.label.key}") { ClockInFrame(it, true) } }
                                             labels.forEach { key(it.label.key) { ClockInFrame(it, false) } }
@@ -559,7 +559,7 @@ private fun OeffiTimelineGraphBody(
                                     }
                                 }
                             }
-                            // Frameless times inside long bars, 1 px contrast contour and a light shadow.
+                            // Frameless times inside long bars: contrast contour, journey ends with a drop shadow.
                             leaving.filter { it.label.placement == TimelineClockPlacement.INSIDE }.forEach { key("in-out-${it.label.key}") { Inside(it, true) } }
                             morph.current.filter { it.label.placement == TimelineClockPlacement.INSIDE }.forEach { key("in-${it.label.key}") { Inside(it, false) } }
                         }
@@ -612,33 +612,13 @@ private fun Modifier.liveSpan(top: () -> Float, height: (() -> Int)? = null, alp
         }
     }
 
-/** 2 px stroke centred on the glyph edge: the fill covers the inner half, exactly 1 physical pixel of
- * contour in the opposite ink stays visible. The contour layer carries a light drop shadow. */
-internal const val INSIDE_CLOCK_CONTOUR_PX=2f
-
-/** A departure or arrival time inside its bar, without a frame. */
-@Composable internal fun InsideBarClock(text:String,ink:Color,modifier:Modifier=Modifier,
-    /** Build 180: a journey end sits on a small chip of its accent inside the bar instead of plain text. */
-    emphasis:TimelineChipColors?=null,chipWidth:Dp?=null) {
-    if(emphasis!=null) {
-        Box(modifier,contentAlignment=Alignment.Center) {
-            Box(Modifier.then(if(chipWidth!=null) Modifier.width(chipWidth) else Modifier.fillMaxWidth()).fillMaxHeight().padding(vertical=1.dp)
-                .background(emphasis.container,androidx.compose.foundation.shape.RoundedCornerShape(50))
-                .border(emphasis.border,emphasis.contour,androidx.compose.foundation.shape.RoundedCornerShape(50))
-                .padding(horizontal=4.dp),contentAlignment=Alignment.Center) {
-                TimelineClockText(text,emphasis.ink,vehicle=true)
-            }
-        }
-        return
-    }
-    val density=LocalDensity.current
-    val contour=if(ink.luminance()>.5f) Color.Black else Color.White
-    val base=timelineClockStyle(vehicle = true).copy(textAlign=TextAlign.Center)
-    val shadow=with(density) {Shadow(Color.Black.copy(alpha=.38f),Offset(0f,1.dp.toPx()),1.5.dp.toPx())}
+/**
+ * A departure or arrival time inside its bar, without a frame (build 182): a journey [end] in its accent [ink], larger,
+ * with contour and drop shadow; a time in between smaller, with only a light contour for legibility.
+ */
+@Composable internal fun InsideBarClock(text: String, ink: Color, modifier: Modifier = Modifier, end: Boolean = false) {
     Box(modifier.padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
-        FittedText(text, Modifier.fillMaxWidth(), style=base.copy(shadow=shadow,
-            drawStyle=Stroke(INSIDE_CLOCK_CONTOUR_PX, join=StrokeJoin.Round)), color=contour, maxLines=1)
-        FittedText(text, Modifier.fillMaxWidth(), style=base, color=ink, maxLines=1)
+        TimelineClockText(text, ink, vehicle = true, end = end, contoured = true)
     }
 }
 

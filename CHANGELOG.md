@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.6.0] (182) · 2026-12-19
+
+- Im Balkendiagramm stehen Startzeit und Zielzeit jeder Verbindung (erste Abfahrt und letzte Ankunft, ohne Fußwege) ohne Rahmen: größer, mit Kontur und Schlagschatten. Ihre Ziffern tragen zwei Akzentfarben des gewählten Designs, sodass Start und Ziel auch auf dunklen und farbigen Balken zu erkennen sind.
+- Die Zeiten dazwischen (Umstiege) sind kleiner, ohne Schlagschatten und behalten eine leichte Kontur.
+- Im Minimalismus-Modus rücken die Gesamtminuten näher an die Kopfleiste. Die Ladewelle schafft sich ihren Platz beim Laden selbst.
+
 ## [1.2.5.9] (181) · 2026-12-18
 
 - Kapsel und Pille der Navigation verhalten sich wie eine Flüssigkeit: Die Kapsel streckt sich unterwegs, staucht beim Ankommen sichtbar (kürzer und etwas höher), schießt minimal über ihren Platz hinaus und federt zurück. Die Pille wölbt sich mit, wird einen Augenblick später an der Kapsel eingedrückt und schwingt leicht zurück – alles in einer Bewegung ohne Pause. Nahe und weite Sprünge kommen mit demselben kleinen Überschwingen an.

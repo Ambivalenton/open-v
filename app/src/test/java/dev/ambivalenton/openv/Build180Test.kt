@@ -234,13 +234,13 @@ class Build180Test {
         // Greys stay grey (both ends share the accent; the chips still stand out from the others).
         val grey = timelineEndAccents(Color(0xFF606060), Color(0xFF646464), Color(0xFF626262))
         assertEquals(grey.start, grey.destination)
-        // The digits stay readable on the tinted chip, in light and dark charts, whatever the accent.
-        for (container in listOf(Color.White, Color(0xFFF3EDF7), Color(0xFF1D1B20), Color.Black))
+        // The accent digits stay readable on whatever lies behind them (build 182: no tinted chip any more – a bar, a walk
+        // frame or the chart itself – and a contour in the opposite ink around them), in light and dark charts, whatever the accent.
+        for (background in listOf(Color.White, Color(0xFFF3EDF7), Color(0xFF1D1B20), Color.Black, Color(0xFF1565C0), Color(0xFF5E6573)))
             for (accent in listOf(Color(0xFF1565C0), Color(0xFFFFEB3B), Color(0xFF2E7D32), Color(0xFFC2185B))) {
-                val chip = TimelineChipColors(container, Color.Gray, Color.Black, 1.dp).emphasised(accent, graphicBorder = false)
-                assertTrue("ink on $container / $accent", contrastRatio(chip.ink, chip.container) >= 4.4)
-                assertTrue(chip.border >= 1.5.dp)
-                assertEquals(accent, chip.contour)
+                val ink = timelineEndInk(accent, background)
+                assertTrue("ink on $background / $accent", contrastRatio(ink, background) >= TIMELINE_END_CONTRAST - .1)
+                assertTrue("full contrast as asked", contrastRatio(timelineEndInk(accent, background, 4.5), background) >= 4.4)
             }
     }
 

@@ -1,0 +1,2 @@
+• Bar chart: start and destination times stand without a frame, larger, with an outline and shadow in two accent colours of the design; transfer times are smaller and quieter.
+• Minimalist mode: the total minutes sit closer to the top bar.
