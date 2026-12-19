@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -156,45 +157,24 @@ fun timelineClockEnd(trip: dev.ambivalenton.openv.data.model.Trip, key: String):
     }
 }
 
-/** The two accent colours of the journey's ends. */
-internal data class TimelineEndAccents(val start: Color, val destination: Color) {
-    fun of(end: TimelineClockEnd?) = when (end) { TimelineClockEnd.START -> start; TimelineClockEnd.DESTINATION -> destination; null -> null }
+/** Journey ends share the primary hue. The theme's warning ink also covers smaller transfer times. */
+internal fun timelineClockInk(
+    scheme: ColorScheme,
+    background: Color,
+    normalInk: Color,
+    end: TimelineClockEnd? = null,
+    delayed: Boolean = false,
+): Color = when {
+    delayed -> timelineAccentInk(scheme.error, background, minimum = 4.5)
+    end != null -> timelineAccentInk(scheme.primary, background)
+    else -> normalInk
 }
 
 /**
- * Build 180 · start and destination take two accents of the theme instead of a bar's line colour, so they stand
- * apart from every bar design (filled, outlined, striped, …) and line colour: the start the primary colour, the
- * destination the tertiary one. Where a palette has no second hue (tertiary and secondary as close to the primary
- * as in many single-colour themes), the destination turns the primary's hue by 150°; greys stay grey.
+ * Keep the accent hue legible on [background]. The larger, contoured journey ends use 3:1.
+ * The warning colour also appears in small digits, so it uses 4.5:1.
  */
-internal fun timelineEndAccents(primary: Color, secondary: Color, tertiary: Color): TimelineEndAccents {
-    fun far(a: Color, b: Color): Boolean {
-        val dr = a.red - b.red; val dg = a.green - b.green; val db = a.blue - b.blue
-        return kotlin.math.sqrt(dr * dr + dg * dg + db * db) > .22f
-    }
-    val destination = when {
-        far(tertiary, primary) -> tertiary
-        far(secondary, primary) -> secondary
-        else -> {
-            val hct = dev.ambivalenton.openv.color.utilities.Hct.fromInt(primary.toArgb())
-            if (hct.chroma < 12.0) primary
-            else Color(dev.ambivalenton.openv.color.utilities.Hct.from((hct.hue + 150.0) % 360.0, hct.chroma, hct.tone).toInt())
-        }
-    }
-    return TimelineEndAccents(primary, destination)
-}
-
-@Composable internal fun rememberTimelineEndAccents(): TimelineEndAccents {
-    val scheme = MaterialTheme.colorScheme
-    return remember(scheme.primary, scheme.secondary, scheme.tertiary) { timelineEndAccents(scheme.primary, scheme.secondary, scheme.tertiary) }
-}
-
-/**
- * The accent as the ink of a journey end on [background]. Build 182: the digits carry a contour in the opposite ink, which
- * separates them from any background, so 3:1 against the background is enough – the accent keeps its hue instead of being
- * bleached to near white on dark or saturated bars (4.5:1 did that, and start and destination no longer stood apart).
- */
-internal fun timelineEndInk(accent: Color, background: Color, minimum: Double = TIMELINE_END_CONTRAST): Color {
+private fun timelineAccentInk(accent: Color, background: Color, minimum: Double = TIMELINE_END_CONTRAST): Color {
     val bg = background.copy(alpha = 1f).toArgb()
     val fg = accent.copy(alpha = 1f).toArgb()
     fun contrast(c: Int) = androidx.core.graphics.ColorUtils.calculateContrast(c, bg)
@@ -295,9 +275,14 @@ internal fun TimelineClockChip(
     accent: Color?,
     modifier: Modifier,
     tuckPx: (() -> Float)? = null,
+    delayed: Boolean = false,
 ) {
     val visuals = LocalAppVisuals.current
     val colors = timelineChipColors(accent)
+    val scheme = MaterialTheme.colorScheme
+    val ink = remember(scheme.error, colors.container, colors.ink, delayed) {
+        timelineClockInk(scheme, colors.container, colors.ink, delayed = delayed)
+    }
     val shape = remember(visuals, placement, tuckPx != null) { timelineClockChipShape(visuals, placement, tuckPx != null) }
     Box(
         modifier.drawWithCache {
@@ -321,6 +306,6 @@ internal fun TimelineClockChip(
         }.clipToBounds().padding(horizontal = 4.dp, vertical = 2.dp),
         contentAlignment = Alignment.Center,
     ) {
-        TimelineClockText(text, colors.ink, vehicle = accent != null)
+        TimelineClockText(text, ink, vehicle = accent != null)
     }
 }

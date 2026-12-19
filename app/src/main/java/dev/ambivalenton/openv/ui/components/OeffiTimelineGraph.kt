@@ -162,10 +162,9 @@ private fun OeffiTimelineGraphBody(
     highlightedId: String? = null,
 ) {
     val palette = timelineColorPalette()
-    // Build 180/182: the journey's start and destination times stand out with two accents of the theme (in their digits).
-    val endAccents = rememberTimelineEndAccents()
+    val scheme = MaterialTheme.colorScheme
     // What lies behind a frameless time above or below a bar.
-    val chartGround = MaterialTheme.colorScheme.background.copy(alpha = 1f)
+    val chartGround = scheme.background.copy(alpha = 1f)
     val settings=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current
     val barStyle=dev.ambivalenton.openv.ui.theme.LocalTimelineTheme.current.style
     // The same silhouette the bars cast their shadow with.
@@ -430,22 +429,24 @@ private fun OeffiTimelineGraphBody(
                                 val clock = placed.label
                                 val segment = trip.segments.getOrNull(clock.segmentIndex)?.takeUnless { it.isWalk } ?: return
                                 val end = timelineClockEnd(trip, clock.key)
+                                val delayed = clock.isDelayed(segment)
                                 val box = Modifier.liveSpan(topOf(placed), alpha = alphaOf(placed, leavingChip)).height(clockHeight)
                                     .clearAndSetSemantics {if (!leavingChip) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
                                         end?.let {this[TimelineClockEndKey]=it}}}
-                                val accent = endAccents.of(end)
                                 // Build 182: a journey end needs no chip – it stands at the bar in its larger, contoured accent digits.
-                                if (accent != null) TimelineClockText(clockTime(clock.time), timelineEndInk(accent, chartGround), vehicle = true,
+                                if (end != null) TimelineClockText(clockTime(clock.time),
+                                    timelineClockInk(scheme, chartGround, scheme.onBackground, end, delayed), vehicle = true,
                                     box.width(barWidth).padding(horizontal = 3.dp), end = true)
                                 else TimelineClockChip(clockTime(clock.time), clock.placement, palette[segment.lineType].rail, box.width(chipWidth),
-                                    tuckPx = if (barStyle.open) null else { { tuckUnder(rides.value[clock.segmentIndex]) } })
+                                    tuckPx = if (barStyle.open) null else { { tuckUnder(rides.value[clock.segmentIndex]) } },
+                                    delayed = delayed)
                             }
                             @Composable fun Inside(placed: PlacedClock, leavingClock: Boolean) {
                                 val clock = placed.label
                                 val segment = trip.segments.getOrNull(clock.segmentIndex)?.takeUnless { it.isWalk } ?: return
                                 val end = timelineClockEnd(trip, clock.key)
                                 val ink = palette[segment.lineType]
-                                InsideBarClock(clockTime(clock.time), endAccents.of(end)?.let { timelineEndInk(it, ink.container) } ?: ink.content,
+                                InsideBarClock(clockTime(clock.time), timelineClockInk(scheme, ink.container, ink.content, end, clock.isDelayed(segment)),
                                     Modifier.align(Alignment.TopCenter).liveSpan(topOf(placed), alpha = alphaOf(placed, leavingClock))
                                         .width(barWidth).height(clockHeight)
                                         .clearAndSetSemantics {if (!leavingClock) {testTag="timeline-${clock.key}-${trip.id}";this[TimelineClockForm]=clock.placement
@@ -500,16 +501,17 @@ private fun OeffiTimelineGraphBody(
                                         ) {
                                             @Composable fun ClockInFrame(placed: PlacedClock, leavingClock: Boolean) {
                                                 val clock = placed.label
-                                                val clockAccent = if (clock.walking) null else trip.segments.getOrNull(clock.segmentIndex)?.let { palette[it.lineType].rail }
+                                                val segment = trip.segments.getOrNull(clock.segmentIndex)
+                                                val clockAccent = segment?.takeUnless { clock.walking }?.let { palette[it.lineType].rail }
                                                 val end = if (clock.walking) null else timelineClockEnd(trip, clock.key)
                                                 val frameColors = timelineChipColors(accent)
-                                                val endAccent = endAccents.of(end)
-                                                val ink = endAccent?.let { timelineEndInk(it, frameColors.container) } ?: timelineChipColors(clockAccent).ink
+                                                val ink = timelineClockInk(scheme, frameColors.container, timelineChipColors(clockAccent).ink,
+                                                    end, segment != null && clock.isDelayed(segment))
                                                 val alignment = if (clock.placement == TimelineClockPlacement.WALK_TOP) Alignment.TopCenter else Alignment.BottomCenter
                                                 val requiredRoom = if (labels.size > 1 && placed != preferred) clockHeightPx * 2f else clockHeightPx - 2f * d
                                                 // Build 182: a journey end takes nearly the frame's full width for its larger digits.
                                                 TimelineClockText(clockTime(clock.time), ink, vehicle = !clock.walking,
-                                                    Modifier.align(alignment).fillMaxWidth().height(clockHeight).padding(horizontal = if (endAccent != null) 1.dp else 4.dp)
+                                                    Modifier.align(alignment).fillMaxWidth().height(clockHeight).padding(horizontal = if (end != null) 1.dp else 4.dp)
                                                         .graphicsLayer {
                                                             val fits = ((span.freeHeight - requiredRoom + .5f) / (2f * d)).coerceIn(0f, 1f)
                                                             alpha = fits * morph.alpha(placed, leavingClock)
@@ -519,7 +521,7 @@ private fun OeffiTimelineGraphBody(
                                                                 end?.let { this[TimelineClockEndKey] = it }
                                                                 this[TimelineClockForm] = clock.placement
                                                             }
-                                                        }, end = endAccent != null)
+                                                        }, end = end != null)
                                             }
                                             leavingWalkClocks[index].orEmpty().forEach { key("out-${it.label.key}") { ClockInFrame(it, true) } }
                                             labels.forEach { key(it.label.key) { ClockInFrame(it, false) } }
