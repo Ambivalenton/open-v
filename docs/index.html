@@ -1,55 +1,109 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Öpen-V</title>
-<meta name="description" content="Öpen-V: freie, werbefreie ÖPNV-App für Android. Netzplan deiner Orte, Verbindungen im Vergleich, Abfahrten als Anzeigetafel – ohne Konto und ohne Tracking.">
-<style>
-:root{color-scheme:light dark;--ink:#183431;--bg:#f8faf7;--accent:#17634d;--soft:#e4eee6}
-@media(prefers-color-scheme:dark){:root{--ink:#dfebe3;--bg:#14221d;--accent:#a4dabb;--soft:#253c30}}
-body{max-width:60rem;margin:0 auto;padding:2.5rem 1.2rem;font:17px/1.6 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-h1{font-size:2.4rem;margin:.6rem 0 .2rem}p.lead{font-size:1.15rem;margin-top:0}
-img.hero{width:100%;height:auto;border-radius:1rem;margin:1.5rem 0}
-nav{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0}
-nav a{padding:.6rem 1rem;border-radius:999px;background:var(--soft);color:var(--accent);text-decoration:none;font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin:1.5rem 0}
-.facts div{background:var(--soft);border-radius:1rem;padding:1rem}.facts b{display:block;color:var(--accent)}.facts span{font-size:.95rem}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.8rem;margin:1.5rem 0}
-.gallery img{width:100%;height:auto;border-radius:.9rem;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.18)}
-a{color:var(--accent)}footer{margin-top:3rem;font-size:.9rem;opacity:.8}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öpen-V · Bus und Bahn auf deinem eigenen Netzplan</title>
+  <meta name="description" content="Öpen-V ist eine freie, werbefreie Android-App für Bus und Bahn: deine Orte als Netzplan, Verbindungen im Vergleich, Abfahrten als Anzeigetafel. Ohne Konto und ohne Tracking.">
+  <link rel="canonical" href="https://ambivalenton.github.io/open-v/">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <meta property="og:title" content="Öpen-V · Bus und Bahn auf deinem eigenen Netzplan">
+  <meta property="og:description" content="Freie Android-App für Bus und Bahn. Kostenlos, werbefrei, ohne Konto und ohne Tracking.">
+  <meta property="og:image" content="https://ambivalenton.github.io/open-v/images/hero.webp">
+  <link rel="preload" href="assets/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<img src="https://raw.githubusercontent.com/Ambivalenton/openv-release/main/fastlane/metadata/android/de-DE/images/icon.png" width="72" height="72" alt="App-Symbol von Öpen-V">
-<h1>Öpen-V</h1>
-<p class="lead">Freie Android-App für Bus und Bahn: deine Wege als Netzplan, Verbindungen im direkten Vergleich, Abfahrten als Anzeigetafel. Kostenlos, werbefrei, ohne Konto und ohne Tracking.</p>
-<nav>
-  <a href="https://github.com/Ambivalenton/openv-release/releases">Download</a>
-  <a href="privacy/">Datenschutz / Privacy</a>
-  <a href="https://github.com/Ambivalenton/openv-release">Quellcode</a>
-</nav>
-<img class="hero" src="images/hero.webp" alt="Fünf Ansichten von Öpen-V: Netzplan der Favoriten, Planer mit Zwischenstopp, Übersicht in Sätzen, Anzeigetafel und Einstellungen.">
-<section class="facts">
-  <div><b>Persönlich</b><span>Lieblingsorte als Netzplan, Sätze statt Tabellen, eine App nach deinem Bauplan.</span></div>
-  <div><b>Aktuell</b><span>Echtzeit, Störungen, Gleiswechsel und eine Reisebegleitung für die laufende Fahrt.</span></div>
-  <div><b>Privat</b><span>Kein Konto, keine Werbung, kein Tracking. Alles bleibt auf deinem Gerät.</span></div>
-  <div><b>Gestaltbar</b><span>Rund 270 Designs, eigene Hintergründe, Schriften und App-Logos.</span></div>
-</section>
-<div class="gallery">
-  <img src="images/netzplan.jpg" alt="Favoriten als Netzplan" loading="lazy">
-  <img src="images/planer.jpg" alt="Planer mit Zwischenstopp" loading="lazy">
-  <img src="images/reisebegleitung.jpg" alt="Reisebegleitung während der Fahrt" loading="lazy">
-  <img src="images/uebersicht.jpg" alt="Übersicht in Sätzen" loading="lazy">
-  <img src="images/anzeigetafel.jpg" alt="Anzeigetafel" loading="lazy">
-  <img src="images/einstellungen.jpg" alt="Einstellungen" loading="lazy">
-  <img src="images/modi.jpg" alt="Modi und Verhalten" loading="lazy">
-  <img src="images/design.jpg" alt="Design und Darstellung" loading="lazy">
-  <img src="images/farbfeld.jpg" alt="Farbfeld für eigene Hintergründe" loading="lazy">
-  <img src="images/baukasten.jpg" alt="App-Baukasten" loading="lazy">
-  <img src="images/app-logo.jpg" alt="App-Logos" loading="lazy">
-</div>
-<p>Fahrplandaten kommen von VRR OpenService (Rhein-Ruhr); ein Haltestellenverzeichnis für ganz Deutschland ist offline enthalten. Öpen-V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsunternehmens.</p>
-<footer>Öpen-V ist freie Software unter GPL-3.0-or-later und ein unabhängiges Projekt. Fahrplandaten: VRR, ohne Gewähr. Kontakt: <a href="mailto:oepenvapp@gmail.com">oepenvapp@gmail.com</a></footer>
+  <header class="wrap top">
+    <a class="brand" href="./" aria-current="page"><img src="assets/icon.png" width="34" height="34" alt="">Öpen-V</a>
+    <nav class="nav" aria-label="Seiten">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#installieren">Installieren</a>
+      <a href="privacy/">Datenschutz</a>
+      <a href="https://github.com/Ambivalenton/open-v">Quellcode</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="titel">
+      <div>
+        <span class="label">Freie Android-App für Bus und Bahn</span>
+        <h1 id="titel">Deine Wege. Dein Netz.</h1>
+        <p class="lede">Verbinde deine Lieblingsorte zu einem eigenen Netzplan. Tippe auf eine Strecke, wenn du loswillst, und Öpen-V zeigt dir, welche Fahrten infrage kommen und wo du umsteigst.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau">Vorschau-APK herunterladen</a>
+          <a href="#funktionen">Was die App kann</a>
+        </div>
+        <p class="meta">Android 8 oder neuer · kostenlos · werbefrei · ohne Konto · GPL-3.0</p>
+      </div>
+      <div class="pair" aria-hidden="true">
+        <img class="shot" src="images/reisebegleitung.jpg" width="720" height="1493" alt="">
+        <img class="shot" src="images/netzplan.jpg" width="720" height="1493" alt="">
+      </div>
+    </section>
+
+    <section class="section" id="funktionen" aria-labelledby="funktionen-titel">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="funktionen-titel">Vom Plan bis zum Ziel</h2>
+          <p>Öpen-V ist für Menschen gemacht, die regelmäßig dieselben Wege fahren. Du legst deine Orte einmal an und siehst danach sofort, wann es losgeht und ob sich das Warten lohnt.</p>
+        </div>
+        <ul class="features">
+          <li><img class="shot" src="images/netzplan.jpg" width="720" height="1493" alt="Favoriten als Netzplan mit Linien zwischen Zuhause, Arbeit und weiteren Orten" loading="lazy"><h3>Netzplan deiner Orte</h3><p>Zuhause, Arbeit oder Uni werden zu Stationen eines eigenen Liniennetzes. Ein Tipp auf eine Strecke sucht die nächsten Fahrten.</p></li>
+          <li><img class="shot" src="images/planer.jpg" width="720" height="1493" alt="Planer mit Start, Zwischenstopp mit 20 Minuten Aufenthalt, Ziel und Streckenkarte" loading="lazy"><h3>Planen und vergleichen</h3><p>Zwischenstopps mit Aufenthalt, Streckenkarte und ein Balkendiagramm, das Fahrten mit Umstiegen und Fußwegen nebeneinanderstellt.</p></li>
+          <li><img class="shot" src="images/reisebegleitung.jpg" width="720" height="1493" alt="Reisebegleitung mit Ankunft, nächstem Einstieg mit Gleis und Zeitstrahl" loading="lazy"><h3>Reisebegleitung</h3><p>Eine angeheftete Fahrt bleibt im Blick, mit Gleis, Umstieg, Verspätungen und erreichbaren Alternativen, auch als Benachrichtigung.</p></li>
+          <li><img class="shot" src="images/anzeigetafel.jpg" width="720" height="1493" alt="Anzeigetafel für Bochum Hbf im Fallblatt-Stil" loading="lazy"><h3>Anzeigetafel</h3><p>Abfahrten in der Nähe als Fallblatt, LED oder E-Paper, mit Linie, Ziel, Gleis und Verspätung. Dazu Widgets für den Startbildschirm.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="werte-titel">
+      <div class="wrap">
+        <div class="section-head"><h2 id="werte-titel">Frei, privat und gestaltbar</h2></div>
+        <ul class="facts">
+          <li><h3>Privat</h3><p>Kein Konto, keine Werbung, keine Analyse-Dienste und keine Google Play Services. Favoriten und Einstellungen bleiben auf dem Gerät.</p></li>
+          <li><h3>Aktuell</h3><p>Echtzeit, Störungen und Gleiswechsel über VRR OpenService. Du siehst, ob eine Zeit aus dem Fahrplan stammt oder eine Prognose ist.</p></li>
+          <li><h3>Gestaltbar</h3><p>Rund 270 Designs, eigene Hintergründe, Schriften und App-Logos. Seiten und Bausteine stellst du dir selbst zusammen.</p></li>
+          <li><h3>Frei</h3><p>Quelloffen unter GPL-3.0-or-later, mit über 900 automatischen Tests bei jeder Änderung. Deutsch und Englisch, große Schrift und TalkBack.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bilder-titel">
+      <div class="wrap">
+        <div class="section-head"><h2 id="bilder-titel">Bilder aus der App</h2></div>
+        <ul class="gallery">
+          <li><figure><img class="shot" src="images/uebersicht.jpg" width="720" height="1493" alt="Übersicht mit Sätzen zu den nächsten Fahrten" loading="lazy"><figcaption>Übersicht in Sätzen</figcaption></figure></li>
+          <li><figure><img class="shot" src="images/einstellungen.jpg" width="720" height="1493" alt="Einstellungen mit Symbolen für jede Kategorie" loading="lazy"><figcaption>Einstellungen</figcaption></figure></li>
+          <li><figure><img class="shot" src="images/modi.jpg" width="720" height="1493" alt="Modi und Verhalten" loading="lazy"><figcaption>Modi</figcaption></figure></li>
+          <li><figure><img class="shot" src="images/design.jpg" width="720" height="1493" alt="Design-Einstellungen mit Vorschau" loading="lazy"><figcaption>Designs</figcaption></figure></li>
+          <li><figure><img class="shot" src="images/farbfeld.jpg" width="720" height="1493" alt="Farbfeld für eigene Hintergründe" loading="lazy"><figcaption>Hintergründe</figcaption></figure></li>
+          <li><figure><img class="shot" src="images/baukasten.jpg" width="720" height="1493" alt="App-Baukasten mit Seiten und Bausteinen" loading="lazy"><figcaption>App-Baukasten</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="installieren" aria-labelledby="installieren-titel">
+      <div class="wrap">
+        <div class="section-head"><h2 id="installieren-titel">Installieren</h2></div>
+        <ol class="steps">
+          <li>Unter <a href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau">Releases → Vorschau</a> die aktuelle APK <code>OpenV-Vorschau_…apk</code> herunterladen.</li>
+          <li>Auf dem Smartphone öffnen und die Installation erlauben (Android 8 oder neuer, ARM64).</li>
+          <li>Neue Vorschauen installieren sich als Update. Die Veröffentlichung bei Google Play ist in Vorbereitung.</li>
+        </ol>
+        <p class="note">Fahrplandaten kommen von VRR OpenService und decken das Rhein-Ruhr-Gebiet ab. Ein Haltestellenverzeichnis für ganz Deutschland ist offline enthalten. Öpen-V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsverbunds oder Verkehrsunternehmens.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Öpen-V von Erik Tomczyk (Ambivalenton) · <a href="mailto:oepenvapp@gmail.com">oepenvapp@gmail.com</a></span>
+    <nav aria-label="Weitere Seiten">
+      <a href="privacy/">Datenschutz</a>
+      <a href="https://github.com/Ambivalenton/open-v">Quellcode</a>
+      <a href="https://github.com/Ambivalenton/open-v/issues">Fehler melden</a>
+      <a href="https://ambivalenton.github.io/allgorithmus/">Weitere Apps</a>
+    </nav>
+  </footer>
 </body>
 </html>

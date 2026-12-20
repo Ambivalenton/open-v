@@ -8,7 +8,7 @@ Updated: 5 December 2026.
 
 **Erik Tomczyk**, developer name **Ambivalenton**, is responsible for this app. Contact: [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com).
 
-This privacy policy applies to the Öpen-V Android app (dev.ambivalenton.openv). Public policy: [ambivalenton.github.io/openv-release/privacy](https://ambivalenton.github.io/openv-release/privacy/). The developer does not operate an app analytics or location-collection server.
+This privacy policy applies to the Öpen-V Android app (dev.ambivalenton.openv). Public policy: [ambivalenton.github.io/open-v/privacy](https://ambivalenton.github.io/open-v/privacy/). The developer does not operate an app analytics or location-collection server.
 
 ## 2 · Local data
 

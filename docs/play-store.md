@@ -31,7 +31,7 @@ Actions prüft das tatsächlich erzeugte AAB mit Googles fest versioniertem bund
 - App-Name: **Öpen-V** (6 Zeichen).
 - Kategorie: **Karten & Navigation**; kostenlose App, keine Werbung, kein Konto, keine In-App-Käufe.
 - Support: **oepenvapp@gmail.com**.
-- Datenschutzerklärung: **https://ambivalenton.github.io/openv-release/privacy/**. Öffentliches HTML auf Deutsch und Englisch, kein Login und keine PDF-Datei.
+- Datenschutzerklärung: **https://ambivalenton.github.io/open-v/privacy/**. Öffentliches HTML auf Deutsch und Englisch, kein Login und keine PDF-Datei.
 - Texte: `fastlane/metadata/android/de-DE/` und `en-US/`; Kurzbeschreibung ≤80, Langbeschreibung ≤4.000 und Versionshinweise ≤500 Zeichen.
 - Bilder: PNG-App-Symbol 512×512, Feature-Grafik 1024×500 und vier echte Telefon-Screenshots (1080×1920, RGB ohne Alpha). Keine echten Fahrgast-/Standortdaten verwenden; Beispieldaten klar kenntlich machen. Automatisiert erzeugte App-Ansichten (`StoreAssetsTest`) zusätzlich am echten Telefon kontrollieren.
 - Reichweite im Eintrag: VRR / Rhein-Ruhr. Keine vollständige Deutschland-Auskunft zusagen. Der Herausgeber entscheidet die Vertriebsländer; für den ersten geschlossenen Test bietet sich Deutschland an.
