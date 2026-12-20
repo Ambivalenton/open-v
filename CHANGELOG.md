@@ -677,17 +677,17 @@ Erste Version.
 - Fahrplandaten von VRR OpenService, Haltestellenverzeichnis für Deutschland offline mitgeliefert.
 - Test-App „Öpen-V · Vorschau“ (`dev.ambivalenton.openv.next`), die sich neben der Store-App installiert.
 
-[Unveröffentlicht]: https://github.com/Ambivalenton/openv-release/compare/v1.1.2...HEAD
-[1.1.2]: https://github.com/Ambivalenton/openv-release/compare/v1.1.1...v1.1.2
-[1.1.1]: https://github.com/Ambivalenton/openv-release/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/Ambivalenton/openv-release/compare/v1.0.9...v1.1.0
-[1.0.9]: https://github.com/Ambivalenton/openv-release/compare/v1.0.8...v1.0.9
-[1.0.8]: https://github.com/Ambivalenton/openv-release/compare/v1.0.7...v1.0.8
-[1.0.7]: https://github.com/Ambivalenton/openv-release/compare/v1.0.6...v1.0.7
-[1.0.6]: https://github.com/Ambivalenton/openv-release/compare/v1.0.5...v1.0.6
-[1.0.5]: https://github.com/Ambivalenton/openv-release/compare/v1.0.4...v1.0.5
-[1.0.4]: https://github.com/Ambivalenton/openv-release/compare/v1.0.3...v1.0.4
-[1.0.3]: https://github.com/Ambivalenton/openv-release/compare/v1.0.2...v1.0.3
-[1.0.2]: https://github.com/Ambivalenton/openv-release/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/Ambivalenton/openv-release/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/Ambivalenton/openv-release/releases/tag/v1.0.0
+[Unveröffentlicht]: https://github.com/Ambivalenton/open-v/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/Ambivalenton/open-v/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/Ambivalenton/open-v/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/Ambivalenton/open-v/compare/v1.0.9...v1.1.0
+[1.0.9]: https://github.com/Ambivalenton/open-v/compare/v1.0.8...v1.0.9
+[1.0.8]: https://github.com/Ambivalenton/open-v/compare/v1.0.7...v1.0.8
+[1.0.7]: https://github.com/Ambivalenton/open-v/compare/v1.0.6...v1.0.7
+[1.0.6]: https://github.com/Ambivalenton/open-v/compare/v1.0.5...v1.0.6
+[1.0.5]: https://github.com/Ambivalenton/open-v/compare/v1.0.4...v1.0.5
+[1.0.4]: https://github.com/Ambivalenton/open-v/compare/v1.0.3...v1.0.4
+[1.0.3]: https://github.com/Ambivalenton/open-v/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/Ambivalenton/open-v/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/Ambivalenton/open-v/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/Ambivalenton/open-v/releases/tag/v1.0.0

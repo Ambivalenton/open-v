@@ -46,9 +46,12 @@ for language,key in [('de','privacy_de'),('en','privacy_en')]:
 outputs['docs/privacy/index.html']='''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Öpen-V · Datenschutz / Privacy</title>
-<style>body{max-width:56rem;margin:2rem auto;padding:0 1.2rem;font:17px/1.7 system-ui;color:#183431;background:#f8faf7}h1{font-size:2rem;line-height:1.2}h2{margin-top:2.6rem;padding-top:1rem;border-top:1px solid #c7d5ce;line-height:1.35}h3{line-height:1.4}a{color:#17634d;text-underline-offset:.15em}nav{display:flex;gap:1.2rem}aside{background:#e4eee6;border-left:4px solid #397256;padding:1rem 1.3rem;border-radius:.5rem}section{margin-bottom:5rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:.8rem;border-bottom:1px solid #c7d5ce}th{background:#e4eee6}.table{overflow-x:auto}li{margin:.6rem 0}@media(prefers-color-scheme:dark){body{color:#dfebe3;background:#14221d}aside,th{background:#253c30}a{color:#a4dabb}}@media(max-width:35rem){th,td{padding:.5rem;font-size:.9em}}</style></head>
-<body><nav aria-label="Sprache / Language"><a href="#de">Deutsch</a><a href="#en">English</a></nav>
-'''+''.join(parts)+'</body></html>\n'
+<link rel="icon" href="../assets/icon.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="wrap top"><a class="brand" href="../"><img src="../assets/icon.png" width="34" height="34" alt="">Öpen-V</a><nav class="nav" aria-label="Sprache / Language"><a href="#de">Deutsch</a><a href="#en">English</a><a href="../">Zur Startseite</a></nav></header>
+<main class="wrap legal">
+'''+''.join(parts)+'</main>\n</body></html>\n'
 for rel,content in outputs.items():
     path=ROOT/rel
     if '--check' in sys.argv:assert path.read_text()==content,f'Regenerate {rel}'
