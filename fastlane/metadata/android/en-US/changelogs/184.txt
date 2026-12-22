@@ -1,0 +1,2 @@
+• "Info & help" and "Publisher and use" show the mark of the developer Ambivalenton. Tapping it opens ambivalenton.github.io.
+• Links to the privacy policy, source code and releases point to the renamed open-v repository.

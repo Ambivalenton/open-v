@@ -1,0 +1,2 @@
+• In „Info & Hilfe“ und unter „Herausgeber & Nutzung“ steht das Zeichen des Entwicklers Ambivalenton. Ein Tipp öffnet ambivalenton.github.io.
+• Links zu Datenschutzerklärung, Quellcode und Releases zeigen auf das umbenannte Repository open-v.

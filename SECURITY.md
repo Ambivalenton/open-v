@@ -2,13 +2,13 @@
 
 ## Unterstützte Versionen
 
-Sicherheitskorrekturen erscheinen für die jeweils neueste Version unter [Releases](https://github.com/Ambivalenton/openv-release/releases).
+Sicherheitskorrekturen erscheinen für die jeweils neueste Version unter [Releases](https://github.com/Ambivalenton/open-v/releases).
 
 ## Eine Lücke melden
 
 Bitte melde Sicherheitslücken **nicht** als öffentliches Issue. Nutze eine der beiden Möglichkeiten:
 
-- GitHubs vertrauliche Meldung: [Report a vulnerability](https://github.com/Ambivalenton/openv-release/security/advisories/new)
+- GitHubs vertrauliche Meldung: [Report a vulnerability](https://github.com/Ambivalenton/open-v/security/advisories/new)
 - E-Mail an [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com) mit dem Betreff „Sicherheit“
 
 Beschreibe, was betroffen ist, wie es sich auslösen lässt und welche Folgen du siehst. Du bekommst in der Regel innerhalb von sieben Tagen eine Antwort. Bitte veröffentliche Details erst, wenn eine Korrektur verfügbar ist oder wir uns auf einen Termin geeinigt haben.
@@ -19,4 +19,4 @@ Beschreibe, was betroffen ist, wie es sich auslösen lässt und welche Folgen du
 
 ---
 
-**English:** Please report vulnerabilities privately via [GitHub security advisories](https://github.com/Ambivalenton/openv-release/security/advisories/new) or by e-mail to oepenvapp@gmail.com, not as a public issue. We usually answer within seven days.
+**English:** Please report vulnerabilities privately via [GitHub security advisories](https://github.com/Ambivalenton/open-v/security/advisories/new) or by e-mail to oepenvapp@gmail.com, not as a public issue. We usually answer within seven days.

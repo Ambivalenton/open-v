@@ -10,7 +10,7 @@ Verantwortlicher für Öpen-V: **Erik Tomczyk**, Entwicklername **Ambivalenton**
 
 Kontakt für Support und Datenschutz: [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com).
 
-Öffentliche Datenschutzerklärung: [ambivalenton.github.io/openv-release/privacy](https://ambivalenton.github.io/openv-release/privacy/).
+Öffentliche Datenschutzerklärung: [ambivalenton.github.io/open-v/privacy](https://ambivalenton.github.io/open-v/privacy/).
 
 Diese Erklärung gilt für die Android-App Öpen-V (dev.ambivalenton.openv). Bei selbst eingetragenen Orts-, Karten- oder Gehführungsdiensten ändern sich die entsprechenden Empfänger. Externe Anbieter und das Betriebssystem verarbeiten Daten zusätzlich nach ihren eigenen Informationen. Der Entwickler betreibt keinen eigenen Server zum Sammeln von App-Nutzungsdaten.
 

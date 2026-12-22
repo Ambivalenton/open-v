@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ambivalenton/openv-release/releases/tag/vorschau"><img src="https://img.shields.io/badge/Vorschau--APK-herunterladen-1f7a6b?logo=android&logoColor=white" alt="Vorschau-APK herunterladen"></a>
-  <a href="https://github.com/Ambivalenton/openv-release/actions/workflows/ci.yml"><img src="https://github.com/Ambivalenton/openv-release/actions/workflows/ci.yml/badge.svg" alt="Prüfungen"></a>
+  <a href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau"><img src="https://img.shields.io/badge/Vorschau--APK-herunterladen-1f7a6b?logo=android&logoColor=white" alt="Vorschau-APK herunterladen"></a>
+  <a href="https://github.com/Ambivalenton/open-v/actions/workflows/ci.yml"><img src="https://github.com/Ambivalenton/open-v/actions/workflows/ci.yml/badge.svg" alt="Prüfungen"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-GPL--3.0--or--later-475569" alt="Lizenz: GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 oder neuer">
   <img src="https://img.shields.io/badge/Tracking-keins-7c3aed" alt="Kein Tracking">
@@ -133,7 +133,7 @@ Deutsch und Englisch, große Schrift, hoher Kontrast und TalkBack werden durchge
 
 ## Installieren
 
-1. Unter [**Releases → Vorschau**](https://github.com/Ambivalenton/openv-release/releases/tag/vorschau) die aktuelle APK `OpenV-Vorschau_…apk` herunterladen.
+1. Unter [**Releases → Vorschau**](https://github.com/Ambivalenton/open-v/releases/tag/vorschau) die aktuelle APK `OpenV-Vorschau_…apk` herunterladen.
 2. Auf dem Smartphone öffnen und die Installation erlauben (Android 8 oder neuer, ARM64).
 3. Die Vorschau heißt „Öpen-V · Vorschau“ und lässt sich neben einer späteren Store-Version installieren. Neue Vorschauen installieren sich als Update.
 
@@ -145,13 +145,13 @@ Die Veröffentlichung bei Google Play ist in Vorbereitung.
 - **Fahrplandaten** kommen von **VRR OpenService**; die Auskunft deckt damit das Rhein-Ruhr-Gebiet ab. Ein Haltestellenverzeichnis für ganz Deutschland ist offline enthalten.
 - **Sparsamer Umgang mit dem Dienst:** Abfragen nur auf Anfrage oder solange eine Ansicht sichtbar ist, höchstens drei gleichzeitig, kein Massenabruf, keine Weitergabe der Daten als Bild oder Text – und eine sichtbare Quellenangabe.
 
-[Datenschutzerklärung](https://ambivalenton.github.io/openv-release/privacy/) · [Datenquellen und Nutzungsbedingungen](docs/data-sources.md) · [Fahrplandienste](docs/timetable-services.md)
+[Datenschutzerklärung](https://ambivalenton.github.io/open-v/privacy/) · [Datenquellen und Nutzungsbedingungen](docs/data-sources.md) · [Fahrplandienste](docs/timetable-services.md)
 
 Öpen-V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsverbunds oder Verkehrsunternehmens.
 
 ## Mitmachen und Entwicklung
 
-Fehlerberichte, Ideen, Übersetzungen und Code sind willkommen: [Fehler melden](https://github.com/Ambivalenton/openv-release/issues/new?template=bug_report.yml) · [Idee vorschlagen](https://github.com/Ambivalenton/openv-release/issues/new?template=feature_request.yml) · [Mitmachen](CONTRIBUTING.md) · [Sicherheit](SECURITY.md)
+Fehlerberichte, Ideen, Übersetzungen und Code sind willkommen: [Fehler melden](https://github.com/Ambivalenton/open-v/issues/new?template=bug_report.yml) · [Idee vorschlagen](https://github.com/Ambivalenton/open-v/issues/new?template=feature_request.yml) · [Mitmachen](CONTRIBUTING.md) · [Sicherheit](SECURITY.md)
 
 <details>
 <summary><b>Selbst bauen</b></summary>
@@ -182,7 +182,7 @@ Weiterlesen: [Architektur](docs/architecture.md) · [Verlässlichkeit](docs/reli
 
 Öpen-V ist freie Software unter der [GPL-3.0-or-later](LICENSE). Hinweise zu verwendeten Bibliotheken, Schriften und Daten: [Drittanbieter-Lizenzen](THIRD_PARTY_NOTICES.md).
 
-Erik Tomczyk (Ambivalenton) · [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com) · [Issues](https://github.com/Ambivalenton/openv-release/issues)
+Erik Tomczyk (Ambivalenton) · [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com) · [Issues](https://github.com/Ambivalenton/open-v/issues)
 
 ---
 
@@ -195,4 +195,4 @@ Erik Tomczyk (Ambivalenton) · [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com)
 - **Yours to style:** around 270 designs in 38 collections, your own backgrounds, fonts and app icons
 - **Coverage:** journey planning uses VRR OpenService for the Rhine-Ruhr region; an offline stop directory for all of Germany is included
 
-Download the preview APK from [Releases](https://github.com/Ambivalenton/openv-release/releases/tag/vorschau) (Android 8+, ARM64). [Privacy policy](https://ambivalenton.github.io/openv-release/privacy/) · [Contributing](CONTRIBUTING.md) · [Licence](LICENSE)
+Download the preview APK from [Releases](https://github.com/Ambivalenton/open-v/releases/tag/vorschau) (Android 8+, ARM64). [Privacy policy](https://ambivalenton.github.io/open-v/privacy/) · [Contributing](CONTRIBUTING.md) · [Licence](LICENSE)
