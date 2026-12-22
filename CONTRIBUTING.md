@@ -4,8 +4,8 @@ Danke, dass du Öpen-V besser machen willst. Fehlerberichte, Ideen, Übersetzung
 
 ## Fehler und Ideen
 
-- **Fehler:** [Fehler melden](https://github.com/Ambivalenton/openv-release/issues/new?template=bug_report.yml) mit App-Version (Einstellungen → Info & Hilfe), Android-Version und den Schritten, die zum Fehler führen.
-- **Ideen:** [Idee vorschlagen](https://github.com/Ambivalenton/openv-release/issues/new?template=feature_request.yml). Beschreibe zuerst das Problem im Alltag, dann deinen Vorschlag.
+- **Fehler:** [Fehler melden](https://github.com/Ambivalenton/open-v/issues/new?template=bug_report.yml) mit App-Version (Einstellungen → Info & Hilfe), Android-Version und den Schritten, die zum Fehler führen.
+- **Ideen:** [Idee vorschlagen](https://github.com/Ambivalenton/open-v/issues/new?template=feature_request.yml). Beschreibe zuerst das Problem im Alltag, dann deinen Vorschlag.
 - **Sicherheitslücken** bitte nicht öffentlich melden, sondern wie in [SECURITY.md](SECURITY.md) beschrieben.
 
 Bitte keine echten Wohnadressen, Bewegungsprofile oder Bildschirmfotos mit persönlichen Daten in Issues stellen.

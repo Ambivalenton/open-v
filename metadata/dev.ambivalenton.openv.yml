@@ -8,12 +8,12 @@ Categories:
 License: GPL-3.0-or-later
 AuthorName: Ambivalenton
 AuthorEmail: oepenvapp@gmail.com
-SourceCode: https://github.com/Ambivalenton/openv-release
-IssueTracker: https://github.com/Ambivalenton/openv-release/issues
-Changelog: https://github.com/Ambivalenton/openv-release/blob/main/CHANGELOG.md
+SourceCode: https://github.com/Ambivalenton/open-v
+IssueTracker: https://github.com/Ambivalenton/open-v/issues
+Changelog: https://github.com/Ambivalenton/open-v/blob/main/CHANGELOG.md
 
 RepoType: git
-Repo: https://github.com/Ambivalenton/openv-release.git
+Repo: https://github.com/Ambivalenton/open-v.git
 
 Builds:
   - versionName: 1.0.0

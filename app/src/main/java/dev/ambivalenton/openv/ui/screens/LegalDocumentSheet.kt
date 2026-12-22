@@ -62,6 +62,10 @@ internal fun LegalDocumentSheet(document: String, onDismiss: () -> Unit) {
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // Build 184: the imprint opens with the publisher's mark, linked to ambivalenton.github.io.
+                if (document == "legal") item(key = "publisher-mark") {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { AmbivalentonWordmark("legal") }
+                }
                 items(sections.orEmpty(), key = { it.id }) { section ->
                     if (section.title == null) HelpBlocks(section.blocks)
                     else SettingsDisclosure(section.title, "document-$document-section-${section.id}") {

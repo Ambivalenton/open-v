@@ -575,6 +575,8 @@ internal val settingsPageTexts: Map<SettingsPage, List<String>> = mapOf(
         "Software, Schriften, Karten und Fahrplandaten.",
         "Support kontaktieren",
         "Öpen-V ist quelloffen (GPL-3.0-or-later). Für die eingebundenen Daten und Dienste gelten eigene Bedingungen.",
+        "Entwickelt von",
+        "Webseite von Ambivalenton öffnen",
         "Bereich öffnen",
         "Ausgeklappt",
         "Eingeklappt",

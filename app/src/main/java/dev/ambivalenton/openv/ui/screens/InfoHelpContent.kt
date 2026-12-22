@@ -57,6 +57,11 @@ internal fun InfoHelpContent(onDocument: (String) -> Unit, onGlossary: () -> Uni
     }
     Text(tr("Öpen-V ist quelloffen (GPL-3.0-or-later). Für die eingebundenen Daten und Dienste gelten eigene Bedingungen."),
         Modifier.testTag("help-about"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    // Build 184: the publisher's mark closes the page; a tap opens ambivalenton.github.io.
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(tr("Entwickelt von"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        AmbivalentonWordmark("info")
+    }
 }
 
 @Composable
