@@ -3,106 +3,341 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Öpen-V · Bus und Bahn auf deinem eigenen Netzplan</title>
-  <meta name="description" content="Öpen-V ist eine freie, werbefreie Android-App für Bus und Bahn: deine Orte als Netzplan, Verbindungen im Vergleich, Abfahrten als Anzeigetafel. Ohne Konto und ohne Tracking.">
+  <meta name="theme-color" content="#070a13">
+  <meta name="description" content="Öpen-V ist eine freie Android-App für Bus und Bahn. Deine Lieblingsorte werden zum eigenen Netzplan, Fahrten liegen im Balkendiagramm nebeneinander, unterwegs bleibt der nächste Umstieg im Blick.">
+  <title>Öpen-V · Dein Alltag mit Bus und Bahn</title>
   <link rel="canonical" href="https://ambivalenton.github.io/open-v/">
-  <link rel="icon" href="assets/icon.png" type="image/png">
-  <meta property="og:title" content="Öpen-V · Bus und Bahn auf deinem eigenen Netzplan">
-  <meta property="og:description" content="Freie Android-App für Bus und Bahn. Kostenlos, werbefrei, ohne Konto und ohne Tracking.">
-  <meta property="og:image" content="https://ambivalenton.github.io/open-v/images/hero.webp">
-  <link rel="preload" href="assets/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="/open-v/assets/icon.png" type="image/png">
+  <meta property="og:title" content="Öpen-V · Deine Wege. Dein Netz.">
+  <meta property="og:description" content="Freie Android-App für Bus und Bahn: persönlicher Netzplan, Fahrten im Vergleich, Anzeigetafel, Reisebegleitung.">
+  <meta property="og:image" content="https://ambivalenton.github.io/open-v/assets/web/netzplan.webp">
+  <link rel="preload" href="/assets/fonts/fraunces-soft.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/site.css?v=b22b01268d">
+  <script src="/site.js?v=5a83eaf4ac" defer></script>
 </head>
-<body>
+<body class="transit">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+
+  <div class="sky" aria-hidden="true">
+    <div class="mood mood-night on" data-name="night"></div>
+    <div class="mood mood-single" data-name="single"></div>
+    <div class="mood mood-platform" data-name="platform"></div>
+    <div class="stars stars-far" data-sky=".08" data-loop="520"></div>
+  </div>
+
+  <div class="flight" aria-hidden="true">
+    <div class="flight-trail"></div>
+    <svg class="flight-rocket" viewBox="0 0 34 20">
+      <path class="flame" d="M8 10 1 6.6Q3.4 10 1 13.4Z" fill="#ffa155"/>
+      <path d="M9 6.4h13q8 0 11 3.6-3 3.6-11 3.6H9q-1.6-3.6 0-7.2Z" fill="#f3eee5"/>
+      <circle cx="22" cy="10" r="2.1" fill="#3fd3dc"/>
+      <path d="M11 6.4 8 2.4h5l3 4ZM11 13.6l-3 4h5l3-4Z" fill="#ff6476"/>
+    </svg>
+  </div>
+
   <header class="wrap top">
-    <a class="brand" href="./" aria-current="page"><img src="assets/icon.png" width="34" height="34" alt="">Öpen-V</a>
-    <nav class="nav" aria-label="Seiten">
-      <a href="#funktionen">Funktionen</a>
-      <a href="#installieren">Installieren</a>
-      <a href="privacy/">Datenschutz</a>
-      <a href="https://github.com/Ambivalenton/open-v">Quellcode</a>
+    <a class="brand" href="/" aria-label="Ambivalenton, zur Übersicht">
+      <img class="brand-a" src="/assets/brand-a.png?v=2" width="115" height="96" alt="">mbivalenton
+    </a>
+    <nav class="nav" aria-label="Apps">
+      <a class="app-link allgo" href="/allgorithmus/">
+        <span class="haze" aria-hidden="true"></span>
+        <span class="app-name">Allgorithmus<small>Lernspiel</small></span>
+      </a>
+      <a class="app-link ov" href="/open-v/" aria-current="page">
+        <span class="haze" aria-hidden="true"></span>
+        <span class="app-name">Öpen‑V<small>Bus und Bahn</small></span>
+      </a>
+      <a class="gh" href="https://github.com/Ambivalenton">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <main>
-    <section class="wrap hero" aria-labelledby="titel">
-      <div>
-        <span class="label">Freie Android-App für Bus und Bahn</span>
-        <h1 id="titel">Deine Wege. Dein Netz.</h1>
-        <p class="lede">Verbinde deine Lieblingsorte zu einem eigenen Netzplan. Tippe auf eine Strecke, wenn du loswillst, und Öpen-V zeigt dir, welche Fahrten infrage kommen und wo du umsteigst.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau">Vorschau-APK herunterladen</a>
-          <a href="#funktionen">Was die App kann</a>
+  <main id="inhalt">
+    <section class="hero ov-hero" data-mood="night" aria-labelledby="titel">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker reveal">Bus und Bahn, frei und werbefrei</p>
+          <h1 id="titel">
+            <span class="flap">Deine Wege.</span>
+            <span class="flap soft">Dein Netz.</span>
+          </h1>
+          <p class="lede reveal" style="--i:2">Verbinde deine Lieblingsorte zu einem eigenen Netzplan. Tippe auf eine Strecke, wenn du loswillst, und Öpen‑V zeigt dir, welche Fahrten infrage kommen und wo du umsteigst.</p>
+          <div class="actions reveal" style="--i:3">
+            <a class="nebula-btn transit" href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau">
+              <span class="cloud" aria-hidden="true"><i></i><i></i><i></i></span>
+              Zur Vorschau-APK <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="quiet-link" href="#weg">So fährt es sich <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="meta reveal" style="--i:4">Android 8 oder neuer · kostenlos · ohne Werbung · ohne Konto</p>
         </div>
-        <p class="meta">Android 8 oder neuer · kostenlos · werbefrei · ohne Konto · GPL-3.0</p>
-      </div>
-      <div class="pair" aria-hidden="true">
-        <img class="shot" src="images/reisebegleitung.jpg" width="720" height="1493" alt="">
-        <img class="shot" src="images/netzplan.jpg" width="720" height="1493" alt="">
-      </div>
-    </section>
-
-    <section class="section" id="funktionen" aria-labelledby="funktionen-titel">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="funktionen-titel">Vom Plan bis zum Ziel</h2>
-          <p>Öpen-V ist für Menschen gemacht, die regelmäßig dieselben Wege fahren. Du legst deine Orte einmal an und siehst danach sofort, wann es losgeht und ob sich das Warten lohnt.</p>
+        <div class="stage ov-stage" aria-hidden="true">
+          <svg class="network" viewBox="0 0 120 120" preserveAspectRatio="xMaxYMid slice" data-depth="40">
+            <path d="M-4 34C26 34 34 58 60 58S96 78 124 78" stroke="#368184"/>
+            <path d="M18 124C26 96 44 72 60 58S84 22 108 4" stroke="#d9667f"/>
+            <path d="M-4 86C24 86 36 100 62 102S100 100 124 108" stroke="#e0a646"/>
+            <path d="M84 124C84 100 74 86 60 58" stroke="#8f86c9"/>
+            <circle class="station-pulse" cx="60" cy="58" r="2.6" fill="none"/>
+            <circle cx="60" cy="58" r="2.6"/><circle cx="37.6" cy="51.2" r="2"/><circle cx="40.6" cy="79.2" r="2"/>
+            <circle cx="96" cy="16" r="2"/><circle cx="47.8" cy="99.6" r="2"/><circle cx="79.6" cy="98.5" r="2"/>
+            <g class="train teal" data-train="0" data-dur="17000" data-at=".1"><circle class="halo" r="4.4"/><circle r="1.7"/></g>
+            <g class="train rose" data-train="1" data-dur="13000" data-at=".55" data-back><circle class="halo" r="4.4"/><circle r="1.7"/></g>
+            <g class="train" data-train="2" data-dur="21000" data-at=".35" data-back><circle class="halo" r="4.4"/><circle r="1.7"/></g>
+            <g class="train violet" data-train="3" data-dur="9000" data-at=".2"><circle class="halo" r="4.4"/><circle r="1.7"/></g>
+          </svg>
+          <div class="phone-slot back" data-depth="-25">
+            <div class="reveal" style="--i:1"><figure class="phone tilt" data-tilt><img src="/open-v/assets/web/details.webp" width="600" height="1244" alt=""><span class="glare"></span></figure></div>
+          </div>
+          <div class="phone-slot" data-depth="-60">
+            <div class="reveal" style="--i:2"><figure class="phone tilt" data-tilt><div class="live-shot" data-live="netzplan"><img src="/open-v/assets/web/netzplan.webp" width="600" height="1299" alt="" fetchpriority="high"></div><span class="glare"></span></figure></div>
+          </div>
+          <div class="sign one" data-depth="-120"><div class="reveal" style="--i:4"><b style="--line:#d9667f">RE6</b><span>Recklinghausen Hbf</span><em>Gl. 7</em><strong>+1</strong></div></div>
+          <div class="sign two" data-depth="-170"><div class="reveal" style="--i:5"><b style="--line:#368184">S1</b><span>Dortmund Hbf</span><em>4 Min.</em></div></div>
         </div>
-        <ul class="features">
-          <li><img class="shot" src="images/netzplan.jpg" width="720" height="1493" alt="Favoriten als Netzplan mit Linien zwischen Zuhause, Arbeit und weiteren Orten" loading="lazy"><h3>Netzplan deiner Orte</h3><p>Zuhause, Arbeit oder Uni werden zu Stationen eines eigenen Liniennetzes. Ein Tipp auf eine Strecke sucht die nächsten Fahrten.</p></li>
-          <li><img class="shot" src="images/planer.jpg" width="720" height="1493" alt="Planer mit Start, Zwischenstopp mit 20 Minuten Aufenthalt, Ziel und Streckenkarte" loading="lazy"><h3>Planen und vergleichen</h3><p>Zwischenstopps mit Aufenthalt, Streckenkarte und ein Balkendiagramm, das Fahrten mit Umstiegen und Fußwegen nebeneinanderstellt.</p></li>
-          <li><img class="shot" src="images/reisebegleitung.jpg" width="720" height="1493" alt="Reisebegleitung mit Ankunft, nächstem Einstieg mit Gleis und Zeitstrahl" loading="lazy"><h3>Reisebegleitung</h3><p>Eine angeheftete Fahrt bleibt im Blick, mit Gleis, Umstieg, Verspätungen und erreichbaren Alternativen, auch als Benachrichtigung.</p></li>
-          <li><img class="shot" src="images/anzeigetafel.jpg" width="720" height="1493" alt="Anzeigetafel für Bochum Hbf im Fallblatt-Stil" loading="lazy"><h3>Anzeigetafel</h3><p>Abfahrten in der Nähe als Fallblatt, LED oder E-Paper, mit Linie, Ziel, Gleis und Verspätung. Dazu Widgets für den Startbildschirm.</p></li>
-        </ul>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="werte-titel">
-      <div class="wrap">
-        <div class="section-head"><h2 id="werte-titel">Frei, privat und gestaltbar</h2></div>
-        <ul class="facts">
-          <li><h3>Privat</h3><p>Kein Konto, keine Werbung, keine Analyse-Dienste und keine Google Play Services. Favoriten und Einstellungen bleiben auf dem Gerät.</p></li>
-          <li><h3>Aktuell</h3><p>Echtzeit, Störungen und Gleiswechsel über VRR OpenService. Du siehst, ob eine Zeit aus dem Fahrplan stammt oder eine Prognose ist.</p></li>
-          <li><h3>Gestaltbar</h3><p>Rund 270 Designs, eigene Hintergründe, Schriften und App-Logos. Seiten und Bausteine stellst du dir selbst zusammen.</p></li>
-          <li><h3>Frei</h3><p>Quelloffen unter GPL-3.0-or-later, mit über 900 automatischen Tests bei jeder Änderung. Deutsch und Englisch, große Schrift und TalkBack.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="bilder-titel">
-      <div class="wrap">
-        <div class="section-head"><h2 id="bilder-titel">Bilder aus der App</h2></div>
-        <ul class="gallery">
-          <li><figure><img class="shot" src="images/uebersicht.jpg" width="720" height="1493" alt="Übersicht mit Sätzen zu den nächsten Fahrten" loading="lazy"><figcaption>Übersicht in Sätzen</figcaption></figure></li>
-          <li><figure><img class="shot" src="images/einstellungen.jpg" width="720" height="1493" alt="Einstellungen mit Symbolen für jede Kategorie" loading="lazy"><figcaption>Einstellungen</figcaption></figure></li>
-          <li><figure><img class="shot" src="images/modi.jpg" width="720" height="1493" alt="Modi und Verhalten" loading="lazy"><figcaption>Modi</figcaption></figure></li>
-          <li><figure><img class="shot" src="images/design.jpg" width="720" height="1493" alt="Design-Einstellungen mit Vorschau" loading="lazy"><figcaption>Designs</figcaption></figure></li>
-          <li><figure><img class="shot" src="images/farbfeld.jpg" width="720" height="1493" alt="Farbfeld für eigene Hintergründe" loading="lazy"><figcaption>Hintergründe</figcaption></figure></li>
-          <li><figure><img class="shot" src="images/baukasten.jpg" width="720" height="1493" alt="App-Baukasten mit Seiten und Bausteinen" loading="lazy"><figcaption>App-Baukasten</figcaption></figure></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="installieren" aria-labelledby="installieren-titel">
-      <div class="wrap">
-        <div class="section-head"><h2 id="installieren-titel">Installieren</h2></div>
-        <ol class="steps">
-          <li>Unter <a href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau">Releases → Vorschau</a> die aktuelle APK <code>OpenV-Vorschau_…apk</code> herunterladen.</li>
-          <li>Auf dem Smartphone öffnen und die Installation erlauben (Android 8 oder neuer, ARM64).</li>
-          <li>Neue Vorschauen installieren sich als Update. Die Veröffentlichung bei Google Play ist in Vorbereitung.</li>
+    <section class="chapter run ov-run" id="weg" data-mood="single" aria-labelledby="weg-titel">
+      <div class="wrap run-grid">
+        <div class="run-intro">
+          <p class="kicker reveal">Vom Plan bis zum Ziel</p>
+          <h2 id="weg-titel" class="chapter-title lines">
+            <span class="line"><span>Antippen.</span></span>
+            <span class="line"><span>Vergleichen.</span></span>
+            <span class="line"><span class="soft">Losfahren.</span></span>
+          </h2>
+        </div>
+        <ol class="run-steps">
+          <li class="run-step" data-step="0">
+            <h3 class="reveal"><small>Planen</small>Von hier nach da, mit Pause</h3>
+            <p class="reveal" style="--i:1">Start, Ziel und auf Wunsch ein Zwischenstopp mit Aufenthalt. Die Karte zeigt die Strecke, die Uhrzeit drehst du wie an einem Rad. Oder du tippst im Netzplan einfach auf die Linie zwischen zwei Lieblingsorten.</p>
+            <figure class="phone step-shot"><img src="/open-v/assets/web/planer.webp" width="600" height="1244" alt="Planer mit Start Düsseldorf Hbf, Zwischenstopp Bochum Hbf mit 20 Minuten Aufenthalt, Ziel Dortmund Hbf und Streckenkarte" loading="lazy"></figure>
+          </li>
+          <li class="run-step" data-step="1">
+            <h3 class="reveal"><small>Vergleichen</small>Warten oder losrennen?</h3>
+            <p class="reveal" style="--i:1">Im Balkendiagramm stehen die Fahrten nebeneinander wie Säulen auf einer Zeitachse. Du siehst sofort, wann du ankommst, wie lange du umsteigst und ob sich die nächste Bahn mehr lohnt. Verspätungen sind markiert.</p>
+            <figure class="phone step-shot"><img src="/open-v/assets/web/vergleich.webp" width="600" height="1244" alt="Balkendiagramm mit fünf Verbindungen nach Hause, Fahrtdauer von 57 bis 74 Minuten und einer markierten Verspätung" loading="lazy"></figure>
+          </li>
+          <li class="run-step" data-step="2">
+            <h3 class="reveal"><small>Lesen</small>Ein Satz statt einer Tabelle</h3>
+            <p class="reveal" style="--i:1">Die Übersicht erzählt dir deine Fahrt: wann du losmusst, wo du einsteigst, wann du ankommst. Welche Bausteine im Satz stehen, entscheidest du, bis hin zum Wetter am Ziel.</p>
+            <figure class="phone step-shot"><img src="/open-v/assets/web/satz.webp" width="600" height="1244" alt="Textübersicht: Heimwärts fährt deine Verbindung um 10:56 Uhr ab Düsseldorf Hbf, um 11:50 Uhr bist du zu Hause, Einstieg an Gleis 7" loading="lazy"></figure>
+          </li>
+          <li class="run-step" data-step="3">
+            <h3 class="reveal"><small>Unterwegs</small>Angeheftet bis zum Ziel</h3>
+            <p class="reveal" style="--i:1">Hefte deine Fahrt an. Nächstes Gleis, Umstiege und Ankunft bleiben griffbereit, auch in einer Benachrichtigung. Meldet der Fahrplandienst eine Störung, zeigt dir Öpen‑V erreichbare Alternativen.</p>
+            <figure class="phone step-shot"><img src="/open-v/assets/web/reisebegleitung.webp" width="600" height="1244" alt="Angeheftete Fahrt nach Bochum Hbf mit Ankunft 12:23, nächstem Einstieg an Gleis 7 und Zeitstrahl" loading="lazy"></figure>
+          </li>
         </ol>
-        <p class="note">Fahrplandaten kommen von VRR OpenService und decken das Rhein-Ruhr-Gebiet ab. Ein Haltestellenverzeichnis für ganz Deutschland ist offline enthalten. Öpen-V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsverbunds oder Verkehrsunternehmens.</p>
+        <div class="run-stage" aria-hidden="true">
+          <div class="run-sticky">
+            <span class="halo"></span>
+            <figure class="phone tilt" data-tilt>
+              <img class="on" src="/open-v/assets/web/planer.webp" width="600" height="1244" alt="">
+              <img src="/open-v/assets/web/vergleich.webp" width="600" height="1244" alt="" loading="lazy">
+              <img src="/open-v/assets/web/satz.webp" width="600" height="1244" alt="" loading="lazy">
+              <img src="/open-v/assets/web/reisebegleitung.webp" width="600" height="1244" alt="" loading="lazy">
+              <span class="glare"></span>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter ov-board" data-mood="night" aria-labelledby="tafel-titel">
+      <div class="wrap board-grid">
+        <div class="board-copy">
+          <p class="kicker reveal">Anzeigetafel und Widgets</p>
+          <h2 id="tafel-titel" class="chapter-title lines">
+            <span class="line"><span>Deine Haltestelle,</span></span>
+            <span class="line"><span class="soft">dein Stil.</span></span>
+          </h2>
+          <p class="reveal">Wähle gespeicherte Haltestellen und sieh ihre nächsten Abfahrten mit Linie, Ziel, Gleis und Verspätung. Über 50 Tafel-Designs stehen bereit, vom klappernden Fallblatt bis zur ruhigen E-Ink. Als Widget liegt die Tafel direkt auf deinem Startbildschirm.</p>
+          <div class="board-pick reveal" style="--i:1" role="group" aria-label="Design der Tafel im Screenshot">
+            <button type="button" data-tafel="" aria-pressed="true">Fallblatt</button>
+            <button type="button" data-tafel="dot-matrix" aria-pressed="false">Punktmatrix</button>
+            <button type="button" data-tafel="nixie" aria-pressed="false">Nixie-Röhren</button>
+            <button type="button" data-tafel="e-paper" aria-pressed="false">E-Ink</button>
+            <button type="button" data-tafel="teletext" aria-pressed="false">Teletext</button>
+            <button type="button" data-tafel="seven-segment" aria-pressed="false">Siebensegment</button>
+            <button type="button" data-tafel="retro-crt" aria-pressed="false">Röhrenmonitor</button>
+            <button type="button" data-tafel="tram-rollsign" aria-pressed="false">Rollband</button>
+          </div>
+          <p class="board-note reveal" style="--i:2">Echte Ansichten aus der App mit Beispieldaten. Das Fallblatt läuft im Zeitraffer.</p>
+        </div>
+        <div class="board-stage">
+          <figure class="board-float f1" data-depth="40" aria-hidden="true"><img src="/open-v/assets/web/tafeln/nixie.webp" width="364" height="317" alt="" loading="lazy"></figure>
+          <figure class="board-float f2" data-depth="-60" aria-hidden="true"><img src="/open-v/assets/web/tafeln/e-paper.webp" width="364" height="317" alt="" loading="lazy"></figure>
+          <figure class="board-float f3" data-depth="70" aria-hidden="true"><img src="/open-v/assets/web/tafeln/teletext.webp" width="364" height="317" alt="" loading="lazy"></figure>
+          <div class="board-phone" data-depth="-24">
+            <div class="reveal" style="--i:2"><figure class="phone tilt" data-tilt><div class="live-shot" data-live="tafel"><img src="/open-v/assets/web/anzeigetafel.webp" width="600" height="1299" alt="Anzeigetafel in der App für Dortmund Hbf im Fallblatt-Design mit sechs Abfahrten, Gleisen und einer Verspätung" loading="lazy"></div><span class="glare"></span></figure></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter ov-style" data-mood="platform" aria-labelledby="stil-titel">
+      <div class="drift-row" data-drift="-260" aria-hidden="true">
+        <span>Fallblatt</span><b>Klapppunkte</b><span>Nixie-Röhren</span><span>Linienplan</span><b>E-Ink</b><span>Fahrkarte</span><span>Teletext</span><b>Comic-Express</b><span>Vinyl</span>
+      </div>
+      <div class="drift-row alt" data-drift="220" aria-hidden="true">
+        <span>Nachtzug</span><span>Seeglas</span><b>Art Déco</b><span>Blaupause</span><span>Pergament</span><b>AMOLED</b><span>Kirschbrause</span><span>Swiss Metro</span>
+      </div>
+      <div class="wrap style-head">
+        <p class="kicker reveal">Anpassen</p>
+        <h2 id="stil-titel" class="chapter-title lines">
+          <span class="line"><span>Dieselbe Fahrt,</span></span>
+          <span class="line"><span class="soft">hundert Gesichter.</span></span>
+        </h2>
+        <p class="reveal">Rund 270 App-Designs in 38 Sammlungen, über 50 Anzeigetafeln und 30 App-Logos. Dazu eigene Hintergründe, Schriften und Farben, helle und dunkle Darstellung. Alles bleibt auf deinem Gerät.</p>
+      </div>
+      <div class="theme-rail" aria-label="Zwölf echte App-Designs von Öpen-V" role="group">
+      <div class="theme-row" data-drift="-180">
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/neon.webp" width="400" height="866" alt="Öpen-V im App-Design Neonregen" loading="lazy"></div><figcaption>Neonregen</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/pergament.webp" width="400" height="866" alt="Öpen-V im App-Design Pergament" loading="lazy"></div><figcaption>Pergament</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/plakat.webp" width="400" height="866" alt="Öpen-V im App-Design Plakatwand" loading="lazy"></div><figcaption>Plakatwand</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/knete.webp" width="400" height="866" alt="Öpen-V im App-Design Kaugummiblase" loading="lazy"></div><figcaption>Kaugummiblase</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/nachtadel.webp" width="400" height="866" alt="Öpen-V im App-Design Rose auf Marmor" loading="lazy"></div><figcaption>Rose auf Marmor</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/achtziger.webp" width="400" height="866" alt="Öpen-V im App-Design 80er · Mixtape" loading="lazy"></div><figcaption>80er · Mixtape</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/kacheln.webp" width="400" height="866" alt="Öpen-V im App-Design Magentawand" loading="lazy"></div><figcaption>Magentawand</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/eisglas.webp" width="400" height="866" alt="Öpen-V im App-Design Nordic Ice" loading="lazy"></div><figcaption>Nordic Ice</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/sternkarte.webp" width="400" height="866" alt="Öpen-V im App-Design Sternatlas" loading="lazy"></div><figcaption>Sternatlas</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/citrin.webp" width="400" height="866" alt="Öpen-V im App-Design Citrinlicht" loading="lazy"></div><figcaption>Citrinlicht</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/lichtspur.webp" width="400" height="866" alt="Öpen-V im App-Design Nachtverkehr" loading="lazy"></div><figcaption>Nachtverkehr</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/morgenrot.webp" width="400" height="866" alt="Öpen-V im App-Design Morgenschimmer" loading="lazy"></div><figcaption>Morgenschimmer</figcaption></figure>
+      </div>
+      <div class="theme-row alt" data-drift="180" aria-hidden="true">
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/citrin.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Citrinlicht</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/lichtspur.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Nachtverkehr</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/morgenrot.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Morgenschimmer</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/neon.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Neonregen</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/pergament.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Pergament</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/plakat.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Plakatwand</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/knete.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Kaugummiblase</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/nachtadel.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Rose auf Marmor</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/achtziger.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>80er · Mixtape</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/kacheln.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Magentawand</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/eisglas.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Nordic Ice</figcaption></figure>
+        <figure class="theme-card"><div class="phone"><img src="/open-v/assets/web/designs/sternkarte.webp" width="400" height="866" alt="" loading="lazy"></div><figcaption>Sternatlas</figcaption></figure>
+      </div>
+      </div>
+      <div class="wrap tune-grid">
+        <div class="tune-copy">
+          <h3 class="tune-title reveal">Bis ins Detail</h3>
+          <ul class="tune-list" role="list" data-stagger>
+            <li class="reveal"><button type="button" data-tune="baukasten" aria-pressed="true"><b>App-Baukasten</b><span>Blende Seiten und Bausteine ein oder aus und ordne sie neu: gedrückt halten und ziehen.</span></button></li>
+            <li class="reveal"><button type="button" data-tune="modi" aria-pressed="false"><b>Bedienung und Modi</b><span>Planermodus ohne Standort, Minimalismus, Stromsparen, Ruhemodus und Schwarz/Weiß.</span></button></li>
+            <li class="reveal"><button type="button" data-tune="schrift" aria-pressed="false"><b>Schrift und Lesbarkeit</b><span>Schriftart, Schriftgröße, Eckradien und hoher Textkontrast, mit Vorschau.</span></button></li>
+            <li class="reveal"><button type="button" data-tune="logo" aria-pressed="false"><b>App-Logo</b><span>30 Varianten für dein Symbol auf dem Startbildschirm, unabhängig vom App-Design.</span></button></li>
+            <li class="reveal"><button type="button" data-tune="design" aria-pressed="false"><b>Design und Darstellung</b><span>App-Design, Anzeigetafel, Balkendiagramm und eigene, gespeicherte Themes.</span></button></li>
+          </ul>
+        </div>
+        <div class="tune-stage" data-depth="-30">
+          <figure class="phone tune-shot" data-shot="baukasten" style="--k:0"><img src="/open-v/assets/web/einstellungen-baukasten.webp" width="500" height="1082" alt="App-Baukasten mit den Seiten Übersicht, Suchen und Abfahrten und den Bausteinen der Übersicht" loading="lazy"></figure>
+          <figure class="phone tune-shot" data-shot="modi" style="--k:1"><img src="/open-v/assets/web/einstellungen-modi.webp" width="500" height="1082" alt="Einstellungen Bedienung und Modi mit Planermodus, Minimalismus, Stromsparmodus, Ruhemodus und Schwarz/Weiß" loading="lazy"></figure>
+          <figure class="phone tune-shot" data-shot="schrift" style="--k:2"><img src="/open-v/assets/web/einstellungen-schrift.webp" width="500" height="1082" alt="Einstellungen Schrift und Lesbarkeit mit Schriftart, Schriftgröße, Eckradien und Kontrast" loading="lazy"></figure>
+          <figure class="phone tune-shot" data-shot="logo" style="--k:3"><img src="/open-v/assets/web/einstellungen-logo.webp" width="500" height="1082" alt="Auswahl des App-Logos mit Original, Metro modern, Minimal, Glaslicht und weiteren Varianten" loading="lazy"></figure>
+          <figure class="phone tune-shot" data-shot="design" style="--k:4"><img src="/open-v/assets/web/einstellungen-design.webp" width="500" height="1082" alt="Einstellungen Design und Darstellung mit App-Design, Anzeigetafel-Design und Balkendiagramm-Design" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter ov-live" data-mood="night" aria-labelledby="live-titel">
+      <div class="wrap live-grid">
+        <div class="live-copy">
+          <p class="kicker reveal">Reisebegleitung</p>
+          <h2 id="live-titel" class="chapter-title lines">
+            <span class="line"><span>Live, so gut</span></span>
+            <span class="line"><span class="soft">die Daten sind.</span></span>
+          </h2>
+          <p class="reveal">Angeheftete Fahrten gleicht Öpen‑V ungefähr jede Minute mit dem Fahrplandienst ab. Kommt Verspätung dazu oder wird sie aufgeholt, rechnet die App die folgenden Schritte neu. Android und der Datendienst können Aktualisierungen verzögern.</p>
+          <ul class="core-list" data-stagger>
+            <li class="reveal">
+              <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="none" stroke="#6fd0c9" stroke-width="2.4"/><path d="M15 9v6l4 3" fill="none" stroke="#ffc95a" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div><b>Plan oder Prognose</b><span>Du siehst, ob eine Zeit aus dem Fahrplan stammt oder vom Betreiber aktualisiert wurde. Fehlen Echtzeitdaten, heißt das nicht automatisch pünktlich.</span></div>
+            </li>
+            <li class="reveal">
+              <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#6fd0c9" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="15" cy="15" r="3.4" fill="#ffc95a"/></svg>
+              <div><b>Gelassen am Bahnhof</b><span>Zwischen Gleisen ist GPS oft ungenau. Öpen‑V lässt dir dort rund 200 Meter Spielraum, statt dich ständig zum Gehen aufzufordern.</span></div>
+            </li>
+            <li class="reveal">
+              <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4c-5 0-8 3.6-8 8 0 6 8 14 8 14s8-8 8-14c0-4.4-3-8-8-8Z" fill="none" stroke="#6fd0c9" stroke-width="2.2"/><path d="m6 24 18-18" stroke="#ff8a6b" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <div><b>Auch ohne Standort</b><span>Ein manueller Start funktioniert ohne Standortfreigabe. Widgets brauchen keinen Zugriff auf den Standort im Hintergrund.</span></div>
+            </li>
+          </ul>
+        </div>
+        <figure class="journey reveal" style="--i:1">
+          <div class="journey-head" aria-hidden="true"><span>Nach Bochum Hbf</span><span class="sync"><i></i>Abgleich</span></div>
+          <div class="journey-body" aria-hidden="true">
+            <div class="journey-track"><div class="journey-carrier"><span class="you"></span></div></div>
+            <ol class="journey-stops">
+              <li><time>10:51</time><b>Willy-Brandt-Platz</b><span>6 Min. zu Fuß</span></li>
+              <li class="change"><time><span class="was">10:57</span><span class="now">10:58</span></time><b>Düsseldorf Hbf</b><span><em style="--line:#d9667f">RE6</em> Gleis 7 <strong>+1 Min.</strong></span></li>
+              <li class="change"><time><span class="was">11:39</span><span class="now">11:40</span></time><b>Bochum Hbf</b><span>Ankunft Gleis 5</span></li>
+            </ol>
+          </div>
+          <figcaption>Beispiel: Eine Minute Verspätung kommt dazu, die Ankunft rückt mit.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter ov-free" data-mood="single" aria-labelledby="frei-titel">
+      <div class="wrap free-grid">
+        <div class="free-copy">
+          <p class="kicker reveal">Frei und privat</p>
+          <h2 id="frei-titel" class="chapter-title lines">
+            <span class="line"><span>Deine Wege</span></span>
+            <span class="line"><span class="soft">bleiben deine.</span></span>
+          </h2>
+          <p class="reveal">Kein Konto, keine Werbung, keine Tracking-SDKs und keine Google Play Services. Favoriten und Einstellungen bleiben auf deinem Gerät. Für Fahrten, Orte, Karten und das optionale Wetter fragt Öpen‑V nur die Dienste, die es dafür braucht, und schickt ihnen nur die nötigen Angaben.</p>
+        </div>
+        <dl class="big-numbers" data-stagger>
+          <div class="reveal"><dt>Konten, Werbung, Tracker</dt><dd>0</dd></div>
+          <div class="reveal"><dt>kleine Reisebegleiter: Fakten, Haikus und Satire, alle lokal</dt><dd><span class="odo" data-count="989">989</span></dd></div>
+          <div class="reveal"><dt>Android-Version</dt><dd>8+</dd></div>
+          <div class="reveal"><dt>Lizenz, freie Software</dt><dd>GPL‑3</dd></div>
+        </dl>
+      </div>
+      <div class="wrap sources">
+        <h3 class="reveal">Woher die Daten kommen</h3>
+        <ul class="source-list" data-stagger>
+          <li class="reveal"><b>Fahrten, Live-Zeiten, Gleise</b><span>VRR OpenService, Schwerpunkt Rhein-Ruhr</span></li>
+          <li class="reveal"><b>Haltestellen</b><span>deutschlandweit, in der App mitgeliefert</span></li>
+          <li class="reveal"><b>Karten</b><span>OpenStreetMap</span></li>
+          <li class="reveal"><b>Wetter</b><span>Open-Meteo, anfangs ausgeschaltet</span></li>
+        </ul>
+        <p class="honest reveal">Öpen‑V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsunternehmens. Es verkauft keine Fahrkarten und plant keine geprüft barrierefreien Wege. Eine lückenlose Abdeckung außerhalb von Rhein-Ruhr wird nicht versprochen.</p>
+      </div>
+    </section>
+
+    <section class="depart wrap" data-mood="night" aria-labelledby="start-titel">
+      <h2 id="start-titel" class="lines">
+        <span class="line"><span>Einsteigen,</span></span>
+        <span class="line"><span class="soft">bitte.</span></span>
+      </h2>
+      <p class="lede reveal">Die aktuelle Android-Vorschau liegt auf GitHub. Öffne das Vorschau-Release und lade die APK unter den angehängten Dateien herunter.</p>
+      <div class="actions reveal" style="--i:1">
+        <a class="nebula-btn transit" href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau">
+          <span class="cloud" aria-hidden="true"><i></i><i></i><i></i></span>
+          Zur Vorschau-APK <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="links reveal" style="--i:2">
+        <a href="https://github.com/Ambivalenton/open-v">Quellcode</a>
+        <a href="https://ambivalenton.github.io/open-v/privacy/">Datenschutz</a>
       </div>
     </section>
   </main>
 
   <footer class="wrap foot">
-    <span>Öpen-V von Erik Tomczyk (Ambivalenton) · <a href="mailto:oepenvapp@gmail.com">oepenvapp@gmail.com</a></span>
+    <span>Öpen‑V ist ein Projekt von Ambivalenton.</span>
     <nav aria-label="Weitere Seiten">
-      <a href="privacy/">Datenschutz</a>
-      <a href="https://github.com/Ambivalenton/open-v">Quellcode</a>
-      <a href="https://github.com/Ambivalenton/open-v/issues">Fehler melden</a>
-      <a href="https://ambivalenton.github.io/allgorithmus/">Weitere Apps</a>
+      <a href="/">Übersicht</a>
+      <a href="/allgorithmus/">Allgorithmus</a>
+      <a href="https://github.com/Ambivalenton">GitHub</a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
     </nav>
   </footer>
 </body>
