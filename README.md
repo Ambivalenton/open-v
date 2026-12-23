@@ -15,7 +15,6 @@
   <a href="https://github.com/Ambivalenton/open-v/actions/workflows/ci.yml"><img src="https://github.com/Ambivalenton/open-v/actions/workflows/ci.yml/badge.svg" alt="Prüfungen"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-GPL--3.0--or--later-475569" alt="Lizenz: GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 oder neuer">
-  <img src="https://img.shields.io/badge/Tracking-keins-7c3aed" alt="Kein Tracking">
 </p>
 
 <p align="center">
@@ -35,13 +34,13 @@
 
 Öpen-V ist für Menschen gemacht, die regelmäßig dieselben Wege mit Bus und Bahn fahren. Du legst deine Orte einmal an und siehst danach sofort, wann es losgeht, wo du umsteigst und ob sich das Warten auf die nächste Fahrt lohnt.
 
-| | |
-| :-- | :-- |
-| 🧭 **Persönlich** | Lieblingsorte als Netzplan, Sätze statt Tabellen, eine App, die du dir selbst zusammenbaust |
-| ⏱️ **Aktuell** | Echtzeit, Störungen, Gleiswechsel und eine Reisebegleitung für die laufende Fahrt |
-| 🔒 **Privat** | Kein Konto, keine Werbung, keine Analyse-Dienste, keine Google Play Services – alles bleibt auf dem Gerät |
-| 🎨 **Gestaltbar** | Rund 270 Designs in 38 Sammlungen, eigene Hintergründe, Schriften und App-Logos |
-| 🧩 **Frei** | Quelloffen unter GPL-3.0-or-later, mit über 900 automatischen Tests bei jeder Änderung |
+- **Persönlich:** Lieblingsorte als Netzplan, Sätze statt Tabellen, eine App, die du dir selbst zusammenbaust.
+- **Aktuell:** Echtzeit, Störungen, Gleiswechsel und eine Reisebegleitung für die laufende Fahrt.
+- **Privat:** Kein Konto, keine Werbung, keine Analyse-Dienste, keine Google Play Services. Alles bleibt auf dem Gerät.
+- **Gestaltbar:** Rund 270 Designs in 38 Sammlungen, eigene Hintergründe, Schriften und App-Logos.
+- **Frei:** Quelloffen unter GPL-3.0-or-later, mit über 900 automatischen Tests bei jeder Änderung.
+
+Projektseite: [ambivalenton.github.io/open-v](https://ambivalenton.github.io/open-v/)
 
 ## Funktionen
 
