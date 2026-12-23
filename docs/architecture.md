@@ -219,6 +219,12 @@ Die Route ist eine Liste `PlannerPlace` (`data/model/PlannerRoute.kt`): erste Ze
   - `FieldStyle` hat neu `textureStrength`, `lightness` und `vignette`, mit Standardwerten, damit alte Felder gleich bleiben.
   - `FieldTexture` wächst um zwölf Strukturen; neue Einträge immer am Ende anfügen.
 
+## Zeichen des Entwicklers (ab 1.2.6.2)
+
+- `AmbivalentonWordmark` setzt das Zeichen wie auf ambivalenton.github.io: das Band-A des Logos (`res/drawable-nodpi/ambivalenton_logo.webp`) ersetzt den ersten Buchstaben, danach folgt „mbivalenton“ in der mitgelieferten Libre Baskerville (SemiBold). Die Maße stammen von der Webseite: das A ist 1,72 em hoch und reicht 0,12 em unter die Grundlinie. Das Zeichen bleibt bei großer Systemschrift gleich groß (es ist ein Logo, TalkBack liest „Ambivalenton“) und schrumpft nur, wenn die Breite nicht reicht.
+- Es steht am Ende von „Info & Hilfe“ und am Anfang von „Herausgeber & Nutzung“. Ein Tipp öffnet `AppPublication.publisherWebsite`; vorher wird nichts geladen.
+- Die gelieferte Logo-Datei war zwar freigestellt, ihr Körper aber nur zu etwa 20 % deckend. Auf dunklen Seiten verschwand er. Die eingebundene Fassung ist innen voll deckend und nur an der Außenkante weich, zugeschnitten auf das Logo und 360 px hoch.
+
 ## Start und Ziel ohne Rahmen, Minuten näher am Kopf (ab 1.2.6.0)
 
 - **Uhrzeiten im Balkendiagramm:** `TimelineClockText` kennt zwei Rollen. Eine Startzeit oder Zielzeit (`end`, erkannt wie bisher über `timelineClockEnd`) steht ohne Chip und ohne Rahmen. Sie ist größer (`TIMELINE_END_SCALE`) und extra fett, trägt eine Kontur in der Gegenfarbe (`TIMELINE_END_CONTOUR`, mindestens `INSIDE_CLOCK_CONTOUR_PX`) und einen weichen, zur Ziffernfarbe getönten Schlagschatten. Die Ziffern nehmen die Akzente aus `timelineEndAccents` an: Primärfarbe für den Start, zweiter Ton für das Ziel. `timelineEndInk` verlangt dabei nur 3:1 (`TIMELINE_END_CONTRAST`) zum Hintergrund, weil die Kontur die Ziffern trennt. Mit 4,5:1 wurden beide Akzente auf dunklen oder kräftigen Balken fast weiß. Gesucht wird im Farbton des Akzents, bevorzugt auf derselben Seite wie die Linienbeschriftung (helle Ziffern auf dunklen Balken, dunkle auf hellen); die Kontur nimmt dann Schwarz oder Weiß, je nachdem, was stärker von den Ziffern absetzt (`timelineClockContour`).
