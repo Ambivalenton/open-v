@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.6.2] (184) · 2026-12-22
+
+- „Info & Hilfe“ endet mit dem Zeichen des Entwicklers Ambivalenton, und auch „Herausgeber & Nutzung“ beginnt damit: das Band-A des Logos, gefolgt von „mbivalenton“. Ein Tipp darauf öffnet ambivalenton.github.io.
+- Das Repository heißt jetzt `open-v`. Datenschutzerklärung, Quellcode, Releases und Fehlermeldungen verweisen auf die neuen Adressen; der alte Link zur Datenschutzerklärung war seit der Umbenennung nicht mehr erreichbar.
+
 ## [1.2.6.1] (183) · 2026-12-19
 
 - Start- und Zielzeit im Balkendiagramm teilen sich die Akzentfarbe des gewählten Designs. Verspätete Abfahrts- und Ankunftszeiten erscheinen in dessen rötlicher Warnfarbe, auch beim Umstieg.
