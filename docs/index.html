@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://ambivalenton.github.io/open-v/assets/web/netzplan.webp">
   <link rel="preload" href="/assets/fonts/fraunces-soft.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/site.css?v=de7f0643e5">
-  <script src="/site.js?v=f797ac1090" defer></script>
+  <link rel="stylesheet" href="/site.css?v=b256e83335">
+  <script src="/site.js?v=648a9a5958" defer></script>
 </head>
 <body class="transit">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -282,6 +282,46 @@
       </div>
     </section>
 
+    <section class="chapter ov-facts" id="unterwegs" data-mood="platform" aria-labelledby="fakten-titel">
+      <div class="wrap facts-grid">
+        <div class="facts-copy">
+          <p class="kicker reveal">Für die Wartezeit</p>
+          <h2 id="fakten-titel" class="chapter-title lines">
+            <span class="line"><span>707 Fakten</span></span>
+            <span class="line"><span class="soft">für den Bahnsteig.</span></span>
+          </h2>
+          <p class="reveal">Oben in der Übersicht wartet bei jedem Öffnen ein neuer Text. In Japan fahren Busse zwischen 20 Meter hohen Schneewänden, in der Schweiz klappt man jeden Herbst eine Eisenbahnbrücke zusammen. Jeder Fakt ist recherchiert und nennt seine Quelle. Dazwischen stehen augenzwinkernde Bahnsprüche, Gedanken für unterwegs und freie Reisehaikus, auf Deutsch und Englisch und ohne Netz.</p>
+          <dl class="fact-mix" data-stagger>
+            <div class="reveal"><dt>belegte Fakten aus aller Welt</dt><dd><span class="odo" data-count="707">707</span></dd></div>
+            <div class="reveal"><dt>Bahnsprüche</dt><dd><span class="odo" data-count="202">202</span></dd></div>
+            <div class="reveal"><dt>Gedanken und Haikus</dt><dd><span class="odo" data-count="101">101</span></dd></div>
+            <div class="reveal"><dt>verschiedene Quellen</dt><dd><span class="odo" data-count="307">307</span></dd></div>
+          </dl>
+        </div>
+        <div class="fact-stage reveal" data-facts="/open-v/assets/web/texte.json">
+          <div class="fact-pile">
+          <figure class="fact-card" data-kind="f">
+            <div class="fact-head"><span class="fact-kind">Fakt</span><span class="fact-count num" hidden></span></div>
+            <blockquote class="fact-text" aria-live="polite"><p>Jeden Herbst wird die 36 Meter lange Steffenbachbrücke in der Schweiz zusammengeklappt. So können Lawinen im Winter ungehindert ins Tal donnern.</p></blockquote>
+            <figcaption class="fact-foot"><a class="fact-source" href="https://www.dfb.ch/de/stories/steffenbachbruecke" target="_blank" rel="noopener">Quelle: dfb.ch</a></figcaption>
+          </figure>
+          </div>
+          <div class="fact-controls" hidden>
+            <div class="fact-filter" role="group" aria-label="Welche Texte?">
+              <button type="button" data-filter="" aria-pressed="true">Alles</button>
+              <button type="button" data-filter="f" aria-pressed="false">Fakten</button>
+              <button type="button" data-filter="s" aria-pressed="false">Bahnsprüche</button>
+              <button type="button" data-filter="th" aria-pressed="false">Gedanken &amp; Haikus</button>
+            </div>
+            <div class="fact-buttons">
+              <button type="button" class="fact-lang" aria-pressed="false" lang="en">English</button>
+              <button type="button" class="fact-next">Nächster Text <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="chapter ov-free" data-mood="single" aria-labelledby="frei-titel">
       <div class="wrap free-grid">
         <div class="free-copy">
@@ -294,7 +334,7 @@
         </div>
         <dl class="big-numbers" data-stagger>
           <div class="reveal"><dt>Konten, Werbung, Tracker</dt><dd>0</dd></div>
-          <div class="reveal"><dt>kleine Reisebegleiter: Fakten, Haikus und Satire, alle lokal</dt><dd><span class="odo" data-count="989">989</span></dd></div>
+          <div class="reveal"><dt>Texte für unterwegs, alle offline</dt><dd><span class="odo" data-count="1010">1.010</span></dd></div>
           <div class="reveal"><dt>Android-Version</dt><dd>8+</dd></div>
           <div class="reveal"><dt>Lizenz, freie Software</dt><dd>GPL‑3</dd></div>
         </dl>

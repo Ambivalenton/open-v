@@ -25,10 +25,11 @@ Bedienungstipps der ersten Woche und Ankunftsmeldungen laufen unabhängig davon.
 
 ## Änderungen prüfen
 
-Bearbeite die JSON-Datei und übernimm die erzeugte Kotlin-Datei und die Quellenliste zusammen mit ihr ins Repository. Der Android-Build benötigt dafür weder Python noch einen Server.
+Bearbeite die JSON-Datei und übernimm die erzeugte Kotlin-Datei, die Quellenliste und die Textdatei der Projektseite (`docs/assets/web/texte.json`) zusammen mit ihr ins Repository. Der Android-Build benötigt dafür weder Python noch einen Server.
 
 ```bash
 python3 tools/generate_journey_content.py
+python3 tools/generate_website_texts.py
 python3 tools/generate_journey_content.py --check
 ./gradlew --no-daemon :app:testDebugUnitTest --tests '*TransitHeaderDeckTest'
 ```
