@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+## [1.2.6.3] (185) · 2026-12-24
+
+- Die Übersicht enthält 1.010 Texte auf Deutsch und Englisch. Die 707 Fakten mit Quellenlink erzählen von Rekorden und kuriosen Fahrten aus aller Welt. In Japan wird ein Bus zum Zug, in der Schweiz klappt man im Herbst eine ganze Eisenbahnbrücke zusammen. Dazu kommen 202 augenzwinkernde Bahnsprüche, 31 Gedanken und 70 freie Reisehaikus.
+- In zehn Texten stecken jeweils sieben Fakten, zwei Bahnsprüche und ein lyrischer Text. Die Reihenfolge wechselt zufällig. Frühere Einträge bleiben in der persönlichen Chronik erhalten.
+
 ## [1.2.6.2] (184) · 2026-12-22
 
 - „Info & Hilfe“ endet mit dem Zeichen des Entwicklers Ambivalenton, und auch „Herausgeber & Nutzung“ beginnt damit: das Band-A des Logos, gefolgt von „mbivalenton“. Ein Tipp darauf öffnet ambivalenton.github.io.

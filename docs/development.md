@@ -44,7 +44,7 @@ Einige Kotlin- und Textdateien werden aus gepflegten Quellen erzeugt und eingech
 | --- | --- | --- |
 | `localization/en.json` | `tools/generate_translations.py` | `localization/EnglishCatalog.kt` (nur Texte, die die App verwendet) |
 | `localization/glossary.json` | `tools/generate_glossary.py` | `data/model/AppGlossary.kt`, [glossary.md](glossary.md) |
-| `content/journey_content.json` | `tools/generate_journey_content.py` | Texte der Übersicht |
+| `content/journey_content.json` | `tools/generate_journey_content.py` | Texte der Übersicht und [Faktenquellen](fun-fact-sources.md) |
 | `content/icon_context.json` | `tools/generate_icon_content.py` | Texte zu Favoritensymbolen |
 | `localization/fonts.json` | `tools/generate_fonts.py` | Schriftkatalog, [fonts.md](fonts.md) |
 | Texte der Einstellungsseiten (`tr("…")` in den Seiten-Composables) | `tools/generate_settings_search.py` | `ui/screens/SettingsSearchTexts.kt` (Volltext der Einstellungssuche); vor `generate_translations.py` ausführen |

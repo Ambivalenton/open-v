@@ -24,6 +24,7 @@ import dev.ambivalenton.openv.ui.components.ReadingPane
 import androidx.compose.material3.*
 import dev.ambivalenton.openv.ui.components.AppText as Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.Alignment
@@ -52,6 +53,12 @@ import dev.ambivalenton.openv.ui.overviewRowKeys
 import dev.ambivalenton.openv.ui.components.*
 import dev.ambivalenton.openv.R
 import dev.ambivalenton.openv.ui.tutorial.tutorialTarget
+
+// A restored string can have been retired by an update or saved in another app language.
+private val headerSaver = Saver<String, String>(
+    save = { it },
+    restore = { editorialContentForText(it)?.text ?: TransitHeaderRotation.next() },
+)
 
 /** Narrative paragraphs rather than another set of cards. Every success opens its exact trip. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -102,7 +109,8 @@ fun OverviewScreen(
     }
 
     val walkingSettings=dev.ambivalenton.openv.ui.theme.LocalAppSettings.current
-    var header by rememberSaveable { mutableStateOf(TransitHeaderRotation.next()) }
+    var header by rememberSaveable(stateSaver = headerSaver) { mutableStateOf(TransitHeaderRotation.next()) }
+    val headerEntry = remember(header) { editorialContentForText(header) }
     var chronicle by rememberSaveable {mutableStateOf(false)}
     var headerVisible by remember {mutableStateOf(false)}
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
@@ -140,7 +148,7 @@ fun OverviewScreen(
     val showHeader = !dev.ambivalenton.openv.ui.theme.LocalAppSettings.current.minimalistMode && ((headerInLayout && !quiet) || announcement != null)
     val canRecord=showHeader && !quiet && isActive && resumed && surfaceVisible && headerVisible && headerInLayout && pinnedState?.session==null && announcement==null && tutorial?.session==null
     LaunchedEffect(header,tipWeekEndsAt) {
-        if(editorialContentForText(header)?.kind==JourneyContentKind.TIP) {
+        if(headerEntry?.kind==JourneyContentKind.TIP) {
             val remaining=(tipWeekEndsAt ?: 0)-System.currentTimeMillis()
             if(remaining>0)kotlinx.coroutines.delay(remaining)
             header=TransitHeaderRotation.next()
@@ -154,9 +162,9 @@ fun OverviewScreen(
         }
     }
     LaunchedEffect(header,canRecord) {
-        if(canRecord && !headerRecorded) editorialContentForText(header)?.let {entry->headerRecorded=true;onTextShown(entry,header)}
+        if(canRecord && !headerRecorded) headerEntry?.let {entry->headerRecorded=true;onTextShown(entry,header)}
     }
-    if(chronicle) EditorialHistorySheet(textHistory,editorialContentForText(header)?.kind) {chronicle=false}
+    if(chronicle) EditorialHistorySheet(textHistory,headerEntry?.kind) {chronicle=false}
     // Build 164: a check in the background, while connections are on screen, shows nothing (no loading line that pushes
     // the rows down and pulls them up again); only an overview with nothing to show yet says that it is searching.
     val searching = overviewSearching(ui)
