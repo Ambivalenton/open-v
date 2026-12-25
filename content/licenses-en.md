@@ -1,6 +1,6 @@
 # Licences & data sources
 
-Öpen-V combines free software with public data. Find attribution, terms and complete software licence texts here, even offline. External sources open only after a tap.
+Öpen-V builds on free software and public data. Thank you to everyone who contributes to them. Here you find attribution, terms and the complete licence texts, also offline. External sources open only after a tap.
 
 ## App code and design
 
@@ -45,7 +45,7 @@ External navigation opens your selected map service after a tap. Its terms apply
 
 ## Fonts, icons and editorial content
 
-The 62 bundled, unchanged fonts from [google/fonts](https://github.com/google/fonts) use the **SIL Open Font License 1.1**. Open complete licence and attribution notices from each font selection using Show licence. Source revision and checksums are documented in localization/fonts.json and docs/FONTS.md. Font licences apply alongside the app’s GPL.
+The 62 bundled, unchanged fonts from [google/fonts](https://github.com/google/fonts) use the **SIL Open Font License 1.1**. Open complete licence and attribution notices from each font selection using Show licence. Source revision and checksums are documented in localization/fonts.json and docs/fonts.md. Font licences apply alongside the app’s GPL.
 
 Material Icons and the included Material Color Utilities algorithms: Copyright Google LLC / The Android Open Source Project, **Apache-2.0**. Original headers are retained; package/import paths were adjusted. [Material Icons](https://github.com/google/material-design-icons) · [Material Color Utilities](https://github.com/material-foundation/material-color-utilities).
 

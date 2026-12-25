@@ -4,6 +4,9 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+- „Info & Hilfe“ ist neu gestaltet: App-Symbol, Version und die wichtigsten Zusagen stehen oben, darunter liegen Hilfe, Mitmachen und Rechtliches offen und mit Symbolen. Quellcode und Fehlermeldung sind direkt erreichbar.
+- „Herausgeber & Nutzung“ heißt jetzt „Impressum & Nutzung“ und zeigt Verantwortlichen, Kontakt und Quellcode sofort, ohne Aufklappen. Die englische Fassung enthält dieselben Abschnitte wie die deutsche.
+- Hilfe, Datenschutzerklärung, Lizenzhinweise und Glossar sind sprachlich überarbeitet. Die Hilfe nennt wieder die heutigen Wege durch die Einstellungen.
 - Feinschliff für alle App-Designs. Namen, Charakter und die gespeicherte Auswahl bleiben gleich.
   - Schatten laufen weich aus, statt in Stufen abzubrechen. In dunklen Designs sind sie dunkel und leuchten nicht mehr farbig um die Karten.
   - Startort, Ziel, Zeitwahl und „Abfahrt | Ankunft“ tragen die Kontur ihres Designs: Tinte, feine Linie, Neonrand oder Goldrand.

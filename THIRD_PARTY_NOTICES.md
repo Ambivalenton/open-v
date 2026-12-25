@@ -1,12 +1,12 @@
 # Lizenzen & Datenquellen
 
-Öpen-V verbindet freie Software mit öffentlichen Daten. Hier findest du Herkunft, Bedingungen und vollständige Software-Lizenztexte – auch ohne Internet. Externe Quellen öffnen erst nach Antippen.
+Öpen-V baut auf freier Software und öffentlichen Daten auf. Danke an alle, die daran mitarbeiten. Hier findest du Herkunft, Bedingungen und die vollständigen Lizenztexte, auch ohne Internet. Externe Quellen öffnen sich erst nach Antippen.
 
 ## App-Code und Gestaltung
 
 Eigener App-Code: **GNU GPL Version 3 oder später (GPL-3.0-or-later)**. Copyright 2026 Ambivalenton, soweit Rechte bestehen. Frühere Apache-2.0-Lizenzgewährungen bleiben gültig. Fremde Urheber- und Lizenzangaben bleiben erhalten; es werden keine ausschließlichen Rechte an rein KI-generierten Anteilen behauptet.
 
-Die eigenen Vektor-/Canvas-Gestaltungen, Logovarianten und Texte gehören zum Projekt unter dieser Lizenz. Betriebssysteme, Kunstepochen und Städte dienen einzelnen Designs als Inspiration. Es werden dadurch keine Herstellerverbindung und keine Übernahme fremder Systemlogos, Original-Hintergrundbilder oder proprietärer Schriften behauptet.
+Die eigenen Vektor-/Canvas-Gestaltungen, Logovarianten und Texte gehören zum Projekt unter dieser Lizenz. Betriebssysteme, Kunstepochen und Städte dienen einzelnen Designs als Inspiration. Eine Verbindung zu den Herstellern besteht nicht. Fremde Systemlogos, Original-Hintergrundbilder und proprietäre Schriften sind nicht enthalten.
 
 > **App-Lizenz und Serverzugang sind verschieden.** Die GPL erlaubt nicht automatisch die beliebige Nutzung fremder Fahrplan-, Karten- oder Wetterdienste. Deren Bedingungen und Kapazitätsgrenzen gelten zusätzlich.
 
@@ -26,7 +26,7 @@ Die Download-Metadaten verweisen auf [Creative Commons Namensnennung (CC-BY)](ht
 
 Bearbeitet wurden die Auswahl der Haltestellen auf Ortsebene, normalisierte und indexierte Suchtexte sowie VRR-Kennungszuordnungen über dokumentierte Eltern-/DHID-Felder. Einträge mit letztem Bedienungstag vor dem Exportdatum sind aus Vorschlägen entfernt; das belegt allein keine endgültige Stilllegung. Kennungen werden nicht durch Abschneiden zugeordnet. Die abgelaufene separate Linien-CSV wird nicht eingebunden.
 
-Der Katalog aktualisiert sich nicht automatisch. Er ist **kein Offline-Fahrplan und kein Echtzeitzugang**. Die Online-Suche läuft ergänzend. Es wird keine Unterstützung oder Freigabe durch die Datengeber behauptet.
+Der Katalog aktualisiert sich nicht automatisch. Er ist **kein Offline-Fahrplan und kein Echtzeitzugang**. Die Online-Suche läuft ergänzend. Eine Unterstützung oder Freigabe durch die Datengeber ist damit nicht verbunden.
 
 ### Zusätzliche Ortsvorschläge
 
@@ -45,7 +45,7 @@ Externe Navigation öffnet den von dir gewählten Kartendienst nach Antippen. De
 
 ## Schriften, Symbole und redaktionelle Inhalte
 
-Die 62 gebündelten, unveränderten Schriften aus [google/fonts](https://github.com/google/fonts) stehen unter **SIL Open Font License 1.1**. Vollständige Lizenz- und Urheberangaben öffnest du bei der jeweiligen Schriftauswahl über Lizenz anzeigen. Die Quellherkunft mit fixierter Revision und Prüfsummen ist im Projekt in localization/fonts.json und docs/FONTS.md dokumentiert. Schriftlizenzen gelten neben der GPL des App-Codes.
+Die 62 gebündelten, unveränderten Schriften aus [google/fonts](https://github.com/google/fonts) stehen unter **SIL Open Font License 1.1**. Vollständige Lizenz- und Urheberangaben öffnest du bei der jeweiligen Schriftauswahl über Lizenz anzeigen. Die Quellherkunft mit fixierter Revision und Prüfsummen ist im Projekt in localization/fonts.json und docs/fonts.md dokumentiert. Schriftlizenzen gelten neben der GPL des App-Codes.
 
 Material Icons und die übernommenen Algorithmen der Material Color Utilities: Copyright Google LLC / The Android Open Source Project, **Apache-2.0**. Original-Header bleiben erhalten; Paket-/Importpfade wurden angepasst. [Material Icons](https://github.com/google/material-design-icons) · [Material Color Utilities](https://github.com/material-foundation/material-color-utilities).
 
@@ -194,7 +194,7 @@ Die folgende aufgelöste Laufzeit-Inventarliste benennt Komponenten und ihre Liz
 
 # Licences & data sources
 
-Öpen-V combines free software with public data. Find attribution, terms and complete software licence texts here, even offline. External sources open only after a tap.
+Öpen-V builds on free software and public data. Thank you to everyone who contributes to them. Here you find attribution, terms and the complete licence texts, also offline. External sources open only after a tap.
 
 ## App code and design
 
@@ -239,7 +239,7 @@ External navigation opens your selected map service after a tap. Its terms apply
 
 ## Fonts, icons and editorial content
 
-The 62 bundled, unchanged fonts from [google/fonts](https://github.com/google/fonts) use the **SIL Open Font License 1.1**. Open complete licence and attribution notices from each font selection using Show licence. Source revision and checksums are documented in localization/fonts.json and docs/FONTS.md. Font licences apply alongside the app’s GPL.
+The 62 bundled, unchanged fonts from [google/fonts](https://github.com/google/fonts) use the **SIL Open Font License 1.1**. Open complete licence and attribution notices from each font selection using Show licence. Source revision and checksums are documented in localization/fonts.json and docs/fonts.md. Font licences apply alongside the app’s GPL.
 
 Material Icons and the included Material Color Utilities algorithms: Copyright Google LLC / The Android Open Source Project, **Apache-2.0**. Original headers are retained; package/import paths were adjusted. [Material Icons](https://github.com/google/material-design-icons) · [Material Color Utilities](https://github.com/material-foundation/material-color-utilities).
 

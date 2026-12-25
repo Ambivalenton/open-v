@@ -2,10 +2,10 @@
 
 Öpen-V hat zwei Datenquellen mit unterschiedlicher Reichweite:
 
-- **Haltestellen finden: deutschlandweit.** Den mitgelieferten DELFI-Haltestellenkatalog durchsucht die App direkt auf dem Gerät, auch ohne Internet.
-- **Verbindungen, Abfahrten und Echtzeit: VRR-Gebiet.** Die Fahrplanauskunft kommt von VRR OpenService. Der Schwerpunkt liegt auf Rhein-Ruhr und den vom VRR eingebundenen Verkehren. Eine vollständige Abdeckung Nordrhein-Westfalens, Deutschlands oder grenzüberschreitender Wege wird nicht zugesichert.
+- **Haltestellen finden: deutschlandweit.** Die App durchsucht den mitgelieferten DELFI-Haltestellenkatalog direkt auf dem Gerät, auch ohne Internet.
+- **Verbindungen, Abfahrten und Echtzeit: VRR-Gebiet.** Die Fahrplanauskunft kommt von VRR OpenService. Der Schwerpunkt liegt auf Rhein-Ruhr und den vom VRR eingebundenen Verkehren. Eine vollständige Abdeckung von Nordrhein-Westfalen, Deutschland oder grenzüberschreitenden Wegen ist nicht zugesichert.
 
-Eine gefundene Haltestelle oder ein weltweiter Adresstreffer belegt deshalb keine verfügbare ÖPNV-Verbindung.
+Eine gefundene Haltestelle oder Adresse bedeutet deshalb nicht, dass es dorthin auch eine Verbindung gibt.
 
 ## Ohne Standort und ohne Internet
 
@@ -15,11 +15,13 @@ Ungefähre Ortung wird unterstützt. Auf AOSP-Geräten kann eine genaue GPS-Frei
 
 ## Was die App anbietet
 
-Öpen-V bietet Verbindungssuche nach Abfahrt oder Ankunft, Verkehrsmittelfilter, Favoriten, Netzplan, Zeitstrahl, Vormerkungen, Abfahrtsanzeige, Widgets und angepinnte Reisebegleitung. Weitere Ergebnisse werden bei Bedarf nachgeladen. Echtzeitprognosen hängen vom Anbieter ab; fehlende Prognosen bedeuten nicht automatisch Pünktlichkeit. Es gibt keine Fahrkarten, Buchungen oder geprüfte barrierefreie Routenplanung. Eine persönliche Sicherung enthält eigene Suchangaben, keine vollständigen Fahrtantworten.
+Öpen-V bietet Verbindungssuche nach Abfahrt oder Ankunft, Verkehrsmittelfilter, Favoriten, Netzplan, Zeitstrahl, Vormerkungen, Abfahrtsanzeige, Widgets und angepinnte Reisebegleitung. Weitere Ergebnisse werden bei Bedarf nachgeladen. Echtzeitprognosen hängen vom Anbieter ab; fehlende Prognosen bedeuten nicht automatisch Pünktlichkeit. Fahrkarten, Buchungen und eine geprüfte barrierefreie Routenplanung gehören nicht dazu. Eine persönliche Sicherung enthält eigene Suchangaben, keine vollständigen Fahrtantworten.
 
 ## Öffentliche Dienste
 
-- **VRR OpenService:** Einzelne nutzerbezogene Abfragen; keine systematischen Datenabrufe. Drei gleichzeitige JSON-Anfragen, Zusammenlegung identischer laufender Abfragen, begrenztes Nachladen und kurze Caches schonen den Dienst. HTTP 429 und 503 mit Retry-After lösen eine Host-Pause aus. Sekundenwerte und HTTP-Daten werden ohne Verkürzung langer Pausen berücksichtigt. Die lokalen Grenzen sind keine vom VRR zugesagte Quote.
+Öpen-V nutzt frei zugängliche Dienste und geht sparsam mit ihnen um.
+
+- **VRR OpenService:** Die App fragt nur ab, was du gerade brauchst, und ruft keine Daten systematisch ab. Höchstens drei gleichzeitige Anfragen, zusammengelegte gleiche Abfragen und kurze Zwischenspeicher schonen den Dienst. Bittet der Server um eine Pause (HTTP 429 oder 503 mit Retry-After), hält die App sie vollständig ein. Diese Grenzen setzt die App selbst, sie sind kein vom VRR zugesagtes Kontingent.
 - **Photon:** Orts- und Adresssuche mit Eingabepause, höchstens einer neuen Anfrage pro Sekunde pro Prozess und zehn Minuten Suchcache. Keine Verfügbarkeitsgarantie.
 - **OpenStreetMap:** Nur benötigte Kartenkacheln, sichtbare Attribution, erkennbarer Client und Cache. Keine Massendownloads.
 - **Valhalla/FOSSGIS:** Genaue Gehführung mit begrenzten Anfragen und Cache. Öffentlicher Demodienst; keine garantierte Kapazität.
