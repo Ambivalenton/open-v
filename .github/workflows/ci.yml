@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Prüft jeden Push und Pull Request: Quellen und generierte Dateien, alle Tests, Lint und die
 # Test-App „Öpen-V · Vorschau“ (dev.ambivalenton.openv.next, ARM64). Auf main erscheint die
-# Vorschau im Release „vorschau“, das bei jedem Lauf ersetzt wird.
+# Vorschau im Release „vorschau“, das bei jedem Lauf aktualisiert wird.
 name: CI
 
 on:
@@ -93,6 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.apk.outputs.version }}
           CODE: ${{ steps.apk.outputs.code }}
+          APK: ${{ steps.apk.outputs.file }}
         run: |
           if [ "$GITHUB_REF_NAME" = 'vorschau/1.2.0.7' ]; then
             test "$VERSION" = '1.2.0.7' && test "$CODE" = '127' || exit 1
@@ -133,9 +134,7 @@ jobs:
             echo
             echo "Build $CODE · [${GITHUB_SHA::7}](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA) · [Alle Änderungen](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CHANGELOG.md)"
           } > "$notes"
-          gh release delete vorschau --yes --cleanup-tag 2>/dev/null || true
-          gh release create vorschau "${{ steps.apk.outputs.file }}" --prerelease --target "$GITHUB_SHA" \
-            --title "Öpen-V · Vorschau $VERSION (Build $CODE)" --notes-file "$notes"
+          tools/publish_preview.sh "$APK" "Öpen-V · Vorschau $VERSION (Build $CODE)" "$notes"
 
       - name: Testberichte bei Fehler sichern
         if: failure()
