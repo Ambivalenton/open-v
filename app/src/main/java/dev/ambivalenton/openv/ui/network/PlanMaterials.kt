@@ -171,7 +171,7 @@ internal fun DrawScope.drawSheetOver(finish: PlanFinish, outline: Outline, c: Pl
         PlanFinish.PEARL, PlanFinish.GLAZE, PlanFinish.SKY -> {
             val tones = c.living(when (finish) { PlanFinish.PEARL -> DesignLanguage.PEARL; PlanFinish.GLAZE -> DesignLanguage.GLAZE; else -> DesignLanguage.SKY })
             // The sheet is a large surface of the same material, standing in the middle of the page.
-            if (!c.quiet) clipPath(path) { 
+            if (!c.quiet) clipPath(path) {
                 // The plan draws its sheet larger than its own box: the outline says how large.
                 val sheet = path.getBounds()
                 LivingSurface(tones, sheet.size, density).run { draw(Offset(0f, sheet.height * .8f), Size(sheet.width, sheet.height * 2.6f)) }
