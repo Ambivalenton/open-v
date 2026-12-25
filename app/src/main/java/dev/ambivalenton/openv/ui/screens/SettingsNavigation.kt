@@ -54,7 +54,7 @@ enum class SettingsPage(val titleKey: String, val detailKey: String="") {
     DEPARTURES("Abfahrten & Tafel","Umkreis, Quelle der Tafel, Verkehrsmittel und Wechsel der Haltestellen"),
     /** Build 170: backup, local data and data sources, formerly split between the modes and the help. */
     SERVICES("Daten & Sicherung","Sicherung, Suchverlauf, gemerkter Fahrplan und Datenquellen"),
-    INFO("Info & Hilfe","Anleitungen, Begriffe und rechtliche Informationen");
+    INFO("Info & Hilfe","Hilfe, Mitmachen und rechtliche Informationen");
 
     val parent: SettingsPage? get()=when(this) {
         ROOT -> null

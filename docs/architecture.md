@@ -222,7 +222,7 @@ Die Route ist eine Liste `PlannerPlace` (`data/model/PlannerRoute.kt`): erste Ze
 ## Zeichen des Entwicklers (ab 1.2.6.2)
 
 - `AmbivalentonWordmark` setzt das Zeichen wie auf ambivalenton.github.io: das Band-A des Logos (`res/drawable-nodpi/ambivalenton_logo.webp`) ersetzt den ersten Buchstaben, danach folgt „mbivalenton“ in der mitgelieferten Libre Baskerville (SemiBold). Die Maße stammen von der Webseite: das A ist 1,72 em hoch und reicht 0,12 em unter die Grundlinie. Das Zeichen bleibt bei großer Systemschrift gleich groß (es ist ein Logo, TalkBack liest „Ambivalenton“) und schrumpft nur, wenn die Breite nicht reicht.
-- Es steht am Ende von „Info & Hilfe“ und am Anfang von „Herausgeber & Nutzung“. Ein Tipp öffnet `AppPublication.publisherWebsite`; vorher wird nichts geladen.
+- Es steht am Ende von „Info & Hilfe“ und am Anfang von „Impressum & Nutzung“. Ein Tipp öffnet `AppPublication.publisherWebsite`; vorher wird nichts geladen.
 - Die gelieferte Logo-Datei war zwar freigestellt, ihr Körper aber nur zu etwa 20 % deckend. Auf dunklen Seiten verschwand er. Die eingebundene Fassung ist innen voll deckend und nur an der Außenkante weich, zugeschnitten auf das Logo und 360 px hoch.
 
 ## Start und Ziel ohne Rahmen, Minuten näher am Kopf (ab 1.2.6.0)
@@ -308,7 +308,7 @@ Ziel: Jede Einstellung hat genau einen Ort, und eine Seite enthält, was denselb
 | | Unterwegs (`JOURNEY`) | Alternativen, schwebende Reisekarte, Fahrplanhinweise (`JourneySettings`) |
 | | Abfahrten & Tafel (`DEPARTURES`) | Umkreis, Quelle der Tafel, Verkehrsmittel und Haltestellenwechsel (`DeparturesSettings`) |
 | Deine Daten & Hilfe | Daten & Sicherung (`SERVICES`) | Sichern & Übertragen, lokale Daten, Fahrplandaten & Reichweite, Server |
-| | Info & Hilfe (`INFO`) | Anleitungen, Begriffe, Rechtliches |
+| | Info & Hilfe (`INFO`) | Anleitungen, Begriffe, Mitmachen, Rechtliches |
 
 Begründung:
 - Planermodus und App-Baukasten verändern beide den Aufbau der App und stehen deshalb zusammen.

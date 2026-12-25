@@ -1,18 +1,18 @@
 # How to use Öpen-V
 
-Your places set the pace. Save a destination, find a journey and keep it close while travelling. Expand a topic whenever you need the details.
+Your places set the pace: save a destination, find a journey and keep it close while travelling. Tap a topic when you want to know more.
 
-> **Quick start:** Choose a destination in Search → search for a journey → open a connection. Pin it to start the journey companion.
+> **Quick start:** Choose a destination in Search, start the search and open a connection that suits you. Pin it to start the journey companion.
 
 ## 1 · Your places, your network
 
 - **Save a favourite:** Search for a place and hold the result. Choose its name, icon, colour, transport filters and time rules.
 - **Use the network plan:** Tap a favourite to travel there. Tap a line to search between its two places in an allowed direction; with both directions enabled, proximity selects the start.
 - **Edit the plan:** Open Edit. Hold briefly and drag to move a place; swipe from one favourite to another to connect them. Tap a line to change its direction or remove it. Unplaced places stay in the tray. By default, holding a favourite also starts moving it directly.
-- **Choose a hold action:** Under Favourite settings → Network map grid, choose what holding a favourite does: nothing, move it, set it as your current location, pin a connection or show it in Overview.
-- **Set your start:** Choose Set as current location as your hold action. Then hold a favourite to plan from it; hold it again to undo. You can also choose a manual start under Travel & navigation.
+- **Choose a hold action:** Under Favourites & network plan → Network map grid, choose what holding a favourite does: nothing, move it, set it as your current location, pin a connection or show it in Overview.
+- **Set your start:** Choose Set as current location as your hold action. Then hold a favourite to plan from it; hold it again to undo. You can also choose a manual start directly in the start field in Search.
 
-Favourite settings contain the start radius and grid size. Changing the grid rearranges the places and removes the lines. A station can be a destination or a transfer point. Hold an empty area of the plan to reveal hidden place names. The tiny vehicles are decoration.
+The start radius and grid size are under Favourites & network plan. Changing the grid rearranges the places and removes the lines. A station can be a destination or a transfer point. Hold an empty area of the plan to reveal hidden place names. The tiny vehicles are decoration.
 
 ## 2 · Overview and search
 
@@ -20,7 +20,7 @@ Overview tells you the next way to your visible favourites, as text or informati
 
 The **Show in Overview** hold action keeps up to five favourites in Overview alongside highlighted destinations; on the network map their shape is highlighted in the design’s accent colour. With neither, all destination places appear; transfer-only places are left out. Hold again or choose Unpin to undo. Keeping a place in Overview does not start journey assistance.
 
-In Search, choose start, destination, departure or arrival time and transport types. Once a destination is chosen, a map below shows the destination point: tap a spot or drag the pin to refine it (not in power saving mode). Extras contains further options. A waypoint adds a place of your own, optionally with a stay. Reorder favourite, stop and address results under Travel & navigation.
+In Search, choose start, destination, departure or arrival time and transport types. Once a destination is chosen, a map below shows the destination point: tap a spot or drag the pin to refine it (not in power saving mode). Extras contains further options. A waypoint adds a place of your own, optionally with a stay. Reorder favourite, stop and address results under Search & walking → Search result order.
 
 ## 3 · Compare bars, open a journey
 
@@ -38,7 +38,7 @@ A saved connection does not start the companion. It stays until its known depart
 
 Pinning keeps your next stop, transfer and expected arrival close. With a usable location, Öpen-V checks progress locally. Without a reliable position, or in power-saving mode, it uses provider times. Tunnels and large stations can make the position uncertain.
 
-Find better reachable alternatives in the pinned timeline. Turn automatic comparisons off under Journey search; they only appear shortly before departure or during travel. A clearly missed boarding or a connection on the same main journey can be replanned automatically. When suitable readings indicate an earlier or later service, the app searches for a matching connection; uncertain readings do not confirm a service change.
+Find better reachable alternatives in the pinned timeline. Turn automatic comparisons off under On the go; they only appear shortly before departure or during travel. A clearly missed boarding or a connection on the same main journey can be replanned automatically. When suitable readings indicate an earlier or later service, the app searches for a matching connection; uncertain readings do not confirm a service change.
 
 The optional **floating journey card** shows your next departure even while another app is open. Android asks for special permission. Closing it only hides the floating card. X or swiping down minimises the companion; confirmed removal on the journey card ends it.
 
@@ -48,13 +48,13 @@ The optional **floating journey card** shows your next departure even while anot
 
 Set your walking pace under Search & walking → Walking & navigation. Optional local measurements can suggest a pace; only Apply changes your setting. Delete measurements in the same place.
 
-Detailed walking guidance offers street instructions and expandable mini-maps where map data is available. Open external navigation deliberately. If you like, the timeline shows walks as footprints in the shape, pace and size you choose.
+Detailed walking guidance offers street instructions and expandable mini-maps where map data is available. An external map app opens only when you tap it. If you like, the timeline shows walks as footprints in the shape, pace and size you choose.
 
 > **Ignore walking times** hides walking sections and may allow transfers that are too tight. Account for the real walk yourself when using this option.
 
 ## 6 · Departure board and widgets
 
-The board shows departures, rather than a complete route. Its **stop list automatically includes your favourite places**. Add other places there, hide entries or remove them only from the board; the favourite remains. **Nearest from my list** uses the available location to pick a stop from this list. A **fixed stop** shows departures even without location. **Stops near you** searches the surroundings independently of the list. Automatic rotation and display options are under Departure board design; 0 seconds disables rotation.
+The board shows departures, rather than a complete route. Its **stop list automatically includes your favourite places**. Add other places there, hide entries or remove them only from the board; the favourite remains. **Nearest from my list** uses the available location to pick a stop from this list. A **fixed stop** shows departures even without location. **Stops near you** searches the surroundings independently of the list. Set automatic rotation under Departures & board and the look under Departure board design.
 
 Add favourite and departure widgets from your Android home screen. Size and updates also depend on your launcher and power settings. Widgets use a fixed stop or the last permitted location.
 
@@ -72,7 +72,11 @@ In the departures widget the refresh button reads **Refresh departures** when a 
 
 ## When something is missing
 
-No location? Choose a manual start. No current journeys? Check internet access and the transit provider under Data & backup → Services & data. Finding a stop does not guarantee a connection. See Where does Öpen-V work? for details.
+- **No location?** Choose a manual start.
+- **No current journeys?** Check your internet connection and the transit provider under Data & backup.
+- **Stop found, but no connection?** The search knows more stops than the transit provider. See “Where does Öpen-V work?” for details.
+- **Unfamiliar term?** Look it up in “Terms explained”.
+- **Something is not working?** Report it under Info & help → Get involved. The app version, Android version and the steps leading to the error help to find it.
 
-Look up unfamiliar words in Terms explained. Reopen usage hints and setup from Info & help. All help texts and example illustrations work offline; external links open only after a tap.
+Reopen usage hints and setup from Info & help. All help texts work offline; external links open only after a tap.
 

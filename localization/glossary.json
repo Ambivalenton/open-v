@@ -28,7 +28,7 @@
     "de": "Ziel",
     "en": "Destination",
     "category": "Erste Schritte",
-    "description_de": "Dorthin möchtest du. Ein Ziel kann eine Haltestelle, eine Adresse oder ein gespeicherter Favorit sein. Ein gefundener Ort garantiert noch keine Verbindung.",
+    "description_de": "Der Ort, zu dem du möchtest. Ein Ziel kann eine Haltestelle, eine Adresse oder ein gespeicherter Favorit sein. Ein gefundener Ort garantiert noch keine Verbindung.",
     "description_en": "Where you want to go: a stop, an address or a saved favourite. Finding a place does not guarantee a connection."
   },
   {
@@ -92,8 +92,8 @@
     "de": "Favorit als Start",
     "en": "Favourite as start",
     "category": "Dein Netz",
-    "description_de": "Wähle unter Favoriten-Einstellungen → Raster des Netzplans die Halte-Aktion Als aktuellen Standort festlegen. Halte danach einen Favoriten, um ab dort zu planen; erneutes Halten hebt die Auswahl auf. Dein tatsächlicher Gerätestandort wird dadurch nicht verändert. Im Planermodus ist „Als Startpunkt setzen“ voreingestellt: Der gehaltene Favorit steht dann oben als Start.",
-    "description_en": "Under Favourite settings → Network map grid, choose Set as current location as the hold action. Then hold a favourite to plan from it; hold again to undo. This does not change your actual device location. In planner mode, “Set as starting point” is the default: the held favourite then appears as the start at the top."
+    "description_de": "Wähle unter Favoriten & Netzplan → Raster des Netzplans die Halte-Aktion Als aktuellen Standort festlegen. Halte danach einen Favoriten, um ab dort zu planen; erneutes Halten hebt die Auswahl auf. Dein tatsächlicher Gerätestandort wird dadurch nicht verändert. Im Planermodus ist „Als Startpunkt setzen“ voreingestellt: Der gehaltene Favorit steht dann oben als Start.",
+    "description_en": "Under Favourites & network plan → Network map grid, choose Set as current location as the hold action. Then hold a favourite to plan from it; hold again to undo. This does not change your actual device location. In planner mode, “Set as starting point” is the default: the held favourite then appears as the start at the top."
   },
   {
     "id": "favourite_radius",
@@ -260,8 +260,8 @@
     "de": "Lokales Haltestellenverzeichnis",
     "en": "Local stop directory",
     "category": "Daten & Standort",
-    "description_de": "Mitgelieferte öffentliche Haltestellendaten für schnelle Vorschläge, auch offline. Das Verzeichnis enthält keinen vollständigen Fahrplan und öffnet keinen DELFI-Navi-Zugang.",
-    "description_en": "Bundled public stop data for fast suggestions, including offline. It is not a complete timetable and does not activate DELFI-Navi access."
+    "description_de": "Mitgelieferte öffentliche Haltestellendaten für schnelle Vorschläge, auch offline. Das Verzeichnis enthält keinen vollständigen Fahrplan.",
+    "description_en": "Bundled public stop data for fast suggestions, including offline. It is not a complete timetable."
   },
   {
     "id": "provider",
@@ -292,8 +292,8 @@
     "de": "Open Source",
     "en": "Open source",
     "category": "Daten & Standort",
-    "description_de": "Der App-Code steht unter GPL-3.0-or-later: ansehen, verändern und unter den Lizenzbedingungen weitergeben. Fremde Daten, Schriften und Server haben eigene Lizenzen oder Nutzungsbedingungen.",
-    "description_en": "The app code uses GPL-3.0-or-later: inspect, modify and share it under the licence terms. Third-party data, fonts and servers have their own licences or terms."
+    "description_de": "Der Code der App liegt offen und steht unter GPL-3.0-or-later. Du darfst ihn ansehen, verändern und unter denselben Bedingungen weitergeben. Für Daten, Schriften und Server Dritter gelten eigene Lizenzen oder Nutzungsbedingungen.",
+    "description_en": "The app’s code is open and licensed under GPL-3.0-or-later. You may view it, change it and share it under the same terms. Third-party data, fonts and servers have their own licences or terms."
   },
   {
     "id": "design",
@@ -380,7 +380,7 @@
     "de": "Ruhemodus",
     "en": "Quiet mode",
     "category": "Deine Ansicht",
-    "description_de": "Weniger Bewegung, ein eigenes gespeichertes Design. Ideal, wenn du die App ruhiger lesen möchtest.",
+    "description_de": "Weniger Bewegung und ein eigenes, separat gespeichertes Design, wenn du es ruhiger möchtest.",
     "description_en": "Less motion and a separately saved design, for a calmer reading experience."
   },
   {

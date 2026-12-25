@@ -41,7 +41,7 @@ fun GlossarySheet(onDismiss: () -> Unit) {
             LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("app-glossary-list"),
                 contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item(key = "glossary-controls") {
-                    Text(tr("Ein kleines Wörterbuch für deine Wege. Tippe auf einen Begriff, um mehr zu entdecken."), style = MaterialTheme.typography.bodyMedium)
+                    Text(tr("Tippe auf einen Begriff, um die Erklärung zu lesen."), style = MaterialTheme.typography.bodyMedium)
                     OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(top = 12.dp).testTag("glossary-query-field"),
                         label = { Text(tr("Begriff suchen")) }, singleLine = true,
                         trailingIcon = if (query.isNotEmpty()) { { IconButton({ query = "" }) { AppIcon(R.drawable.ic_close, tr("Suche leeren")) } } } else null)

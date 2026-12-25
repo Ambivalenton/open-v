@@ -1,34 +1,56 @@
-# Herausgeber & Nutzung
+# Impressum & Nutzung
 
-Stand: 13. November 2026.
+### Verantwortlich für die App
 
-## Wer hinter Öpen-V steht
+**Erik Tomczyk**
+Entwicklername: Ambivalenton
 
-**Erik Tomczyk · Ambivalenton** entwickelt Öpen-V als dauerhaft kostenlose und werbefreie Android-App. Sie verkauft keine Fahrkarten, vermittelt keine Buchungen und benötigt kein Benutzerkonto.
+### Kontakt
 
-Der vollständige Quellcode wird zur jeweiligen Veröffentlichung bereitgestellt. [Kontakt für Support und Datenschutz](mailto:oepenvapp@gmail.com)
+[oepenvapp@gmail.com](mailto:oepenvapp@gmail.com)
+Für Support, Rückmeldungen und Fragen zum Datenschutz.
 
-## Unabhängiges Projekt
+### Im Netz
 
-Öpen-V ist keine offizielle Anwendung eines Verkehrsunternehmens oder Datenanbieters. Namen wie VRR, Deutsche Bahn, OpenStreetMap oder Open-Meteo benennen die verwendeten Dienste und Quellen. Ihre Nennung behauptet keine Partnerschaft oder Freigabe.
+[Webseite von Ambivalenton](https://ambivalenton.github.io/) · [Quellcode auf GitHub](https://github.com/Ambivalenton/open-v)
 
-Die App wird mit KI-Unterstützung entwickelt und von menschlichen Gestaltungsideen geprägt. Eingebundene Bibliotheken, Schriften und Daten stammen von den jeweils genannten Dritten. Während der Nutzung arbeitet kein generativer KI-Dienst im Hintergrund.
+Stand: 25. Dezember 2026
+
+## Das Projekt
+
+Öpen-V ist freie Software für alle, die mit Bus und Bahn unterwegs sind: dauerhaft kostenlos, werbefrei und ohne Benutzerkonto. Die App verkauft keine Fahrkarten und vermittelt keine Buchungen.
+
+Zu jeder Veröffentlichung gehört der vollständige Quellcode. Du kannst ihn lesen, prüfen, verbessern und daraus deine eigene Fassung bauen.
+
+Menschliche Gestaltungsideen prägen die App, bei der Entwicklung hilft KI. Während du die App nutzt, arbeitet kein generativer KI-Dienst im Hintergrund.
+
+## Unabhängigkeit
+
+Öpen-V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsunternehmens oder Datenanbieters. Namen wie VRR, Deutsche Bahn, OpenStreetMap oder Open-Meteo bezeichnen die verwendeten Dienste und Quellen. Eine Partnerschaft oder Freigabe ist damit nicht verbunden.
 
 ## Was die Auskunft leisten kann
 
-Fahrpläne, Prognosen, Haltestellen, Karten und Wetter können fehlen, verspätet oder fehlerhaft sein. Ein erreichbarer Server oder ein neuer Abruf garantiert keine aktuelle Prognose. Fehlende Echtzeitdaten sind keine Bestätigung von Pünktlichkeit.
+- **Fahrplan und Prognosen:** Fahrpläne, Haltestellen, Karten und Wetterdaten können unvollständig, veraltet oder fehlerhaft sein. Fehlen Echtzeitdaten, heißt das nicht, dass eine Fahrt pünktlich ist. Auch ein frischer Abruf garantiert keine aktuelle Prognose.
+- **Reisebegleiter:** Er gibt Orientierung. Standort und Bewegung beweisen weder den Einstieg noch den richtigen Bahnsteig.
+- **Fußwege:** Die Gehführung ist nicht auf Barrierefreiheit geprüft.
+- **Wetter:** Die Hinweise beruhen auf allgemeinen Vorhersagen.
 
-Der Reisebegleiter bietet Orientierung. Standort- und Bewegungsdaten beweisen weder einen Einstieg noch den richtigen Bahnsteig. Prüfe aktuelle Anzeigen, Durchsagen, Zugangsbeschränkungen und Hinweise der Verkehrsunternehmen. Die Gehführung ist keine geprüfte barrierefreie Navigation. Wetterhinweise sind allgemeine Vorhersagen.
+> **Vor Ort gilt:** Achte auf Anzeigen, Durchsagen, Zugangsbeschränkungen und die Hinweise der Verkehrsunternehmen.
 
-Diese Hinweise schränken zwingende gesetzliche Rechte und gesetzliche Haftung nicht ein. Sie sind keine pauschale Freistellung von Verantwortung.
+Zwingende gesetzliche Rechte und die gesetzliche Haftung bleiben von diesen Hinweisen unberührt.
 
-## Frei nutzen, verantwortlich weitergeben
+## Freie Lizenz
 
-Der eigene App-Code steht, soweit Rechte bestehen, unter **GNU General Public License Version 3 oder später (GPL-3.0-or-later)**. Beim Weitergeben gelten deren Bedingungen, insbesondere zur Bereitstellung des zugehörigen Quellcodes und zum Erhalt der Lizenzhinweise.
+Der eigene Code der App steht, soweit Rechte daran bestehen, unter der **GNU General Public License, Version 3 oder später (GPL-3.0-or-later)**. Du darfst ihn nutzen, untersuchen, verändern und weitergeben. Wer die App weitergibt, stellt auch den zugehörigen Quellcode bereit und erhält die Lizenzhinweise.
 
-Frühere Apache-2.0-Lizenzgewährungen werden nicht rückwirkend aufgehoben. Drittcode, Schriften und Daten behalten ihre eigenen Lizenzen und Urheberangaben. Es werden keine ausschließlichen Rechte an rein KI-generierten Anteilen behauptet.
+Bibliotheken, Schriften und Daten Dritter behalten ihre eigenen Lizenzen und Urheberangaben. Früher unter Apache-2.0 erteilte Lizenzen gelten weiter. An rein KI-generierten Anteilen werden keine ausschließlichen Rechte beansprucht.
 
-Die App-Lizenz erteilt keine zusätzlichen Rechte an Fahrplan-, Karten-, Orts- oder Wetterservern. Deren Bedingungen, Nutzungsgrenzen und gegebenenfalls nötige Zugänge gelten eigenständig. Vollständige Software-Lizenztexte und Quellenhinweise findest du offline unter Lizenzen & Datenquellen; Schriftlizenzen zusätzlich bei der jeweiligen Schriftauswahl.
+Die Lizenz der App umfasst nicht den Zugang zu Fahrplan-, Karten-, Orts- oder Wetterservern. Dafür gelten die Bedingungen und Nutzungsgrenzen der jeweiligen Anbieter.
 
+Alle Lizenztexte und Quellenangaben findest du auch ohne Internet unter Lizenzen & Datenquellen, die Schriftlizenzen zusätzlich in der Schriftauswahl.
 
-Fahrplanauskünfte werden durch den Verkehrsverbund Rhein-Ruhr (VRR) zur Verfügung gestellt. Alle Angaben ohne Gewähr. [Datenquelle und Nutzungsbedingungen](https://www.opendata-oepnv.de/ht/de/api).
+## Quelle der Fahrplanauskunft
+
+Fahrplanauskünfte werden durch den Verkehrsverbund Rhein-Ruhr (VRR) zur Verfügung gestellt. Alle Angaben ohne Gewähr.
+
+[Datenquelle und Nutzungsbedingungen](https://www.opendata-oepnv.de/ht/de/api)

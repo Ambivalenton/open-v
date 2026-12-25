@@ -92,7 +92,7 @@ fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry("Daten & Sicherung", SettingsPage.SERVICES,
         listOf("daten", "datenschutz", "lokal", "speicher", "dienste", "data", "storage", "backup")),
     SettingsSearchEntry("Info & Hilfe", SettingsPage.INFO,
-        listOf("hilfe", "anleitung", "begriffe", "glossar", "datenschutz", "lizenz", "lizenzen", "impressum", "help", "privacy", "licence", "license")),
+        listOf("hilfe", "anleitung", "begriffe", "glossar", "datenschutz", "lizenz", "lizenzen", "impressum", "herausgeber", "github", "quellcode", "fehler", "help", "privacy", "licence", "license")),
 )
 
 /** Lower case without accents and with ß as ss, so "Größe" and "grosse" meet. */

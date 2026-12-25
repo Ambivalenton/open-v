@@ -27,11 +27,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = OpenVApp::class, qualifiers = "de-rDE-w411dp-h891dp-mdpi")
+@Config(sdk = [35], application = OpenVApp::class, qualifiers = "de-rDE-w411dp-h891dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class InfoHelpUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
@@ -52,17 +53,54 @@ class InfoHelpUiTest {
                 InfoHelpContent(opened::add, {}, {}, {}, {})
             }
         } } }
-        compose.onNodeWithTag("help-open-guide").assertDoesNotExist()
-        compose.onNodeWithText("Anleitungen & Begriffe").performScrollTo().performClick()
-        compose.onNodeWithTag("help-open-guide").assertIsDisplayed().performClick()
+        capture("hub-light-top")
+        // Every entry is in reach at once; no group has to be unfolded first.
+        compose.onNodeWithTag("help-open-guide").performScrollTo().performClick()
         compose.onNodeWithTag("help-open-coverage").performScrollTo().performClick()
-        compose.onNodeWithText("Rechtliches").performScrollTo().performClick()
         compose.onNodeWithTag("help-open-privacy").performScrollTo().performClick()
         compose.onNodeWithTag("help-open-publisher").performScrollTo().performClick()
         compose.onNodeWithTag("help-open-licenses").performScrollTo().performClick()
         compose.onNodeWithText("Haltestellensuche deutschlandweit").assertDoesNotExist()
         compose.runOnIdle { assertEquals(listOf("help", "coverage", "privacy", "legal", "licenses"), opened) }
         capture("hub-light")
+    }
+
+    @Test fun takingPartLeadsToTheRepositoryTheIssueFormsAndTheMailbox() {
+        compose.setContent { OpenVTheme(AppSettings(quietMode = true, themeMode = ThemeMode.DARK)) { Surface {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                InfoHelpContent({}, {}, {}, {}, {})
+            }
+        } } }
+        val application = shadowOf(compose.activity.application)
+        for ((tag, address) in listOf("help-open-source" to "https://github.com/Ambivalenton/open-v",
+            "help-open-feedback" to "https://github.com/Ambivalenton/open-v/issues/new/choose",
+            "help-open-support" to "mailto:oepenvapp@gmail.com")) {
+            compose.onNodeWithTag(tag).performScrollTo().performClick()
+            assertEquals(address, application.nextStartedActivity.dataString)
+        }
+        capture("hub-dark")
+    }
+
+    @Test fun theHubStaysReadableAtDoubleTypeSize() {
+        compose.setContent { OpenVTheme(AppSettings(quietMode = true)) {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) { Surface {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    InfoHelpContent({}, {}, {}, {}, {})
+                }
+            } }
+        } }
+        compose.onNodeWithText("Ohne Tracking").assertIsDisplayed()
+        capture("hub-large-type")
+        compose.onNodeWithText("Impressum & Nutzung").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun theImprintShowsWhoIsResponsibleWithoutUnfolding() {
+        compose.setContent { OpenVTheme(AppSettings(quietMode = true)) { LegalDocumentSheet("legal") {} } }
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("imprint-card").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Erik Tomczyk", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("oepenvapp@gmail.com", substring = true).assertIsDisplayed()
+        capture("imprint")
     }
 
     @Test fun glossaryExpandsItsExplanationWithoutExampleImages() {

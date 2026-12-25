@@ -1,18 +1,18 @@
 # Datenschutzerklärung für Öpen-V
 
-Stand: 5. Dezember 2026.
+Stand: 25. Dezember 2026.
 
-**Kurz gelesen:** kein Konto, keine Werbung, keine Analyse-SDKs. Deine Favoriten und Einstellungen bleiben auf dem Gerät. Fahrplan-, Such-, Karten- und Wetterdienste erhalten die Daten, die ihre jeweilige Funktion benötigt, sowie technische Verbindungsdaten.
+> **Kurz gefasst:** kein Konto, keine Werbung, keine Analyse-SDKs. Deine Favoriten und Einstellungen bleiben auf dem Gerät. Fahrplan-, Such-, Karten- und Wetterdienste erhalten nur, was ihre jeweilige Funktion benötigt, sowie technische Verbindungsdaten.
 
-## 1 · Verantwortlicher und Geltungsbereich
+## 1 · Verantwortung und Geltungsbereich
 
-Verantwortlicher für Öpen-V: **Erik Tomczyk**, Entwicklername **Ambivalenton**.
+Verantwortlich für Öpen-V: **Erik Tomczyk**, Entwicklername **Ambivalenton**.
 
 Kontakt für Support und Datenschutz: [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com).
 
 Öffentliche Datenschutzerklärung: [ambivalenton.github.io/open-v/privacy](https://ambivalenton.github.io/open-v/privacy/).
 
-Diese Erklärung gilt für die Android-App Öpen-V (dev.ambivalenton.openv). Bei selbst eingetragenen Orts-, Karten- oder Gehführungsdiensten ändern sich die entsprechenden Empfänger. Externe Anbieter und das Betriebssystem verarbeiten Daten zusätzlich nach ihren eigenen Informationen. Der Entwickler betreibt keinen eigenen Server zum Sammeln von App-Nutzungsdaten.
+Diese Erklärung gilt für die Android-App Öpen-V (dev.ambivalenton.openv). Bei selbst eingetragenen Orts-, Karten- oder Gehführungsdiensten ändern sich die entsprechenden Empfänger. Externe Anbieter und das Betriebssystem verarbeiten Daten zusätzlich nach ihren eigenen Datenschutzhinweisen. Für Öpen-V gibt es keinen eigenen Server, der Nutzungsdaten sammelt.
 
 ## 2 · Was auf deinem Gerät bleibt
 
@@ -30,7 +30,7 @@ Die App deaktiviert Android-Cloud-Backup und die von ihr angebotene automatische
 
 ## 3 · Standort und laufende Reisebegleitung
 
-Standort wird nach Android-Freigabe genutzt, etwa für einen automatischen Start oder nahe Haltestellen. Ein manueller Start und feste Haltestellen funktionieren ohne Freigabe. Öpen-V nutzt Androids LocationManager; Google Play Services oder ein Google-Konto sind dafür nicht erforderlich. Je nach System können GPS, Netzwerk- oder kombinierte Ortung beteiligt sein. Deren Datenverarbeitung hängt auch von deinen Geräteeinstellungen ab.
+Deinen Standort nutzt die App erst nach deiner Freigabe in Android, etwa für einen automatischen Start oder nahe Haltestellen. Ein manueller Start und feste Haltestellen funktionieren ohne Freigabe. Öpen-V nutzt Androids LocationManager; Google Play Services oder ein Google-Konto sind dafür nicht erforderlich. Je nach System können GPS, Netzwerk- oder kombinierte Ortung beteiligt sein. Deren Datenverarbeitung hängt auch von deinen Geräteeinstellungen ab.
 
 **Eine angepinnte Reise** startet einen sichtbaren Vordergrunddienst mit Benachrichtigung. Dieser aktualisiert die Fahrt beim gewählten Fahrplandienst und nutzt bei Freigabe laufende Standortmessungen für den lokalen Reisefortschritt. Der angeforderte Messabstand liegt situationsabhängig ungefähr zwischen zwei und zehn Sekunden; Android kann Messungen verzögern. Der Live-Abgleich erfolgt normalerweise ungefähr minütlich, im Stromsparmodus seltener. Dort entfällt die dauernde Standortanmeldung; kurze gelegentliche Prüfungen suchen nach Abweichungen.
 
@@ -105,9 +105,13 @@ Kurzlebige Such-/Fahrplancaches liegen zusätzlich im RAM. Betriebssystem und Se
 
 ## 7 · Rechtsgrundlagen und internationale Verarbeitung
 
-Für die Bereitstellung ausdrücklich angeforderter Kernfunktionen und notwendige Speicherung ist Art. 6 Abs. 1 Buchst. b DSGVO vorgesehen, soweit ein entsprechendes Nutzungsverhältnis besteht. Freiwillige Standort- und Wetterfunktionen sind auf eine informierte, widerrufbare Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO auszurichten. Eine Android-Berechtigung allein ersetzt diese Prüfung nicht. Technisch notwendige Gerätezugriffe sind nach § 25 Abs. 2 TDDDG zu beurteilen; für weitere Zugriffe kann eine Einwilligung erforderlich sein. Die freiwilligen Funktionen können in den App- oder Android-Einstellungen beendet werden; die manuelle Verbindungssuche bleibt verfügbar.
+- **Kernfunktionen und dafür nötige Speicherung:** Art. 6 Abs. 1 Buchst. b DSGVO, soweit ein entsprechendes Nutzungsverhältnis besteht.
+- **Freiwillige Standort- und Wetterfunktionen:** deine informierte Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO. Du kannst sie jederzeit widerrufen.
+- **Technisch notwendige Zugriffe auf dein Gerät:** § 25 Abs. 2 TDDDG. Für weitere Zugriffe kann eine Einwilligung erforderlich sein.
 
-Externe Anbieter handeln nach ihren eigenen Datenschutzinformationen. Bei der Nutzung externer Dienste sind Verarbeitungen außerhalb der EU/des EWR möglich, insbesondere bei selbst gewählten Diensten. Informationen zu Verarbeitungsländern und den vom jeweiligen Anbieter eingesetzten Garantien enthalten dessen verlinkte Datenschutzinformationen. Es wird weder ausschließliche EU-Verarbeitung noch ein ungeprüftes Auftragsverarbeitungsverhältnis zugesagt. Öpen-V kann Speicherfristen fremder Server nicht erzwingen.
+Freiwillige Funktionen beendest du in den App- oder Android-Einstellungen. Die manuelle Verbindungssuche bleibt verfügbar.
+
+Externe Anbieter verarbeiten Daten in eigener Verantwortung. Das kann auch außerhalb der EU und des EWR geschehen, insbesondere bei selbst eingetragenen Diensten. Eine Verarbeitung ausschließlich in der EU lässt sich deshalb nicht zusagen. Welche Länder und Garantien gelten, steht in den verlinkten Datenschutzhinweisen des jeweiligen Anbieters. Auf die Speicherfristen fremder Server hat Öpen-V keinen Einfluss.
 
 ## 8 · Deine Rechte und Löschmöglichkeiten
 
@@ -116,13 +120,13 @@ Unter den gesetzlichen Voraussetzungen hast du Rechte auf Auskunft, Berichtigung
 - Favoriten und Haltestellen einzeln entfernen; Suchverlauf unter Daten & Sicherung leeren.
 - Standort, Benachrichtigungen und Overlay-Erlaubnis in Android entziehen.
 - Alle privaten Daten und Caches über Android → Apps → Öpen-V → Speicher → Daten löschen entfernen oder die App deinstallieren.
-- Eigene Sicherungen und geteilte Dateien separat löschen. Technische Protokolle externer Anbieter bleiben von einer lokalen Löschung unberührt; wende dich dafür an den jeweiligen Anbieter.
+- Eigene Sicherungen separat löschen. Technische Protokolle externer Anbieter bleiben von einer lokalen Löschung unberührt; wende dich dafür an den jeweiligen Anbieter.
 
 Es gibt kein Benutzerkonto und damit keine Kontolöschung. Standort- oder Wetterfreigaben sind keine Voraussetzung für eine manuelle Verbindungssuche. Ohne nötige Angaben können einzelne Funktionen entfallen. Die App betreibt keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung im Sinne von Art. 22 DSGVO; Reisevorschläge sind unverbindliche Auskünfte.
 
 ## 9 · Sicherheit und Änderungen
 
-Die App nutzt HTTPS und lässt keinen unverschlüsselten Netzwerkverkehr zu. Redaktionelle Texte, Hilfen, Illustrationen und Übersetzungen funktionieren lokal. Es gibt keinen generativen KI-Dienst während der Nutzung. Absolute Sicherheit kann keine Software garantieren. Bei geänderten Funktionen oder Diensten wird diese Datenschutzerklärung angepasst.
+Die App überträgt Daten ausschließlich verschlüsselt über HTTPS. Texte, Hilfen, Illustrationen und Übersetzungen liegen auf dem Gerät. Während der Nutzung arbeitet kein generativer KI-Dienst. Absolute Sicherheit kann keine Software garantieren. Ändern sich Funktionen oder Dienste, wird diese Datenschutzerklärung angepasst.
 
 
 ## 10 · Diese Datenschutz-Webseite

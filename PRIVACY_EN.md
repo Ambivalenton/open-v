@@ -1,8 +1,8 @@
 # Privacy policy for Öpen-V
 
-Updated: 5 December 2026.
+Updated: 25 December 2026.
 
-**At a glance:** no account, advertising or analytics SDKs. Favourites and settings remain on your device. Functional services receive necessary request information and technical connection data.
+> **At a glance:** no account, no advertising, no analytics SDKs. Your favourites and settings stay on your device. Timetable, search, map and weather services receive only what their function needs, plus technical connection data.
 
 ## 1 · Controller and scope
 
@@ -69,9 +69,13 @@ External navigation opens OpenStreetMap or your chosen map app after tapping. De
 
 ## 7 · Legal bases and international processing
 
-Article 6(1)(b) GDPR applies to expressly requested core functions and necessary storage insofar as an app-use contract exists. Optional location/weather functions rely on informed, revocable consent under Article 6(1)(a). An Android permission alone does not replace appropriate explanation. Technically necessary device access is assessed under section 25(2) TDDDG; optional access may require consent.
+- **Core functions and the storage they need:** Article 6(1)(b) GDPR, insofar as an app-use contract exists.
+- **Optional location and weather functions:** your informed consent under Article 6(1)(a) GDPR. You can withdraw it at any time.
+- **Technically necessary access to your device:** section 25(2) TDDDG. Other access may require consent.
 
-External operators act under their own notices. Processing outside the EU/EEA is possible, particularly with user-configured services. Their notices describe countries and safeguards. Exclusive EU processing or an unverified processor relationship is not promised. Local deletion cannot enforce deletion on their servers.
+Turn optional functions off in the app or Android settings. Manual journey search remains available.
+
+External providers process data under their own responsibility. This can also happen outside the EU and EEA, particularly with services you configure yourself, so processing exclusively within the EU cannot be promised. The linked privacy notices of each provider name the countries and safeguards. Öpen-V has no influence on the retention periods of other servers.
 
 ## 8 · Rights and deletion
 
@@ -86,7 +90,7 @@ There is no user account and no account-deletion flow. Manual searches require n
 
 ## 9 · Security and updates
 
-HTTPS is used and cleartext traffic is disallowed. Editorial text, help, illustrations and translations work locally, without a generative AI service. No software guarantees absolute security. This policy changes when functions or recipients change.
+The app transfers data only encrypted over HTTPS. Texts, help, illustrations and translations are stored on the device. No generative AI service runs during use. No software can guarantee absolute security. This policy is updated when functions or services change.
 
 ## 10 · This website
 

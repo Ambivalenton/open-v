@@ -6,6 +6,8 @@ object AppPublication {
     const val supportEmail = "oepenvapp@gmail.com"
     const val privacyUrl = "https://ambivalenton.github.io/open-v/privacy/"
     const val sourceCodeUrl = "https://github.com/Ambivalenton/open-v"
+    /** Bug reports and ideas: the public issue forms of the repository. */
+    const val feedbackUrl = "$sourceCodeUrl/issues/new/choose"
     /** The publisher's own page, opened by a tap on the Ambivalenton mark. */
     const val publisherWebsite = "https://ambivalenton.github.io/"
 
