@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://ambivalenton.github.io/open-v/assets/web/netzplan.webp">
   <link rel="preload" href="/assets/fonts/fraunces-soft.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/site.css?v=fcd6aff7b3">
-  <script src="/site.js?v=96f660dc20" defer></script>
+  <link rel="stylesheet" href="/site.css?v=ccb6fa8fa3">
+  <script src="/site.js?v=52f86cc477" defer></script>
 </head>
-<body class="transit">
+<body class="transit" data-route="zug">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
 
   <div class="sky" aria-hidden="true">
@@ -54,7 +54,7 @@
   </header>
 
   <main id="inhalt">
-    <section class="hero ov-hero" data-mood="night" aria-labelledby="titel">
+    <section class="hero ov-hero" data-mood="night" data-stop="Start" aria-labelledby="titel">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker reveal">Bus und Bahn, frei und werbefrei</p>
@@ -70,7 +70,7 @@
             </a>
             <a class="quiet-link" href="#weg">So fährt es sich <span aria-hidden="true">↘</span></a>
           </div>
-          <p class="meta reveal" style="--i:4">Android 8 oder neuer · kostenlos · ohne Werbung · ohne Konto</p>
+          <p class="meta reveal" style="--i:4">Vorschau <span data-version-of="open-v">1.2.6.3</span> · Android 8 oder neuer · kostenlos · ohne Werbung · ohne Konto</p>
         </div>
         <div class="stage ov-stage" aria-hidden="true">
           <svg class="network" viewBox="0 0 120 120" preserveAspectRatio="xMaxYMid slice" data-depth="40">
@@ -96,9 +96,13 @@
           <div class="sign two" data-depth="-170"><div class="reveal" style="--i:5"><b style="--line:#368184">S1</b><span>Dortmund Hbf</span><em>4 Min.</em></div></div>
         </div>
       </div>
+      <div class="city hero-city" data-city data-play aria-hidden="true">
+        <i class="c-far" data-x="160" data-up="60"></i><i class="c-mid" data-x="330" data-up="36"></i><i class="c-near" data-x="520" data-up="14"></i><i class="c-rail" data-x="640"></i>
+        <img class="c-train" src="/assets/welt/zug.svg" width="940" height="122" alt="">
+      </div>
     </section>
 
-    <section class="chapter run ov-run" id="weg" data-mood="single" aria-labelledby="weg-titel">
+    <section class="chapter run ov-run" id="weg" data-mood="single" data-stop="So fährt es sich" aria-labelledby="weg-titel">
       <div class="wrap run-grid">
         <div class="run-intro">
           <p class="kicker reveal">Vom Plan bis zum Ziel</p>
@@ -116,8 +120,8 @@
           </li>
           <li class="run-step" data-step="1">
             <h3 class="reveal"><small>Vergleichen</small>Warten oder losrennen?</h3>
-            <p class="reveal" style="--i:1">Im Balkendiagramm stehen die Fahrten nebeneinander wie Säulen auf einer Zeitachse. Du siehst sofort, wann du ankommst, wie lange du umsteigst und ob sich die nächste Bahn mehr lohnt. Verspätungen sind markiert.</p>
-            <figure class="phone step-shot"><img src="/open-v/assets/web/vergleich.webp" width="600" height="1244" alt="Balkendiagramm mit fünf Verbindungen nach Hause, Fahrtdauer von 57 bis 74 Minuten und einer markierten Verspätung" loading="lazy"></figure>
+            <p class="reveal" style="--i:1">Im Balkendiagramm stehen die Fahrten nebeneinander wie Säulen auf einer Zeitachse. Du siehst sofort, wann du ankommst, wie lange du umsteigst und ob sich die nächste Bahn mehr lohnt. Start und Ziel stehen groß an jedem Balken, Verspätung in Rot. Auf breiten Bildschirmen liegt der Zeitstrahl gleich daneben.</p>
+            <figure class="phone step-shot"><img src="/open-v/assets/web/vergleich.webp" width="600" height="1244" alt="Balkendiagramm mit sechs Verbindungen nach Düsseldorf Hbf, Fahrtdauer von 47 bis 77 Minuten, Start und Ziel in großen Ziffern, Verspätung mit plus 4 Minuten markiert" loading="lazy"></figure>
           </li>
           <li class="run-step" data-step="2">
             <h3 class="reveal"><small>Lesen</small>Ein Satz statt einer Tabelle</h3>
@@ -126,7 +130,7 @@
           </li>
           <li class="run-step" data-step="3">
             <h3 class="reveal"><small>Unterwegs</small>Angeheftet bis zum Ziel</h3>
-            <p class="reveal" style="--i:1">Hefte deine Fahrt an. Nächstes Gleis, Umstiege und Ankunft bleiben griffbereit, auch in einer Benachrichtigung. Meldet der Fahrplandienst eine Störung, zeigt dir Öpen‑V erreichbare Alternativen.</p>
+            <p class="reveal" style="--i:1">Hefte deine Fahrt an. Nächstes Gleis, Umstiege und Ankunft bleiben griffbereit, auch in einer Benachrichtigung. Wird ein Anschluss knapp, zeigt dir Öpen‑V, was du noch erreichst, auch einen früheren Zug, der gerade selbst Verspätung hat. Auf Wunsch schwebt eine kleine Karte über anderen Apps.</p>
             <figure class="phone step-shot"><img src="/open-v/assets/web/reisebegleitung.webp" width="600" height="1244" alt="Angeheftete Fahrt nach Bochum Hbf mit Ankunft 12:23, nächstem Einstieg an Gleis 7 und Zeitstrahl" loading="lazy"></figure>
           </li>
         </ol>
@@ -145,7 +149,7 @@
       </div>
     </section>
 
-    <section class="chapter ov-board" data-mood="night" aria-labelledby="tafel-titel">
+    <section class="chapter ov-board" id="tafel" data-mood="night" data-stop="Anzeigetafel" aria-labelledby="tafel-titel">
       <div class="wrap board-grid">
         <div class="board-copy">
           <p class="kicker reveal">Anzeigetafel und Widgets</p>
@@ -164,6 +168,11 @@
             <button type="button" data-tafel="retro-crt" aria-pressed="false">Röhrenmonitor</button>
             <button type="button" data-tafel="tram-rollsign" aria-pressed="false">Rollband</button>
           </div>
+          <form class="board-say reveal" style="--i:2" data-announce hidden>
+            <label for="wunschziel">Und wohin willst du?</label>
+            <div><input id="wunschziel" name="ziel" type="text" maxlength="18" autocomplete="off" enterkeyhint="go" placeholder="Zum Beispiel Meer"><button type="submit">Ansagen</button></div>
+            <output class="visually-hidden" aria-live="polite"></output>
+          </form>
           <p class="board-note reveal" style="--i:2">Echte Ansichten aus der App mit Beispieldaten. Das Fallblatt läuft im Zeitraffer.</p>
         </div>
         <div class="board-stage">
@@ -177,7 +186,7 @@
       </div>
     </section>
 
-    <section class="chapter ov-style" data-mood="platform" aria-labelledby="stil-titel">
+    <section class="chapter ov-style" id="stil" data-mood="platform" data-stop="Anpassen" aria-labelledby="stil-titel">
       <div class="drift-row" data-drift="-260" data-stations="9" aria-hidden="true">
         <span>Elend</span><b>Himmelreich</b><span>Drei Annen Hohne</span><span>Aha</span><b>Edle Krone</b><span>Höllriegelskreuth</span><span>Sorge</span><b>Onkel Toms Hütte</b><span>Irrenlohe</span>
       </div>
@@ -243,7 +252,7 @@
       </div>
     </section>
 
-    <section class="chapter ov-live" data-mood="night" aria-labelledby="live-titel">
+    <section class="chapter ov-live" id="begleitung" data-mood="night" data-stop="Reisebegleitung" aria-labelledby="live-titel">
       <div class="wrap live-grid">
         <div class="live-copy">
           <p class="kicker reveal">Reisebegleitung</p>
@@ -251,7 +260,7 @@
             <span class="line"><span>Live, so gut</span></span>
             <span class="line"><span class="soft">die Daten sind.</span></span>
           </h2>
-          <p class="reveal">Angeheftete Fahrten gleicht Öpen‑V ungefähr jede Minute mit dem Fahrplandienst ab. Kommt Verspätung dazu oder wird sie aufgeholt, rechnet die App die folgenden Schritte neu. Android und der Datendienst können Aktualisierungen verzögern.</p>
+          <p class="reveal">Angeheftete Fahrten gleicht Öpen‑V ungefähr jede Minute mit dem Fahrplandienst ab. Kommt Verspätung dazu oder wird sie aufgeholt, rechnet die App die folgenden Schritte neu und prüft die nächsten Umstiege an der Abfahrtstafel der Haltestelle. Einen freiwilligen Wechsel schlägt sie erst vor, wenn du ausgestiegen bist. Android und der Datendienst können Aktualisierungen verzögern.</p>
           <ul class="core-list" data-stagger>
             <li class="reveal">
               <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="none" stroke="#6fd0c9" stroke-width="2.4"/><path d="M15 9v6l4 3" fill="none" stroke="#ffc95a" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -264,6 +273,10 @@
             <li class="reveal">
               <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4c-5 0-8 3.6-8 8 0 6 8 14 8 14s8-8 8-14c0-4.4-3-8-8-8Z" fill="none" stroke="#6fd0c9" stroke-width="2.2"/><path d="m6 24 18-18" stroke="#ff8a6b" stroke-width="2.2" stroke-linecap="round"/></svg>
               <div><b>Auch ohne Standort</b><span>Ein manueller Start funktioniert ohne Standortfreigabe. Widgets brauchen keinen Zugriff auf den Standort im Hintergrund.</span></div>
+            </li>
+            <li class="reveal">
+              <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 12c6-6 16-6 22 0M8 17c4-4 10-4 14 0" fill="none" stroke="#6fd0c9" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="22" r="2.4" fill="#ffc95a"/><path d="M5 26 25 5" stroke="#ff8a6b" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <div><b>Auch im Funkloch</b><span>Ein geladener Fahrplan bleibt sichtbar. Ohne Netz steht klar dabei, dass es Planzeiten sind.</span></div>
             </li>
           </ul>
         </div>
@@ -282,7 +295,19 @@
       </div>
     </section>
 
-    <section class="chapter ov-facts" id="unterwegs" data-mood="platform" aria-labelledby="fakten-titel">
+    <section class="chapter ov-facts" id="unterwegs" data-mood="platform" data-stop="Für die Wartezeit" aria-labelledby="fakten-titel">
+      <div class="wrap">
+        <figure class="pane reveal" data-window data-play data-now="tag">
+          <div class="pane-view" aria-hidden="true">
+            <span class="pane-sky"></span><span class="pane-stars"></span><span class="pane-orb"></span>
+            <i class="pane-layer l1"></i><i class="pane-layer l2"></i><span class="pane-tint"></span><i class="pane-layer l2 lights"></i>
+            <i class="pane-layer l3"></i><i class="pane-layer l4"></i><span class="pane-glass"></span>
+          </div>
+          <figcaption><span>Scroll schneller, dann fährt der Zug schneller.</span>
+            <span class="pane-time" role="group" aria-label="Tageszeit vor dem Fenster"><button type="button" data-time="morgen" aria-pressed="false">Morgen</button><button type="button" data-time="tag" aria-pressed="true">Tag</button><button type="button" data-time="abend" aria-pressed="false">Abend</button><button type="button" data-time="nacht" aria-pressed="false">Nacht</button></span>
+          </figcaption>
+        </figure>
+      </div>
       <div class="wrap facts-grid">
         <div class="facts-copy">
           <p class="kicker reveal">Für die Wartezeit</p>
@@ -322,7 +347,7 @@
       </div>
     </section>
 
-    <section class="chapter ov-free" data-mood="single" aria-labelledby="frei-titel">
+    <section class="chapter ov-free" id="frei" data-mood="single" data-stop="Frei und privat" aria-labelledby="frei-titel">
       <div class="wrap free-grid">
         <div class="free-copy">
           <p class="kicker reveal">Frei und privat</p>
@@ -334,7 +359,7 @@
         </div>
         <dl class="big-numbers" data-stagger>
           <div class="reveal"><dt>Konten, Werbung, Tracker</dt><dd>0</dd></div>
-          <div class="reveal"><dt>Texte für unterwegs, alle offline</dt><dd><span class="odo" data-count="1010">1.010</span></dd></div>
+          <div class="reveal"><dt>automatische Tests, über</dt><dd><span class="odo" data-count="900">900</span></dd></div>
           <div class="reveal"><dt>Android-Version</dt><dd>8+</dd></div>
           <div class="reveal"><dt>Lizenz, freie Software</dt><dd>GPL‑3</dd></div>
         </dl>
@@ -351,7 +376,7 @@
       </div>
     </section>
 
-    <section class="depart wrap" data-mood="night" aria-labelledby="start-titel">
+    <section class="depart wrap" id="einsteigen" data-mood="night" data-stop="Einsteigen" aria-labelledby="start-titel">
       <h2 id="start-titel" class="lines">
         <span class="line"><span>Einsteigen,</span></span>
         <span class="line"><span class="soft">bitte.</span></span>
@@ -368,6 +393,14 @@
         <a href="https://ambivalenton.github.io/open-v/privacy/">Datenschutz</a>
       </div>
     </section>
+
+    <div class="station" data-station data-play aria-hidden="true">
+      <div class="st-train"><img src="/assets/welt/zug.svg" width="940" height="122" alt="" loading="lazy"></div>
+      <i class="st-hall"></i>
+      <div class="st-clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f3f1ea" stroke="#17303f" stroke-width="4"/><g stroke="#15181f"><path d="M50 5v12" stroke-width="4" transform="rotate(0 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(6 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(12 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(18 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(24 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(30 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(36 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(42 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(48 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(54 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(60 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(66 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(72 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(78 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(84 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(90 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(96 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(102 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(108 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(114 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(120 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(126 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(132 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(138 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(144 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(150 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(156 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(162 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(168 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(174 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(180 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(186 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(192 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(198 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(204 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(210 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(216 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(222 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(228 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(234 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(240 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(246 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(252 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(258 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(264 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(270 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(276 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(282 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(288 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(294 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(300 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(306 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(312 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(318 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(324 50 50)"/><path d="M50 5v12" stroke-width="4" transform="rotate(330 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(336 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(342 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(348 50 50)"/><path d="M50 5v4" stroke-width="1.6" transform="rotate(354 50 50)"/></g>
+        <g class="clock-h"><path d="M50 58V24" stroke="#15181f" stroke-width="7"/></g><g class="clock-m"><path d="M50 60V10" stroke="#15181f" stroke-width="5"/></g><g class="clock-s"><path d="M50 64V24" stroke="#d8362c" stroke-width="2"/><circle cx="50" cy="21" r="5" fill="#d8362c"/></g><circle cx="50" cy="50" r="3" fill="#d8362c"/></svg></div>
+      <div class="st-sign"><b>Ö1</b><span>Deine Lieblingsorte</span><strong>fährt ein</strong></div>
+    </div>
   </main>
 
   <footer class="wrap foot">
