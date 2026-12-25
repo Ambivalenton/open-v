@@ -148,7 +148,7 @@ jobs:
             echo
             echo "Build $CODE · [${GITHUB_SHA::7}](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA) · [Alle Änderungen](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CHANGELOG.md)"
           } > "$notes"
-          tools/publish_preview.sh "$APK" "Öpen-V · Vorschau $VERSION (Build $CODE · ${GITHUB_SHA::7})" "$notes"
+          tools/publish_preview.sh "$APK" "Öpen-V · Vorschau vom $(TZ=Europe/Berlin date '+%d.%m., %H:%M') · $VERSION ($CODE · ${GITHUB_SHA::7})" "$notes"
 
       - name: Testberichte bei Fehler sichern
         if: failure()
