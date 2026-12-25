@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Das Kursbuch: Öpen-V zum Lesen. Weiße Schrift auf Schwarz, Bilder im Text, keine Effekte.">
-  <title>Das Kursbuch · Öpen-V zum Lesen</title>
-  <link rel="canonical" href="https://ambivalenton.github.io/open-v/zeitung/">
-  <meta property="og:title" content="Das Kursbuch · Öpen-V zum Lesen">
-  <meta property="og:description" content="Dein Leben als Netzplan. Acht Halte, etwa sechs Minuten.">
+  <meta name="description" content="Öpen-V zum Lesen: Bus und Bahn als eigener Netzplan. Weiße Schrift auf Schwarz, Bilder im Text, keine Effekte.">
+  <title>Öpen-V · Dein Leben als Netzplan</title>
+  <link rel="canonical" href="https://ambivalenton.github.io/open-v/minimal/">
+  <meta property="og:title" content="Öpen-V · Dein Leben als Netzplan">
+  <meta property="og:description" content="Eine freie Android-App für Bus und Bahn, die sich nach deinen Wegen richtet.">
   <link rel="icon" href="/open-v/assets/icon.png" type="image/png">
-  <link rel="preload" href="/assets/fonts/zeitung/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/zeitung/overpass.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/zeitung/handjet.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/zeitung.css?v=dd6377ddae">
+  <link rel="preload" href="/assets/fonts/minimal/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/minimal/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/minimal/handjet.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/minimal.css?v=5cb3e2ff0f">
   <style>
     :root { --druck: #ffb52e; --gleis: calc(var(--rand) * .42); }
     .plakat { margin-top: clamp(30px, 5vw, 60px); max-width: 900px; }
@@ -67,23 +67,17 @@
 <body>
   <a class="sprung" href="#inhalt">Zum Inhalt</a>
   <div class="blatt">
-    <header>
-      <div class="leiste">
-        <nav aria-label="Seiten"><a href="/zeitung/">Titel</a><a href="/allgorithmus/zeitung/">Allgorithmus</a><a href="/open-v/zeitung/" aria-current="page">Öpen‑V</a></nav>
-        <a class="wechsel" href="/open-v/">Mit Effekten</a>
-      </div>
-      <div class="kopf">
-        <p class="satz"><span class="z overpass" style="--st:900;--w:4.475;--l:0.070;--o:0.025;--u:0.015">Kursbuch</span></p>
-        <p class="unterzeile">für alle, die auf den Bus warten</p>
-        <p class="datum"><span>Bus</span><span>Lesezeit etwa sechs Minuten</span><span>Bahn</span></p>
-      </div>
+    <header class="leiste">
+      <a class="marke" href="/minimal/" aria-label="Ambivalenton, zur Übersicht"><img src="/assets/brand-a.png?v=2" width="115" height="96" alt="">mbivalenton</a>
+      <nav aria-label="Apps"><a href="/allgorithmus/minimal/">Allgorithmus</a><a href="/open-v/minimal/" aria-current="page">Öpen‑V</a></nav>
+      <a class="minimal wechsel" href="/open-v/" aria-label="Mit Effekten" title="Mit Effekten"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="5.6"/><path d="M6.6 14.3c-3 2.1-4.8 4.1-4.3 5 .8 1.4 6.7-.9 12.4-4.7s9.5-8 8.7-9.4c-.5-.9-3.1-.3-6.4 1.3"/></svg></a>
     </header>
 
     <main id="inhalt">
       <h1 class="satz plakat"><span class="z overpass" style="--st:200;--w:4.740;--l:0.105;--o:0.025;--u:0.015">Dein Leben</span> <span class="z overpass farbig" style="--st:800;--w:5.790;--l:0.045;--o:0.025;--u:0.205">als Netzplan</span></h1>
       <p class="vorspann">Öpen‑V ist eine freie Android-App für Bus und Bahn. Sie kennt nicht jede Stadt auswendig, aber die Wege, die dir wichtig sind.</p>
 
-      <nav class="tafel" aria-label="In dieser Ausgabe">
+      <nav class="tafel" aria-label="Auf dieser Seite">
         <h2><span>Abfahrt</span><span>Gleis</span></h2>
         <ol>
           <li><a href="#netzplan"><span>0′</span><span>Netzplan</span><span>1</span></a></li>
@@ -202,15 +196,15 @@
           <p class="halt"><time>6′</time>Endstation<span class="gl">Gleis 8</span></p>
           <a class="holen" href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau" aria-label="Öpen-V herunterladen, Vorschau auf GitHub"><span class="satz"><span class="z overpass" style="--st:200;--w:8.835;--l:0.105;--o:0.025;--u:0.140">Nicht zurückbleiben,</span> <span class="z overpass" style="--st:900;--w:2.165;--l:0.075;--o:0.030;--u:0.015">bitte</span></span></a>
           <div class="text">
-            <p class="ende">Ein Tipp auf die Schlagzeile führt zur aktuellen Vorschau auf GitHub. Die APK für Android 8 und neuer liegt ganz unten bei den angehängten Dateien, der <a href="https://github.com/Ambivalenton/open-v">Quellcode</a> gleich daneben.</p>
+            <p class="ende">Ein Tipp auf die Überschrift führt zur aktuellen Vorschau auf GitHub. Die APK für Android 8 und neuer liegt ganz unten bei den angehängten Dateien, der <a href="https://github.com/Ambivalenton/open-v">Quellcode</a> gleich daneben.</p>
           </div>
         </section>
       </div>
     </main>
 
     <footer class="schluss">
-      <p>Dieses Kursbuch ist gesetzt aus <span class="schrift overpass" style="--st:600">Overpass</span>, einer Verwandten der amerikanischen Straßenschilder, dazu <span class="schrift">Newsreader</span>, <span class="schrift handjet">Handjet</span>, <span class="schrift anybody" style="--st:600">Anybody</span>, <span class="schrift playfair" style="--op:60">Playfair</span>, <span class="schrift bricolage" style="--st:600">Bricolage Grotesque</span> und <span class="schrift imbue">Imbue</span>, alle unter der SIL Open Font License.</p>
-      <nav aria-label="Weitere Seiten"><a href="/open-v/">Mit Effekten</a><a href="/zeitung/">Titelseite</a><a href="/allgorithmus/zeitung/">Allgorithmus</a><a href="/impressum/?zeitung">Impressum</a><a href="/datenschutz/?zeitung">Datenschutz</a></nav>
+      <p>Die Schriften heißen <span class="schrift overpass" style="--st:600">Overpass</span>, einer Verwandten der amerikanischen Straßenschilder, dazu <span class="schrift">Newsreader</span>, <span class="schrift handjet">Handjet</span>, <span class="schrift anybody" style="--st:600">Anybody</span>, <span class="schrift playfair" style="--op:60">Playfair</span>, <span class="schrift bricolage" style="--st:600">Bricolage Grotesque</span> und <span class="schrift imbue">Imbue</span>, alle unter der SIL Open Font License.</p>
+      <nav aria-label="Weitere Seiten"><a href="/open-v/">Mit Effekten</a><a href="/minimal/">Übersicht</a><a href="/allgorithmus/minimal/">Allgorithmus</a><a href="/impressum/?minimal">Impressum</a><a href="/datenschutz/?minimal">Datenschutz</a></nav>
     </footer>
   </div>
 </body>
