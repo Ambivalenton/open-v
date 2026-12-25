@@ -4,11 +4,9 @@
 
 **Erik Tomczyk**
 Entwicklername: Ambivalenton
+E-Mail: [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com)
 
-### Kontakt
-
-[oepenvapp@gmail.com](mailto:oepenvapp@gmail.com)
-Für Support, Rückmeldungen und Fragen zum Datenschutz.
+Schreib gern bei Fragen zur App, für Rückmeldungen oder zum Datenschutz.
 
 ### Im Netz
 

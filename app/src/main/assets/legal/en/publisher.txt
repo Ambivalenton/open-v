@@ -4,11 +4,9 @@
 
 **Erik Tomczyk**
 Developer name: Ambivalenton
+Email: [oepenvapp@gmail.com](mailto:oepenvapp@gmail.com)
 
-### Contact
-
-[oepenvapp@gmail.com](mailto:oepenvapp@gmail.com)
-For support, feedback and privacy questions.
+Feel free to write with questions about the app, feedback or privacy matters.
 
 ### Online
 
