@@ -8,9 +8,15 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.unit.dp
 import dev.ambivalenton.openv.data.model.*
+import dev.ambivalenton.openv.ui.theme.LivingSurface
+import dev.ambivalenton.openv.ui.theme.LivingTones
 import dev.ambivalenton.openv.ui.theme.drawSeam
 import dev.ambivalenton.openv.ui.theme.drawWeave
+import dev.ambivalenton.openv.ui.theme.goldGlint
+import dev.ambivalenton.openv.ui.theme.livingRim
 import dev.ambivalenton.openv.ui.theme.ornateGilt
+import dev.ambivalenton.openv.ui.theme.pearlRim
+import dev.ambivalenton.openv.ui.theme.seamGold
 import dev.ambivalenton.openv.ui.theme.tintedShade
 import kotlin.math.max
 import kotlin.math.min
@@ -23,7 +29,7 @@ import kotlin.math.roundToInt
  * letterpress rings, a terminal frame or a Swiss grid. Everything is static vector drawing; quiet mode
  * keeps outlines and fills, drops glows, sheens and textures.
  */
-internal enum class PlanFinish { PLAIN, GLASS, AURORA, NEON, PIXEL, BRUTAL, CLAY, CHROME, SOFT, PAPER, STITCH, OUTLINE, PRINT, TERMINAL, SWISS }
+internal enum class PlanFinish { PLAIN, GLASS, AURORA, NEON, PIXEL, BRUTAL, CLAY, CHROME, SOFT, PAPER, STITCH, OUTLINE, PRINT, TERMINAL, SWISS, PEARL, GLAZE, SKY }
 
 /** The finish of the active design: its design language first, else its design-language collection. */
 internal fun planFinishFor(theme: AppTheme?): PlanFinish {
@@ -44,6 +50,9 @@ internal fun planFinishFor(theme: AppTheme?): PlanFinish {
         DesignLanguage.EDITORIAL, DesignLanguage.INK -> PlanFinish.PRINT
         DesignLanguage.TERMINAL -> PlanFinish.TERMINAL
         DesignLanguage.SWISS -> PlanFinish.SWISS
+        DesignLanguage.PEARL -> PlanFinish.PEARL
+        DesignLanguage.GLAZE -> PlanFinish.GLAZE
+        DesignLanguage.SKY -> PlanFinish.SKY
         DesignLanguage.FLAT, DesignLanguage.BENTO -> PlanFinish.PLAIN
         DesignLanguage.MATERIAL -> when (theme.themeLanguage) {
             ThemeLanguage.NEO_BRUTAL -> PlanFinish.BRUTAL
@@ -62,6 +71,8 @@ internal data class PlanInk(val paper: Color, val ink: Color, val background: Co
     val tertiary: Color, val outline: Color, val dark: Boolean, val quiet: Boolean,
     /** The gold or silver of an ornamental design: its sheet gets a gilded rim instead of a chrome one. */
     val metal: Color? = null)
+
+private fun PlanInk.living(language: DesignLanguage) = LivingTones(language, dark, paper.compositeOver(background), primary, secondary)
 
 /** A blur-free soft shadow: widening, fading copies that reach equally far beyond every edge, close enough to show no rings. */
 private fun DrawScope.softShadow(outline: Outline, color: Color, dx: Float, dy: Float, spread: Float, least: Int = 5) {
@@ -91,6 +102,8 @@ internal fun DrawScope.drawSheetUnder(finish: PlanFinish, outline: Outline, c: P
             translate(7 * u, 8 * u) { drawOutline(outline, lerp(c.background, c.secondary, if (c.dark) .34f else .26f)) }
             translate(3.5f * u, 4 * u) { drawOutline(outline, lerp(c.background, c.primary, if (c.dark) .28f else .2f)) }
         }
+        PlanFinish.PEARL, PlanFinish.GLAZE -> if (!c.quiet) softShadow(outline, Color.Black.copy(alpha = if (c.dark) .45f else .13f), 0f, 5 * u, 10 * u)
+        PlanFinish.SKY -> if (!c.quiet) softShadow(outline, c.primary.copy(alpha = if (c.dark) .34f else .22f), 0f, 7 * u, 13 * u)
         PlanFinish.STITCH -> if (!c.quiet) softShadow(outline, Color.Black.copy(alpha = if (c.dark) .4f else .14f), 0f, 4 * u, 8 * u)
         else -> Unit
     }
@@ -154,6 +167,16 @@ internal fun DrawScope.drawSheetOver(finish: PlanFinish, outline: Outline, c: Pl
             drawOutline(outline, Brush.verticalGradient(listOf(Color.White.copy(alpha = if (c.dark) .6f else .95f),
                 lerp(c.ink, c.paper, .55f), Color.White.copy(alpha = if (c.dark) .35f else .8f))), style = Stroke(2.4f * u))
             drawOutline(outline, c.ink.copy(alpha = .25f), style = Stroke(.7f * u))
+        }
+        PlanFinish.PEARL, PlanFinish.GLAZE, PlanFinish.SKY -> {
+            val tones = c.living(when (finish) { PlanFinish.PEARL -> DesignLanguage.PEARL; PlanFinish.GLAZE -> DesignLanguage.GLAZE; else -> DesignLanguage.SKY })
+            // The sheet is a large surface of the same material, standing in the middle of the page.
+            if (!c.quiet) clipPath(path) {
+                // The plan draws its sheet larger than its own box: the outline says how large.
+                val sheet = path.getBounds()
+                LivingSurface(tones, sheet.size, density).run { draw(Offset(0f, sheet.height * .8f), Size(sheet.width, sheet.height * 2.6f)) }
+            }
+            drawOutline(outline, livingRim(tones), style = Stroke(1.5f * u))
         }
         PlanFinish.SOFT -> drawOutline(outline, Brush.linearGradient(listOf(Color.White.copy(alpha = if (c.dark) .08f else .8f),
             Color.Black.copy(alpha = if (c.dark) .3f else .06f)), Offset.Zero, Offset(w, h)), style = Stroke(u))
@@ -290,6 +313,29 @@ internal fun Modifier.stationBody(finish: PlanFinish, shape: Shape, fill: Color,
                 drawOutline(outline, fill)
                 if (!c.quiet) clipPath(path) { drawWeave(Color.Black.copy(alpha = .06f), max(2 * u, w / 16f)) }
                 drawSeam(outline, lerp(fill, if (fill.luminance() > .45f) Color.Black else Color.White, .7f).copy(alpha = .85f), max(3 * u, w * .1f), 1.2f * u)
+            }
+            PlanFinish.PEARL -> {
+                drop()
+                val film = pearlRim(LivingTones(DesignLanguage.PEARL, c.dark, fill, fill, c.secondary))
+                drawOutline(outline, fill)
+                if (!c.quiet) clipPath(path) {
+                    drawRect(Brush.linearGradient(film.map { it.copy(alpha = .5f) }, Offset.Zero, Offset(w, h)))
+                    drawRect(Brush.linearGradient(listOf(Color.White.copy(alpha = .5f), Color.White.copy(alpha = 0f)), Offset.Zero, Offset(w * .55f, h * .7f)))
+                }
+                drawOutline(outline, Brush.linearGradient(listOf(Color.White.copy(alpha = .95f)) + film, Offset.Zero, Offset(w, h)), style = Stroke(1.6f * u))
+            }
+            PlanFinish.GLAZE -> {
+                val tones = LivingTones(DesignLanguage.GLAZE, c.dark, fill, c.primary, c.secondary)
+                drop()
+                drawOutline(outline, if (c.quiet) Brush.verticalGradient(listOf(fill, fill)) else
+                    Brush.verticalGradient(0f to lerp(fill, Color.White, .34f), .42f to fill, 1f to lerp(fill, Color.Black, .20f)))
+                drawOutline(outline, goldGlint(seamGold(tones), .3f, Offset.Zero, Offset(w, h)), style = Stroke(1.8f * u))
+            }
+            PlanFinish.SKY -> {
+                if (!c.quiet) drawCircle(Brush.radialGradient(listOf(fill.copy(alpha = .38f), Color.Transparent), center, max(w, h) * .85f), max(w, h) * .85f)
+                drawOutline(outline, if (c.quiet) Brush.verticalGradient(listOf(fill, fill)) else
+                    Brush.verticalGradient(0f to lerp(fill, c.background.copy(alpha = 1f), if (c.dark) .34f else .12f), .7f to fill, 1f to lerp(fill, Color.White, .30f)))
+                drawOutline(outline, Brush.verticalGradient(listOf(Color.White.copy(alpha = .22f), lerp(fill, Color.White, .7f))), style = Stroke(1.4f * u))
             }
             PlanFinish.OUTLINE -> {
                 drawOutline(outline, c.paper.copy(alpha = 1f))

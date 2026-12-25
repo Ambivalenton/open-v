@@ -36,7 +36,9 @@ import kotlin.math.min
     /** Build 139: how much of a floating pane covers (1 = closed milky glass; the navigation bar lets a little through). */
     val pane:Float=1f,
     /** Build 141 · "Lichtspuren": glass edges catch the coloured light behind them. */
-    val edgeLight:Boolean=false) {
+    val edgeLight:Boolean=false,
+    /** The plain colour of cards, under the living materials. */
+    val container:Color=surface) {
     val spec get()=language.spec
     val active get()=language!=DesignLanguage.MATERIAL
     /** Hard offset shadows: black ink on light designs, the accent on dark ones (expressionist colour shadow). */
@@ -51,7 +53,7 @@ import kotlin.math.min
     return scheme.languageInk(visuals.language,quiet,pane!=null,pane ?: 1f,lit)
 }
 fun ColorScheme.languageInk(language:DesignLanguage,quiet:Boolean=false,floating:Boolean=false,pane:Float=1f,edgeLight:Boolean=false)=LanguageInk(language,background.luminance()<.3f,
-    background,surface,primary,secondary,tertiary,onSurface,outline,outlineVariant,quiet,floating,pane,edgeLight)
+    background,surface,primary,secondary,tertiary,onSurface,outline,outlineVariant,quiet,floating,pane,edgeLight,surfaceContainer.compositeOver(background))
 
 /**
  * Build 137 · true inside a surface that floats above other content: the pinned journey card (it stays on top while
@@ -100,6 +102,7 @@ fun LanguageInk.fill(base:Color):Color=when(spec.fill) {
 fun LanguageInk.border():BorderStroke?=when(language) {
     // Build 135: a gilded rim, light catching the metal top left.
     DesignLanguage.ORNATE->BorderStroke(spec.border.dp,ornateGilt(ornateMetal(primary,secondary)))
+    DesignLanguage.PEARL,DesignLanguage.GLAZE,DesignLanguage.SKY->BorderStroke(spec.border.dp,livingRim(livingTones()))
     DesignLanguage.MATERIAL,DesignLanguage.FLAT,DesignLanguage.SOFT,DesignLanguage.CLAY,DesignLanguage.SWISS,
     DesignLanguage.PAPER,DesignLanguage.EDITORIAL,DesignLanguage.TERMINAL,DesignLanguage.STITCH->null
     // Build 141: the light behind "Lichtspuren" catches in the edge; the other glass shows a faint prismatic tint.
@@ -139,6 +142,9 @@ fun Modifier.languageShadow(shape:Shape,ink:LanguageInk,lifted:Boolean=true):Mod
         // Build 142: the tube glows twice – close in its own colour, wide and faint in the second one.
         LanguageShadow.GLOW->dropShadow(shape,Shadow(radius=26.dp,color=ink.secondary.copy(alpha=if(ink.dark).16f else .10f)))
             .dropShadow(shape,Shadow(radius=12.dp,color=ink.primary.copy(alpha=if(ink.dark).40f else .24f)))
+        // The horizon shines out below the surface; a dark contact shadow keeps it lying on the page.
+        LanguageShadow.DAWN->dropShadow(shape,Shadow(radius=24.dp,offset=DpOffset(0.dp,9.dp),color=ink.primary.copy(alpha=if(ink.dark).20f else .16f)))
+            .dropShadow(shape,Shadow(radius=8.dp,offset=DpOffset(0.dp,3.dp),color=Color.Black.copy(alpha=if(ink.dark).38f else .07f)))
         LanguageShadow.LAYERED->drawWithCache {
             val outline=shape.createOutline(size,layoutDirection,this)
             val back=lerp(ink.background,ink.secondary,if(ink.dark).30f else .22f)
@@ -161,6 +167,7 @@ fun Modifier.hardShadow(shape:Shape,color:Color,offsetDp:Float):Modifier=drawWit
 /** Inner effects drawn above the fill and below the content: sheen, clay light, stripes and rules. */
 fun Modifier.languageInnerMaterial(shape:Shape,ink:LanguageInk):Modifier {
     if(!ink.active) return this
+    if(ink.language.living) return if(ink.quiet) this else livingMaterial(shape,ink.livingTones())
     val inner=if(!ink.quiet && ink.spec.shadow==LanguageShadow.CLAY) this
         .innerShadow(shape,Shadow(radius=10.dp,offset=DpOffset(0.dp,5.dp),color=Color.White.copy(alpha=if(ink.dark).10f else .55f)))
         .innerShadow(shape,Shadow(radius=12.dp,offset=DpOffset(0.dp,(-5).dp),color=Color.Black.copy(alpha=if(ink.dark).30f else .08f)))
@@ -250,6 +257,7 @@ internal fun DrawScope.drawBackdropMotif(backdrop:LanguageBackdrop,bg:Color,prim
             val bite=Path().apply {addOval(Rect(c+Offset(r*.42f,-r*.18f),r*.92f))}
             drawPath(Path.combine(PathOperation.Difference,moon,bite),primary.copy(alpha=if(dark).14f else .10f))
         }
+        LanguageBackdrop.LIVING->Unit
         LanguageBackdrop.MEDALLION->drawMedallion(ornateMetal(primary,secondary),dark)
         LanguageBackdrop.SHAPES->drawBauhausShapes(bg,primary,secondary,dark)
         LanguageBackdrop.DOTS->{
@@ -302,6 +310,8 @@ internal fun DrawScope.drawLanguageHeader(theme:AppTheme,ink:LanguageInk,top:Flo
             Offset(0f,bottom-2.dp.toPx()),Size(w,2.dp.toPx()))
         LanguageHeader.DASHED->drawLine(ink.primary.copy(alpha=.8f).rule(),Offset(0f,bottom-1.dp.toPx()),Offset(w,bottom-1.dp.toPx()),1.dp.toPx(),
             pathEffect=PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(),4.dp.toPx())))
+        LanguageHeader.LIVING->if(ink.quiet) drawLine(ink.outlineVariant.rule(),Offset(0f,bottom-.5.dp.toPx()),Offset(w,bottom-.5.dp.toPx()),1.dp.toPx())
+            else drawLivingHeaderRule(ink.livingTones(),ruleAlpha)
         LanguageHeader.GLASS->{
             drawRect(ink.glassHeaderMaterial(),Offset(0f,0f),Size(w,h))
             drawLine(Color.White.copy(alpha=if(ink.dark).14f else .8f).rule(),Offset(0f,bottom-.5.dp.toPx()),Offset(w,bottom-.5.dp.toPx()),1.dp.toPx())
@@ -747,6 +757,7 @@ internal fun DrawScope.drawThemeGround(theme:AppTheme?,bg:Color,primary:Color,se
     drawRect(Brush.linearGradient(listOf(lerp(bg,if(dark) primary else Color.White,if(dark) .045f else .3f),bg,
         lerp(bg,secondary,if(dark) .07f else .06f)),Offset.Zero,Offset(w*.7f,h)))
     if(theme==null) return
+    if(theme.language.living) {drawLivingGround(LivingTones(theme.language,dark,bg,primary,secondary),bg,drift);return}
     if(theme.language==DesignLanguage.GLASS) {
         val field=theme.glassField
         translate(-drift*w*.04f,0f) {

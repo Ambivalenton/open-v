@@ -188,10 +188,10 @@ internal fun appThemePlanLook(t: AppTheme): NetworkPlanLook {
             ThemeTexture.EXPRESSION, ThemeTexture.SURREAL, ThemeTexture.WATERCOLOR, ThemeTexture.POP_ART) ||
             group == AppThemeGroup.SEASONS || group == AppThemeGroup.ART -> PlanStroke.BRUSH
         t in neonThemes || t.texture == ThemeTexture.SCANLINES || language == DesignLanguage.NEON || language == DesignLanguage.AURORA ||
-            themeLanguage == ThemeLanguage.GLOW_EDGE -> PlanStroke.GLOW
+            language == DesignLanguage.SKY || themeLanguage == ThemeLanguage.GLOW_EDGE -> PlanStroke.GLOW
         t.texture in setOf(ThemeTexture.CIRCUITS, ThemeTexture.BLUEPRINT) || t in setOf(AppTheme.ARCH_DRAFT, AppTheme.BLUEPRINT,
             AppTheme.COPPER_CIRCUIT) || language == DesignLanguage.TERMINAL -> PlanStroke.TRACE
-        t.glassOpacity < 1f || group == AppThemeGroup.GLASS || language == DesignLanguage.GLASS || language == DesignLanguage.CHROME -> PlanStroke.GLASS
+        t.glassOpacity < 1f || group == AppThemeGroup.GLASS || language == DesignLanguage.GLASS || language == DesignLanguage.CHROME || language == DesignLanguage.PEARL -> PlanStroke.GLASS
         group in setOf(AppThemeGroup.PAPER, AppThemeGroup.CAFE) || t.texture in setOf(ThemeTexture.KRAFT,
             ThemeTexture.PAPER, ThemeTexture.COLLAGE, ThemeTexture.NEWSPRINT, ThemeTexture.POSTCARD) ||
             language == DesignLanguage.EDITORIAL || language == DesignLanguage.PAPER || themeLanguage == ThemeLanguage.OUTLINE -> PlanStroke.SKETCH
@@ -327,6 +327,9 @@ internal fun appThemeNetworkLook(theme: dev.ambivalenton.openv.data.model.AppThe
         DesignLanguage.STITCH -> NetworkPlanLook(null, palette, 1.35f, corner, line = LineStyle.STITCH, station = StationMark.FAVORITE)
         DesignLanguage.BENTO, DesignLanguage.FLAT -> NetworkPlanLook(null, palette, 1.2f, corner, station = StationMark.FAVORITE)
         DesignLanguage.MATERIAL -> NetworkPlanLook(null, palette, 1.05f, corner, casing = LineCasing.PAPER, station = StationMark.ACCENT_RING)
+        DesignLanguage.PEARL -> NetworkPlanLook(null, palette, 1.2f, corner, casing = LineCasing.PAPER, sheen = true, station = StationMark.FAVORITE)
+        DesignLanguage.GLAZE -> NetworkPlanLook(null, palette, 1.3f, corner, casing = LineCasing.PAPER, station = StationMark.FAVORITE)
+        DesignLanguage.SKY -> NetworkPlanLook(null, palette, 1f, corner, line = LineStyle.GLOW, station = StationMark.FAVORITE)
         // Build 135: double lines like inlaid gold, ringed stations.
         DesignLanguage.ORNATE -> NetworkPlanLook(null, palette, 1.15f, corner, line = LineStyle.DOUBLE, station = StationMark.ACCENT_RING)
     }

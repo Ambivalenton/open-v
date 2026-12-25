@@ -34,6 +34,9 @@ private val groupDisplays: Map<AppThemeGroup, BoardDesign> = mapOf(
     AppThemeGroup.ORNATE to BoardDesign.NIXIE,
     AppThemeGroup.OUTLINE to BoardDesign.SIXTEEN_SEGMENT,
     AppThemeGroup.PAPER to BoardDesign.E_PAPER,
+    AppThemeGroup.PEARL to BoardDesign.VFD,
+    AppThemeGroup.KINTSUGI to BoardDesign.SPLIT_FLAP,
+    AppThemeGroup.SKY to BoardDesign.MODERN_MATRIX,
     AppThemeGroup.PETS to BoardDesign.COLOR_E_PAPER,
     AppThemeGroup.PLAY to BoardDesign.LAMP_MATRIX,
     AppThemeGroup.PRINT to BoardDesign.E_PAPER,
@@ -116,6 +119,10 @@ private val themeDisplays: Map<AppTheme, BoardDesign> = listOf(
     themes(BoardDesign.SEVEN_SEGMENT, AppTheme.MINERAL_TITANIUM), themes(BoardDesign.PLASMA, AppTheme.MINERAL_BASALT),
     themes(BoardDesign.MODERN_MATRIX, AppTheme.MINERAL_OBSIDIAN), themes(BoardDesign.NIXIE, AppTheme.MINERAL_AGATE, AppTheme.MINERAL_ROSEGOLD),
     themes(BoardDesign.E_PAPER, AppTheme.MINERAL_CARRARA), themes(BoardDesign.COLOR_E_PAPER, AppTheme.MINERAL_TERRAZZO),
+    // Living materials
+    themes(BoardDesign.COLOR_E_PAPER, AppTheme.PEARL_OPAL, AppTheme.GLAZE_SAKURA), themes(BoardDesign.PLASMA, AppTheme.PEARL_SCARAB),
+    themes(BoardDesign.NIXIE, AppTheme.GLAZE_TENMOKU), themes(BoardDesign.LAMP_MATRIX, AppTheme.SKY_MIDNIGHTSUN),
+    themes(BoardDesign.RGB_LED, AppTheme.SKY_ALPENGLOW),
     // Nature
     themes(BoardDesign.FLIP_DOT, AppTheme.CLAY_MOSAIC), themes(BoardDesign.LAMP_MATRIX, AppTheme.FIREFLY_NIGHT),
     themes(BoardDesign.TRAM_ROLLSIGN, AppTheme.FOREST), themes(BoardDesign.SPLIT_FLAP, AppTheme.SUNSET_POSTCARD),

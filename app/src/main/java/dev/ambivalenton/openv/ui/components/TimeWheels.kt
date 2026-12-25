@@ -149,6 +149,7 @@ enum class RollerSkin(
     BRUTAL(0f, .86f, false), SWISS(0f, .74f, false), EDITORIAL(0f, .84f, false), OUTLINE(.4f, .84f, true), TILE(0f, .86f, false),
     TONAL(.5f, .84f, true), JAPANDI(0f, .8f, false), ORGANIC(1.2f, .84f, true), INK(0f, .9f, false), CHROME(.45f, .84f, true),
     PAPER(0f, .86f, false), STITCH(.3f, .86f, true), PIXEL(0f, .88f, false),
+    PEARL(.9f, .84f, true), GLAZE(.3f, .84f, false), SKY(.7f, .82f, true),
 }
 
 /** The skin of a design: its own collection language first, then its design language. */
@@ -185,6 +186,9 @@ fun rollerSkin(theme: AppTheme?): RollerSkin {
         // Build 135: gilded wheels for the ornaments.
         DesignLanguage.ORNATE -> RollerSkin.CHROME
         DesignLanguage.PIXEL -> RollerSkin.PIXEL
+        DesignLanguage.PEARL -> RollerSkin.PEARL
+        DesignLanguage.GLAZE -> RollerSkin.GLAZE
+        DesignLanguage.SKY -> RollerSkin.SKY
         else -> RollerSkin.MATERIAL
     }
 }
@@ -395,6 +399,10 @@ internal data class RollerColors(val ink: Color, val faint: Color, val accent: C
                 }
                 RollerSkin.PAPER -> base.copy(lens = s.surface, lensInk = s.primary, edge = s.outlineVariant)
                 RollerSkin.STITCH -> base.copy(edge = s.primary)
+                // The living materials: a drop of nacre, a glazed tile with a gold rim, a window on the horizon.
+                RollerSkin.PEARL -> base.copy(lens = s.surfaceContainerHighest, lensInk = s.onSurface, edge = s.secondary)
+                RollerSkin.GLAZE -> base.copy(lens = s.primaryContainer, lensInk = s.onSurface, edge = s.secondary)
+                RollerSkin.SKY -> base.copy(lens = s.surfaceContainer, lensInk = s.onSurface, edge = s.secondary)
                 RollerSkin.PIXEL -> base.copy(lens = s.primary, lensInk = s.onPrimary, edge = s.onSurface)
             }
         }
@@ -481,7 +489,7 @@ internal fun DrawScope.drawRollerColon(look: WheelLook, colors: RollerColors, am
             WheelLook.MODERN -> when (skin) {
                 RollerSkin.BRUTAL, RollerSkin.TILE, RollerSkin.SWISS, RollerSkin.INK, RollerSkin.PIXEL ->
                     drawRect(if (skin == RollerSkin.SWISS) colors.accent else colors.ink, p - Offset(r, r), Size(2 * r, 2 * r), alpha = amount)
-                RollerSkin.GLASS, RollerSkin.AURORA -> {
+                RollerSkin.GLASS, RollerSkin.AURORA, RollerSkin.PEARL, RollerSkin.SKY -> {
                     drawCircle(colors.accent, r * 2.2f, p, alpha = .16f * amount)
                     drawCircle(colors.ink, r, p, alpha = amount)
                 }
