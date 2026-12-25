@@ -100,6 +100,9 @@ import dev.ambivalenton.openv.localization.tr
                     PinnedJourneyBriefView(brief, nextColor, arrivalColor, expanded = false, now = now)
                 }
 
+                JourneyExitHint(session, focus)
+                ExitQuestion(now, session)
+
                 val quietStatus = navigationError ?: if (state.status == PinnedTrackingStatus.PAUSED)
                     tr("Reisebegleitung pausiert") else summary.notice?.takeIf { alert == null }
                 if (!quietStatus.isNullOrBlank()) Text(quietStatus, Modifier.fillMaxWidth().testTag("card-status"),

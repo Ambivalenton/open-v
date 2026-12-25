@@ -276,6 +276,7 @@ private fun RouteSegment(rail: TimelineRail, index: Int, segment: TripSegment, s
             }
             // Build 154: a platform the operator changed is marked, with the former one, never just the new number.
             segment.departurePlatformChange(index)?.let { PlatformChangeTag(it) }
+            ExitTipLine(segment, boarding = true)
             if (segment.stops.size > 2)
                 RailToggle(
                     stopsExpanded,

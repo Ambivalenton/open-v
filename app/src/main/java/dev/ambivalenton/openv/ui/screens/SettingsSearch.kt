@@ -56,6 +56,9 @@ fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
         listOf("filter", "verkehrsmittel", "bus", "bahn", "zug", "ice", "fernverkehr", "tram", "straßenbahn", "u-bahn", "transport", "modes", "long distance")),
     SettingsSearchEntry("Vorlauf bis zur Abfahrt", SettingsPage.SEARCH, listOf("puffer", "vorlauf", "buffer", "zeit bis zur abfahrt", "lead time")),
     SettingsSearchEntry("Fahrplanhinweise", SettingsPage.JOURNEY, listOf("hinweis", "hinweise", "ausgeblendet", "notice", "notices", "wieder einblenden")),
+    SettingsSearchEntry("Treppen merken", SettingsPage.JOURNEY,
+        listOf("treppe", "treppen", "aufzug", "rolltreppe", "ausstieg", "einsteigen", "vorn", "hinten", "gleis", "bahnsteig", "stairs", "exit", "platform"),
+        anchor = "platform-exits"),
     // Build 170: the journey companion and the departures in pages of their own.
     SettingsSearchEntry("Unterwegs", SettingsPage.JOURNEY,
         listOf("unterwegs", "reisebegleitung", "begleitung", "alternative", "alternativen", "angepinnt", "companion", "on the way", "alternatives")),

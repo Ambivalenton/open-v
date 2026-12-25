@@ -391,7 +391,7 @@ class LocationRepository(private val store: androidx.datastore.core.DataStore<St
     suspend fun setLauncherLogo(logo:AppLogo)=updateData{it.copy(launcherLogo=logo.currentReplacement())}
     suspend fun replaceFromBackup(imported:StoredState,token:String)=updateData {old->
         // Build 117: own punctuality reports stay on this device and are kept across an import.
-        imported.copy(presence=old.presence,departureBoard=DepartureBoardState(),launchFeedback=null,reliability=old.reliability,
+        imported.copy(presence=old.presence,departureBoard=DepartureBoardState(),launchFeedback=null,reliability=old.reliability,platformExits=old.platformExits,
             lastImportToken=token,settings=normalizePreferences(imported.settings))
     }
 
@@ -424,6 +424,16 @@ class LocationRepository(private val store: androidx.datastore.core.DataStore<St
         if(next==old.reliability) old else old.copy(reliability=next)
     }
     suspend fun clearPunctuality() = updateData {if(it.reliability.isEmpty && it.reliability.reported.isEmpty()) it else it.copy(reliability=dev.ambivalenton.openv.data.reliability.ReliabilityMemory())}
+    /** Rides the companion saw ending; nothing is written while the function is off or there is nothing to ask. */
+    suspend fun noteAlighted(places:List<ExitPlace>,stillAboard:Set<String>) = updateData {old->
+        if(!old.settings.rememberExits) return@updateData old
+        val next=places.fold(old.platformExits.stillAboard(stillAboard)) {memory,place->memory.alighted(place)}
+        if(next==old.platformExits) old else old.copy(platformExits=next)
+    }
+    suspend fun answerExit(report:ExitReport) = updateData {it.copy(platformExits=it.platformExits.answered(report))}
+    suspend fun skipExit(place:ExitPlace) = updateData {it.copy(platformExits=it.platformExits.skip(place))}
+    suspend fun removeExit(place:ExitPlace) = updateData {it.copy(platformExits=it.platformExits.without(place))}
+    suspend fun clearExits() = updateData {it.copy(platformExits=PlatformExitMemory())}
     /** Build 115 · foreground time counts towards the first hours of hints. */
     suspend fun addGestureHintUse(millis:Long,now:Long) = updateData {it.copy(gestureHints=it.gestureHints.used(millis,now))}
     suspend fun restartOnboarding() = updateData {it.copy(onboardingVersion=0,onboardingDraft=null)}

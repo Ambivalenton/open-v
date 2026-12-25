@@ -82,6 +82,7 @@ import dev.ambivalenton.openv.ui.components.*
                     // Build 138: already under way before the pinned ride leaves? Asked here as on the card.
                     state.earlyBoarding?.takeIf {onEarlyBoarding!=null}?.let {early->session.trip.segments.getOrNull(early.rideIndex)?.let {ride->
                         dev.ambivalenton.openv.ui.components.EarlyBoardingQuestion(ride) {onEarlyBoarding?.invoke(it)}}}
+                    dev.ambivalenton.openv.ui.components.JourneyExitHint(session,focus)
                     PinnedAlternativesSection(alternative,onCompare=::compare,onRefresh=onResume)
                     if(session.trip.waypoints.isNotEmpty()) Text(tr("Zwischenstopps: %1\$s",session.trip.waypoints.joinToString(" → ") {it.name}),
                         style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary)

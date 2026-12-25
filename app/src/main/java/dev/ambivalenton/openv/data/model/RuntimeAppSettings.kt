@@ -98,6 +98,8 @@ data class AppSettings(
      * the device (LearnedTimetable) and shown without a connection. Off deletes what was remembered.
      */
     val learnTimetable: Boolean = true,
+    /** "Treppen merken": where the person got off and how far the stairs were (see PlatformExits.kt). */
+    val rememberExits: Boolean = true,
     /** Build 136 · "App-Baukasten": pages and their blocks, shown or hidden, in the person's order. */
     val layout: AppLayout = AppLayout(),
     /** Shared backdrop in older versions. Used until the day or night backdrop is set separately. */

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package dev.ambivalenton.openv.data.repository
 
+import dev.ambivalenton.openv.data.model.PlatformExitMemory
 import dev.ambivalenton.openv.data.model.StoredState
 import dev.ambivalenton.openv.data.model.SearchHistory
 import dev.ambivalenton.openv.data.model.TimetableProfile
@@ -13,4 +14,6 @@ internal fun portableBackup(state: StoredState): StoredState = state.copy(
     settings = TimetableProfile.normalize(state.settings),
     // Build 117: own punctuality reports never leave the device, not even in a backup file.
     reliability = ReliabilityMemory(),
+    // The remembered stairs tell which stations someone uses: they stay on the device as well.
+    platformExits = PlatformExitMemory(),
 )

@@ -306,6 +306,8 @@ data class StoredState(
     val gestureHints:GestureHintProgress=GestureHintProgress(),
     /** Build 117 · own punctuality reports for the reliability estimate; local only, never in backups. */
     val reliability:dev.ambivalenton.openv.data.reliability.ReliabilityMemory=dev.ambivalenton.openv.data.reliability.ReliabilityMemory(),
+    /** Where the stairs were on the platforms the person got off at; local only, never in backups. */
+    val platformExits:PlatformExitMemory=PlatformExitMemory(),
     val personalThemes:List<PersonalTheme> = emptyList(),
     val personalThemesIntroduced:Boolean=false,
     val launcherLogo:AppLogo?=null,

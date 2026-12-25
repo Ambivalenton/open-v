@@ -22,6 +22,7 @@ Diese Erklärung gilt für die Android-App Öpen-V (dev.ambivalenton.openv). Bei
 | Einstellungen, persönliche Themes, App-Logo, Einrichtungsentwurf und abgeschlossene Bedienhinweise | Darstellung und Einrichtung beibehalten. Bis zum Zurücksetzen oder Löschen. |
 | Suchverlauf mit bis zu 50 zusammengefassten Suchwegen; Vormerkungen; Haltestellen-Liste und letzte Abfahrten | Häufige Wege und Abfahrten wiederfinden; bereits gesuchte Orte stehen in den Ortsvorschlägen vorn (nur auf dem Gerät). Bis zum Löschen, Überschreiben oder Ablauf; Vormerkungen nur bis zur bekannten Abfahrt. |
 | Textchronik und Zähler für die erste Nutzungswoche | Bereits gelesene Beiträge und Bedienungstipps anzeigen. Lokal, ohne Nutzungsanalyse. |
+| Gemerkte Treppen: Bahnhof, Ankunfts- und Abfahrtsgleis, Linie, Richtung, vorheriger Halt, Zeitpunkt der Angabe sowie deine Antwort zu Zugteil, Ausstiegsseite und Treppe | Den besten Einstieg für die nächste Fahrt nennen. Gespeichert wird erst deine Antwort, höchstens 200 Orte; bis zu drei offene Fragen und 60 übersprungene Orte kommen hinzu. Keine Standortdaten, kein zusätzlicher Abruf, nicht in Sicherungen. Unter Unterwegs → „Treppen merken“ abschaltbar und löschbar; Abschalten allein löscht nichts. |
 | Zuletzt freigegebene Position mit Zeitpunkt und Genauigkeit | Startpunkt und nahe Haltestellen bestimmen. Wird durch neuere Messungen ersetzt; kein fortlaufendes Roh-GPS-Profil. |
 
 Der Favoriten-Umkreis und die Netzplan-Richtung werden mit bereits vorhandenen Positionsdaten lokal berechnet. Dafür entstehen keine zusätzlichen Geofences oder Empfänger. Der gebündelte Haltestellenkatalog wird lokal entpackt und durchsucht; Eingaben gehen dabei nicht an DELFI. Eine zusätzlich gestartete Online-Suche bleibt davon unabhängig.
@@ -117,7 +118,7 @@ Externe Anbieter verarbeiten Daten in eigener Verantwortung. Das kann auch auße
 
 Unter den gesetzlichen Voraussetzungen hast du Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit. Eine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Gegen Verarbeitungen auf Grundlage berechtigter Interessen steht dir ein Widerspruchsrecht zu. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa der [Landesbeauftragten für Datenschutz und Informationsfreiheit NRW](https://www.ldi.nrw.de/).
 
-- Favoriten und Haltestellen einzeln entfernen; Suchverlauf unter Daten & Sicherung leeren.
+- Favoriten und Haltestellen einzeln entfernen; Suchverlauf unter Daten & Sicherung leeren; gemerkte Treppen unter Unterwegs löschen.
 - Standort, Benachrichtigungen und Overlay-Erlaubnis in Android entziehen.
 - Alle privaten Daten und Caches über Android → Apps → Öpen-V → Speicher → Daten löschen entfernen oder die App deinstallieren.
 - Eigene Sicherungen separat löschen. Technische Protokolle externer Anbieter bleiben von einer lokalen Löschung unberührt; wende dich dafür an den jeweiligen Anbieter.

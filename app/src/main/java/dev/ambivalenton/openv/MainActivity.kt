@@ -890,7 +890,11 @@ private fun OpenVNavigation(
                 }
             }
     }
+    val exitActions=remember(ui.store.platformExits,ui.store.settings.rememberExits,vm) {
+        dev.ambivalenton.openv.ui.components.PlatformExitActions(ui.store.activeExits,vm::answerExit,vm::skipExit)
+    }
     CompositionLocalProvider(LocalAppOverlay provides overlays, LocalJourneyNotices provides noticeActions,
+        dev.ambivalenton.openv.ui.components.LocalPlatformExits provides exitActions,
         dev.ambivalenton.openv.ui.screens.LocalDesignBack provides designBack) {
     // Build 101: after the setup is finished it stays a moment longer and fades out over the app.
     var introductionShown by remember { mutableStateOf(false) }

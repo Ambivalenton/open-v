@@ -113,7 +113,8 @@ fun productRestrictionLine(products: Set<LineType>): String? {
  * "Fußwege", where pace and walking times are set.
  */
 @Composable internal fun JourneySettings(settings: AppSettings, update: ((AppSettings) -> AppSettings) -> Unit,
-    hiddenNotices: Int = 0, onRestoreNotices: () -> Unit = {}) {
+    hiddenNotices: Int = 0, onRestoreNotices: () -> Unit = {},
+    exits: List<ExitReport> = emptyList(), onAnswerExit: (ExitReport) -> Unit = {}, onRemoveExit: (ExitPlace) -> Unit = {}, onClearExits: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().testTag("journey-settings"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SettingsFrame(tr("Alternativen"), "settings-search-alternatives") {
             ToggleRow(tr("Alternative Fahrten vorschlagen"),
@@ -123,6 +124,7 @@ fun productRestrictionLine(products: Set<LineType>): String? {
         SettingsAnchor("pinned-bubble") {
             ModeFrame("mode-bubble", { m -> BubblePicture(settings.pinnedBubble, m) }) { PinnedBubbleSetting(settings, update) }
         }
+        SettingsAnchor("platform-exits") { PlatformExitSettings(settings, update, exits, onAnswerExit, onRemoveExit, onClearExits) }
         // 2.5: hidden notices can be shown again later.
         SettingsFrame(tr("Fahrplanhinweise"), "settings-search-notices",
             tr("Hinweise zu verlegten oder entfallenden Halten stehen hervorgehoben oben im Zeitstrahl. Unpassende kannst du dort zurückstufen; die Markierung im Balken bleibt.")) {
