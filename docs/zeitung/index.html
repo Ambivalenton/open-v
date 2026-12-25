@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Das Kursbuch: Öpen-V zum Lesen. Weiße Schrift auf Schwarz, Bilder im Text, keine Effekte.">
+  <title>Das Kursbuch · Öpen-V zum Lesen</title>
+  <link rel="canonical" href="https://ambivalenton.github.io/open-v/zeitung/">
+  <meta property="og:title" content="Das Kursbuch · Öpen-V zum Lesen">
+  <meta property="og:description" content="Dein Leben als Netzplan. Acht Halte, etwa sechs Minuten.">
+  <link rel="icon" href="/open-v/assets/icon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/zeitung/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zeitung/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zeitung/handjet.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/zeitung.css?v=dd6377ddae">
+  <style>
+    :root { --druck: #ffb52e; --gleis: calc(var(--rand) * .42); }
+    .plakat { margin-top: clamp(30px, 5vw, 60px); max-width: 900px; }
+    /* Das Inhaltsverzeichnis ist eine Abfahrtstafel */
+    .tafel { margin-top: 2.4em; font-family: Handjet; font-variation-settings: "wght" 520, "ELSH" 2; font-size: clamp(1.45rem, 5.6vw, 2.05rem); line-height: 1.05; color: var(--druck); }
+    .tafel h2 { font: inherit; color: var(--weiss); padding-bottom: .35em; border-bottom: 2px solid var(--linie); display: flex; justify-content: space-between; }
+    .tafel a { display: grid; grid-template-columns: 1.6em 1fr auto; gap: .6em; align-items: center; min-height: 50px; text-decoration: none; border-bottom: 1px solid #22211f; color: var(--druck); transition: color .3s ease, padding-left .4s ease; }
+    .tafel a:hover { color: var(--weiss); padding-left: .3em; }
+    .tafel a > :last-child { color: var(--weiss); }
+    /* Die Strecke läuft am Rand mit, jeder Artikel ist ein Halt. */
+    .strecke { position: relative; margin-top: clamp(54px, 9vw, 120px); }
+    .strecke::before { content: ""; position: absolute; top: 1.1em; bottom: 0; left: calc(var(--gleis) - var(--rand)); width: 3px; margin-left: -1.5px; background: var(--druck); }
+    .strecke .artikel { border-top: 0; padding-top: 0; }
+    .halt { position: relative; display: flex; align-items: baseline; gap: .7em; margin-bottom: 1em; font: 600 1.02em/1.3 Overpass; color: var(--weiss); }
+    .halt::before { content: ""; position: absolute; left: calc(var(--gleis) - var(--rand)); top: .62em; width: 17px; height: 17px; margin: -8.5px; border: 3px solid var(--druck); border-radius: 50%; background: #000; }
+    .halt time { color: var(--druck); }
+    .halt .gl { margin-left: auto; font-weight: 400; color: var(--leise); }
+    .initiale { --ini: Overpass; }
+    .fahrplan { margin-block: 2em; border-collapse: collapse; width: 100%; font: 400 1em/1.3 Overpass; font-feature-settings: "tnum"; }
+    .fahrplan caption { caption-side: bottom; padding-top: 12px; text-align: left; font: italic 400 .88em/1.4 var(--lese); color: var(--leise); }
+    .fahrplan th, .fahrplan td { padding: .62em 0; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: baseline; font-weight: 400; }
+    .fahrplan tr:first-child > * { border-top: 2px solid var(--weiss); }
+    .fahrplan th { width: 1%; padding-right: 1.1em; white-space: nowrap; }
+    .fahrplan del { color: var(--leise); margin-right: .45em; }
+    .fahrplan ins { text-decoration: none; font-weight: 800; color: #ff6b5e; }
+    .fahrplan b { font-weight: 700; color: var(--weiss); }
+    .fahrplan small { display: block; font-size: .86em; color: var(--leise); }
+    /* Musterbogen: jedes Design in einer eigenen Schrift */
+    .muster { margin-top: 1.8em; display: grid; gap: .16em .7em; font-size: clamp(2rem, 9.4vw, 3.9rem); line-height: 1.12; }
+    .muster li { white-space: nowrap; }
+    .fakten { display: grid; gap: 40px clamp(36px, 5vw, 70px); margin-top: 2.6em; }
+    .fakten blockquote { font-size: 1.26em; line-height: 1.3; color: var(--weiss); text-wrap: pretty; }
+    .fakten cite { display: block; margin-top: .6em; font: italic 400 .72em/1.4 var(--lese); color: var(--leise); }
+    .fakten a { display: inline-block; padding-block: 10px; }
+    .haiku { margin: clamp(80px, 15vw, 190px) auto; max-width: 15em; font-size: clamp(1.7rem, 7.4vw, 3.4rem); line-height: 1.3; color: var(--weiss); }
+    .haiku span { display: block; } .haiku span:nth-child(2) { padding-left: .9em; } .haiku span:nth-child(3) { padding-left: 1.8em; }
+    .strecke .liste { font-family: Overpass; font-size: .98em; }
+    .liste dt { color: var(--weiss); font-weight: 600; } .liste dd { white-space: normal; text-align: right; font-feature-settings: normal; color: var(--text); }
+    .holen { display: block; max-width: 900px; text-decoration: none; }
+    .holen .z { transition: color .5s ease; } .holen:hover .z { color: var(--druck); }
+    @media (min-width: 900px) {
+      .spalten { max-width: none; columns: 2; column-gap: clamp(40px, 6vw, 84px); }
+      .spalten .schirm, .spalten .fahrplan, .spalten .liste { break-inside: avoid; }
+      .artikel > .satz { max-width: 900px; }
+      .tafel ol { columns: 2; column-gap: 60px; } .tafel li { break-inside: avoid; }
+      .muster { grid-template-columns: repeat(2, max-content); column-gap: clamp(40px, 7vw, 110px); }
+      .fakten { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <div class="blatt">
+    <header>
+      <div class="leiste">
+        <nav aria-label="Seiten"><a href="/zeitung/">Titel</a><a href="/allgorithmus/zeitung/">Allgorithmus</a><a href="/open-v/zeitung/" aria-current="page">Öpen‑V</a></nav>
+        <a class="wechsel" href="/open-v/">Mit Effekten</a>
+      </div>
+      <div class="kopf">
+        <p class="satz"><span class="z overpass" style="--st:900;--w:4.475;--l:0.070;--o:0.025;--u:0.015">Kursbuch</span></p>
+        <p class="unterzeile">für alle, die auf den Bus warten</p>
+        <p class="datum"><span>Bus</span><span>Lesezeit etwa sechs Minuten</span><span>Bahn</span></p>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <h1 class="satz plakat"><span class="z overpass" style="--st:200;--w:4.740;--l:0.105;--o:0.025;--u:0.015">Dein Leben</span> <span class="z overpass farbig" style="--st:800;--w:5.790;--l:0.045;--o:0.025;--u:0.205">als Netzplan</span></h1>
+      <p class="vorspann">Öpen‑V ist eine freie Android-App für Bus und Bahn. Sie kennt nicht jede Stadt auswendig, aber die Wege, die dir wichtig sind.</p>
+
+      <nav class="tafel" aria-label="In dieser Ausgabe">
+        <h2><span>Abfahrt</span><span>Gleis</span></h2>
+        <ol>
+          <li><a href="#netzplan"><span>0′</span><span>Netzplan</span><span>1</span></a></li>
+          <li><a href="#balken"><span>1′</span><span>Warten oder rennen</span><span>2</span></a></li>
+          <li><a href="#abfahrt"><span>2′</span><span>Klack, klack</span><span>3</span></a></li>
+          <li><a href="#designs"><span>3′</span><span>Neonregen</span><span>4</span></a></li>
+          <li><a href="#verspaetung"><span>3′</span><span>Verspätung</span><span>5</span></a></li>
+          <li><a href="#fakten"><span>4′</span><span>Klappbrücke</span><span>6</span></a></li>
+          <li><a href="#privat"><span>5′</span><span>Privatsache</span><span>7</span></a></li>
+          <li><a href="#einstieg"><span>6′</span><span>Endstation</span><span>8</span></a></li>
+        </ol>
+      </nav>
+
+      <div class="strecke">
+        <article class="artikel" id="netzplan">
+          <p class="halt"><time>0′</time>Netzplan<span class="gl">Gleis 1</span></p>
+          <h2 class="satz"><span class="z overpass" style="--st:300;--w:7.070;--l:0.065;--o:0.025;--u:0.140">Zuhause, Arbeit,</span> <span class="z overpass kommt" style="--st:800;--w:6.505;--l:0.030;--o:0.025;--u:0.215">Training, Oma</span></h2>
+          <div class="text spalten">
+            <p class="initiale">Netzpläne zeigen die ganze Stadt. Die meisten Menschen brauchen davon vier Punkte. Bei Öpen‑V zeichnest du deshalb deinen eigenen Plan: Du setzt die Orte, zu denen du wirklich fährst, und verbindest sie mit Linien.</p>
+            <figure class="schirm farbe"><img src="/open-v/assets/web/netzplan.webp" width="540" height="1169" alt="Öpen-V: Lieblingsorte als Netzplan mit bunten Linien"><figcaption><b>Vier Punkte, ein Alltag.</b> Tippen auf die Linie genügt.</figcaption></figure>
+            <p>Tippst du auf die Strecke dazwischen, stehen die nächsten Fahrten da, jeder Umstieg und der Moment, in dem du losmusst. Und falls es doch einmal woanders hingeht, gibt es die normale Suche: Start, Ziel, vielleicht ein Zwischenstopp mit Zeit für einen Kaffee.</p>
+            <p class="ende">Die Antwort kommt in ganzen Sätzen. Tabellen muss man lesen können, Sätze kann jeder. Was darin vorkommt, bestimmst du, bis hin zum Wetter am Ziel.</p>
+          </div>
+        </article>
+
+        <article class="artikel" id="balken">
+          <p class="halt"><time>1′</time>Warten oder rennen<span class="gl">Gleis 2</span></p>
+          <h2 class="satz"><span class="z anybody" style="--br:150;--st:200;--w:5.540;--l:0.060;--o:0.055;--u:0.010">Warten</span> <span class="z anybody kommt" style="--br:50;--st:900;--w:5.125;--l:0.005;--o:0.110;--u:0.005">oder losrennen?</span></h2>
+          <div class="text spalten">
+            <p class="initiale" style="--ini:Anybody">Die Frage stellt sich täglich, meistens auf einer Treppe. Öpen‑V beantwortet sie mit einem Balkendiagramm: Alle Fahrten stehen nebeneinander auf einer Zeitachse. Ein Blick, und du weißt, welche zuerst ankommt, wo du lange herumstehst und wann sich Rennen lohnt.</p>
+            <figure class="schirm farbe"><img src="/open-v/assets/web/vergleich.webp" width="540" height="1169" alt="Fahrten als Säulen auf einer Zeitachse nebeneinander" loading="lazy"><figcaption><b>Je kürzer der Balken, desto kürzer die Fahrt.</b> Verspätung ist rot.</figcaption></figure>
+            <p class="ende">Unterwegs heftest du die Fahrt an. Dann bleiben Gleis, Umstieg und Ankunft in Reichweite, auch als Benachrichtigung oder als kleine Karte über anderen Apps.</p>
+          </div>
+        </article>
+
+        <article class="artikel" id="abfahrt">
+          <p class="halt"><time>2′</time>Klack, klack<span class="gl">Gleis 3</span></p>
+          <h2 class="satz"><span class="z handjet" style="--st:300;--form:2;--w:3.840;--l:0.065;--o:0.053;--u:0.055">Klack, klack,</span> <span class="z handjet farbig" style="--st:700;--form:2;--w:2.450;--l:0.040;--o:0.078;--u:0.020">Abfahrt</span></h2>
+          <div class="text spalten">
+            <p class="initiale" style="--ini:Handjet">Früher klapperte die Anzeigetafel, und die ganze Halle sah nach oben. Öpen‑V hat das Geräusch nicht vergessen. Du speicherst deine Haltestellen und siehst, was als Nächstes fährt, mit Linie, Ziel, Gleis und Verspätung.</p>
+            <figure class="schirm farbe"><img src="/open-v/assets/web/anzeigetafel.webp" width="540" height="1169" alt="Anzeigetafel mit den nächsten Abfahrten einer Haltestelle" loading="lazy"><figcaption><b>Eine von über fünfzig.</b> Als Widget hängt die Tafel auf dem Startbildschirm.</figcaption></figure>
+            <p class="ende">Über 50 Tafeln stehen zur Wahl. Das Fallblatt klappert, die Nixie-Röhren glimmen, der Teletext riecht fast nach Wohnzimmer. Und E-Ink hält still.</p>
+          </div>
+        </article>
+
+        <article class="artikel" id="designs">
+          <p class="halt"><time>3′</time>Neonregen<span class="gl">Gleis 4</span></p>
+          <h2 class="satz"><span class="z playfair" style="--br:87.5;--st:300;--w:5.375;--l:0.030;--o:0.064;--u:0.015">Dieselbe Fahrt</span> <span class="z playfair-kursiv kommt" style="--st:500;--w:3.570;--l:0.025;--o:0.069;--u:0.015">in schön</span></h2>
+          <p class="vorspann">Rund 270 Designs in 38 Sammlungen, dazu 30 App-Logos. Zwölf davon, so gesetzt, wie sie klingen:</p>
+          <ul class="muster">
+            <li class="handjet" style="--st:450;--form:2;color:#ff5fd2">Neonregen</li>
+            <li class="lese-kursiv" style="color:#e9d9b0">Pergament</li>
+            <li class="anybody" style="--br:75;--st:900;color:#ff5a4f">Plakatwand</li>
+            <li class="bricolage" style="--br:100;--st:800;color:#ff9ed0">Kaugummiblase</li>
+            <li class="playfair-kursiv" style="--st:300;color:#f3c9cf">Rose auf Marmor</li>
+            <li class="anybody" style="--br:130;--st:700;color:#6ff0ff;font-size:.72em">80er · Mixtape</li>
+            <li class="overpass" style="--st:900;color:#ff2f92">Magentawand</li>
+            <li class="overpass" style="--st:100;color:#c8ecff">Nordic Ice</li>
+            <li class="imbue" style="--st:300;color:#ffd98a">Sternatlas</li>
+            <li class="bricolage" style="--br:75;--st:400;color:#e4f05a">Citrinlicht</li>
+            <li class="overpass" style="--st:600;color:#8fa8ff">Nachtverkehr</li>
+            <li class="lese" style="--st:300;color:#ffb89a">Morgenschimmer</li>
+          </ul>
+        </article>
+
+        <article class="artikel" id="verspaetung">
+          <p class="halt"><time>3′</time>Verspätung<span class="gl">Gleis 5</span></p>
+          <h2 class="satz"><span class="z overpass" style="--st:800;--w:6.100;--l:0.075;--o:0.025;--u:0.140">Ehrlich, auch</span> <span class="z overpass kommt" style="--st:200;--w:6.360;--l:0.095;--o:0.025;--u:0.215">bei Verspätung</span></h2>
+          <div class="text spalten">
+            <p class="initiale">Angeheftete Fahrten gleicht Öpen‑V ungefähr jede Minute mit dem Fahrplandienst ab. Kommt Verspätung dazu oder holt der Zug auf, rechnet die App alles Folgende neu und schaut für die nächsten Umstiege auf die Abfahrtstafel der Haltestelle. Wackelt ein Anschluss, zeigt sie, was du noch kriegst. Manchmal ist das ein früherer Zug, der selbst zu spät kommt.</p>
+            <table class="fahrplan">
+              <caption>Ein Beispiel. Eine Minute kommt dazu, und die Ankunft rückt mit.</caption>
+              <tbody>
+                <tr><th scope="row">10:51</th><td><b>Willy-Brandt-Platz</b><small>6 Minuten zu Fuß</small></td></tr>
+                <tr><th scope="row"><del>10:57</del><ins>10:58</ins></th><td><b>Düsseldorf Hbf</b><small>RE6, Gleis 7</small></td></tr>
+                <tr><th scope="row"><del>11:39</del><ins>11:40</ins></th><td><b>Bochum Hbf</b><small>Ankunft Gleis 5</small></td></tr>
+              </tbody>
+            </table>
+            <p>Bei jeder Zeit siehst du, ob sie aus dem Fahrplan stammt oder frisch vom Betreiber kommt. Fehlen Live-Daten, heißt das noch lange nicht pünktlich. Im Funkloch bleibt der geladene Fahrplan stehen, deutlich als Planzeit markiert.</p>
+            <p class="ende">Besser als die Daten kann auch diese App nicht sein: Android und der Datendienst können Aktualisierungen verzögern.</p>
+          </div>
+        </article>
+
+        <article class="artikel" id="fakten">
+          <p class="halt"><time>4′</time>Klappbrücke<span class="gl">Gleis 6</span></p>
+          <h2 class="satz"><span class="z playfair" style="--br:112.5;--st:400;--w:7.430;--l:0.040;--o:0.064;--u:0.015">Eine Brücke zum</span> <span class="z anybody" style="--w:10.345;--l:0.050;--o:0.110;--u:0.225" aria-label="Zusammenklappen"><span class="anybody" style="--br:150;--st:800">Z</span><span class="anybody" style="--br:150;--st:800">u</span><span class="anybody" style="--br:140;--st:800">s</span><span class="anybody" style="--br:130;--st:800">a</span><span class="anybody" style="--br:120;--st:800">m</span><span class="anybody" style="--br:110;--st:800">m</span><span class="anybody" style="--br:100;--st:800">e</span><span class="anybody" style="--br:92;--st:800">n</span><span class="anybody" style="--br:84;--st:800">k</span><span class="anybody" style="--br:76;--st:800">l</span><span class="anybody" style="--br:70;--st:800">a</span><span class="anybody" style="--br:64;--st:800">p</span><span class="anybody" style="--br:58;--st:800">p</span><span class="anybody" style="--br:54;--st:800">e</span><span class="anybody" style="--br:50;--st:800">n</span></span></h2>
+          <div class="text">
+            <p class="initiale ende">Gibt es wirklich, in der Schweiz, jeden Herbst. 707 solcher Fakten stecken in Öpen‑V, jeder recherchiert und mit Quelle. Dazu kommen 202 Bahnsprüche und 101 Gedanken und Haikus. Bei jedem Öffnen wartet ein neuer Text, auf Deutsch, auf Englisch und auch ohne Netz.</p>
+          </div>
+          <div class="fakten">
+            <blockquote>Jeden Herbst wird die 36 Meter lange Steffenbachbrücke in der Schweiz zusammengeklappt. So können Lawinen im Winter ungehindert ins Tal donnern.<cite><a href="https://www.dfb.ch/de/stories/steffenbachbruecke">Quelle: dfb.ch</a></cite></blockquote>
+            <blockquote>Der japanische Bahnhof Seiryū-Miharashi hat weder Eingang noch Ausgang. Nur Sonderzüge bringen Menschen auf den Bahnsteig mit Aussicht.<cite><a href="https://www.atlasobscura.com/places/seiryu-miharashi-station">Quelle: atlasobscura.com</a></cite></blockquote>
+            <blockquote>Beim Bau der Wiener U2 kam „Debohra“ zum Einsatz. Im Namen der Tunnelbohrmaschine steckt ein zusätzliches H fürs Bohren.<cite><a href="https://museum.wienerlinien.at/web/guest/u2xu5/so-bauen-wir">Quelle: museum.wienerlinien.at</a></cite></blockquote>
+          </div>
+          <p class="haiku lese-kursiv" style="--st:300"><span>Ein Zug im Nebel</span><span>erst nur ein fernes Leuchten</span><span>dann warme Fenster</span></p>
+          <blockquote class="zitat">„Der Zug ist heute ein abstraktes Konzept mit Zugnummer.“<cite>Bahnspruch aus der App</cite></blockquote>
+        </article>
+
+        <article class="artikel" id="privat">
+          <p class="halt"><time>5′</time>Privatsache<span class="gl">Gleis 7</span></p>
+          <h2 class="satz"><span class="z overpass" style="--st:300;--w:7.025;--l:0.055;--o:0.025;--u:0.140">Wohin du fährst,</span> <span class="z overpass kommt" style="--st:800;--w:7.085;--l:0.065;--o:0.025;--u:0.015">ist deine Sache</span></h2>
+          <div class="text spalten">
+            <p class="initiale">Öpen‑V kennt kein Konto, keine Werbung und keine Tracker und kommt ohne Google Play Services aus. Favoriten und Einstellungen bleiben auf deinem Gerät. Für Fahrten, Orte, Karten und das Wetter, falls du es einschaltest, fragt die App nur die Dienste, die sie dafür braucht, und verrät ihnen nur das Nötige.</p>
+            <dl class="liste">
+              <div><dt>Fahrten, Gleise</dt><span class="punkte"></span><dd>VRR OpenService</dd></div>
+              <div><dt>Haltestellen</dt><span class="punkte"></span><dd>in der App</dd></div>
+              <div><dt>Karten</dt><span class="punkte"></span><dd>OpenStreetMap</dd></div>
+              <div><dt>Wetter</dt><span class="punkte"></span><dd>Open-Meteo</dd></div>
+              <div><dt>Lizenz</dt><span class="punkte"></span><dd>GPL‑3</dd></div>
+            </dl>
+            <p class="neu ende" style="margin-top:1.4em">Der Schwerpunkt der Fahrplandaten liegt an Rhein und Ruhr, außerhalb können Daten fehlen. Öpen‑V ist ein unabhängiges Projekt und keine offizielle App eines Verkehrsunternehmens. Fahrkarten gibt es hier nicht, und geprüft barrierefreie Wege kann die App nicht planen.</p>
+          </div>
+        </article>
+
+        <section class="artikel" id="einstieg">
+          <p class="halt"><time>6′</time>Endstation<span class="gl">Gleis 8</span></p>
+          <a class="holen" href="https://github.com/Ambivalenton/open-v/releases/tag/vorschau" aria-label="Öpen-V herunterladen, Vorschau auf GitHub"><span class="satz"><span class="z overpass" style="--st:200;--w:8.835;--l:0.105;--o:0.025;--u:0.140">Nicht zurückbleiben,</span> <span class="z overpass" style="--st:900;--w:2.165;--l:0.075;--o:0.030;--u:0.015">bitte</span></span></a>
+          <div class="text">
+            <p class="ende">Ein Tipp auf die Schlagzeile führt zur aktuellen Vorschau auf GitHub. Die APK für Android 8 und neuer liegt ganz unten bei den angehängten Dateien, der <a href="https://github.com/Ambivalenton/open-v">Quellcode</a> gleich daneben.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="schluss">
+      <p>Dieses Kursbuch ist gesetzt aus <span class="schrift overpass" style="--st:600">Overpass</span>, einer Verwandten der amerikanischen Straßenschilder, dazu <span class="schrift">Newsreader</span>, <span class="schrift handjet">Handjet</span>, <span class="schrift anybody" style="--st:600">Anybody</span>, <span class="schrift playfair" style="--op:60">Playfair</span>, <span class="schrift bricolage" style="--st:600">Bricolage Grotesque</span> und <span class="schrift imbue">Imbue</span>, alle unter der SIL Open Font License.</p>
+      <nav aria-label="Weitere Seiten"><a href="/open-v/">Mit Effekten</a><a href="/zeitung/">Titelseite</a><a href="/allgorithmus/zeitung/">Allgorithmus</a><a href="/impressum/?zeitung">Impressum</a><a href="/datenschutz/?zeitung">Datenschutz</a></nav>
+    </footer>
+  </div>
+</body>
+</html>
