@@ -254,7 +254,8 @@ fun NetworkPlan(
     // Build 110: the material of the App-Theme plan (sheet and stations), monochrome stays plain.
     val finish = if (settings.monochrome) PlanFinish.PLAIN else look.finish
     val planInk = PlanInk(paper, ink, scheme.background, scheme.primary, scheme.secondary, scheme.tertiary, scheme.outlineVariant, dark,
-        quiet || visuals.readability.contrast == AppContrast.HIGH)
+        quiet || visuals.readability.contrast == AppContrast.HIGH,
+        dev.ambivalenton.openv.ui.theme.ornateMetal(scheme.primary, scheme.secondary).takeIf { visuals.theme?.language == dev.ambivalenton.openv.data.model.DesignLanguage.ORNATE })
     /** Mexiko-Stadt: a station takes the colour of its first line. */
     val stationLineColor = placed.keys.associateWith { id -> drawn.firstOrNull { it.touches(id) }?.let { lineColors[it.id] } }
 

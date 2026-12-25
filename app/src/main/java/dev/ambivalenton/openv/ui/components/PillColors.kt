@@ -95,12 +95,37 @@ internal fun vividCapsuleHues(accent: Color, candidates: List<Color>, count: Int
             val base = shell.compositeOver(scheme.background)
             val dark = base.luminanceValue() < .45f
             capsuleHues(theme!!, scheme.primary, count, listOf(scheme.secondary, scheme.tertiary)).map { hue ->
-                val fill = lerp(base, hue, if (dark) .52f else .40f)
-                val inkSeed = lerp(hue, if (dark) Color.White else Color.Black, .55f)
-                CapsuleTone(fill, Color(readableForeground(inkSeed.toArgb().toLong() and 0xffffffffL, fill.toArgb().toLong() and 0xffffffffL).toInt()))
+                val fill = clearCapsule(base, hue, dark)
+                val inkSeed = lerp(hue, if (fill.luminanceValue() < .3f) Color.White else Color.Black, .7f)
+                CapsuleTone(fill, Color(readableForeground(inkSeed.toArgb().toLong() and 0xffffffffL, fill.toArgb().toLong() and 0xffffffffL, CAPSULE_INK_RATIO).toInt()))
             }
         }
     }
+}
+
+/** Small bold labels on a coloured capsule: clearly above the 4.5:1 minimum. */
+internal const val CAPSULE_INK_RATIO = 5.5
+
+/**
+ * A capsule between the bar and [hue] in brightness, but in the hue's own colour (HCT). Mixing the two colours directly
+ * turned complementary pairs to mud – yellow on a blue bar became olive grey.
+ */
+internal fun clearCapsule(base: Color, hue: Color, dark: Boolean): Color {
+    val bar = Hct.fromInt(base.toArgb()); val source = Hct.fromInt(hue.toArgb())
+    val share = if (dark) .62 else .45
+    return Color(Hct.from(source.hue, (source.chroma * .8).coerceAtMost(64.0), bar.tone + (source.tone - bar.tone) * share).toInt())
+}
+
+/** Brightness contrast from which a selected side stands out from its bar at a glance. */
+internal const val SELECTION_STEP = 1.45
+
+/** The selected side of a switch: [container], given more of the [accent] until it stands out from [bar]. */
+internal fun selectionTone(bar: Color, container: Color, accent: Color): CapsuleTone {
+    val fill = (0..8).map { lerp(container, accent, it * .09f) }.let { steps ->
+        steps.firstOrNull { dev.ambivalenton.openv.ui.theme.contrastRatio(it, bar) >= SELECTION_STEP }
+            ?: steps.maxBy { dev.ambivalenton.openv.ui.theme.contrastRatio(it, bar) } }
+    val seed = lerp(accent, if (fill.luminanceValue() < .3f) Color.White else Color.Black, .45f)
+    return CapsuleTone(fill, Color(readableForeground(seed.toArgb().toLong() and 0xffffffffL, fill.toArgb().toLong() and 0xffffffffL, CAPSULE_INK_RATIO).toInt()))
 }
 
 /** Continuous blend between neighbouring destinations, following the capsule's actual position. */

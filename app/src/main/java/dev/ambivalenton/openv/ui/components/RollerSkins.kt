@@ -145,9 +145,11 @@ internal fun DrawScope.drawLensBody(skin: RollerSkin, lens: Rect, o: Outline, c:
         RollerSkin.CHROME -> {
             drop(Color.Black.copy(alpha = .1f), 2, 1.dp)
             body {
-                drawOutline(o, Brush.verticalGradient(0f to Color(0xFFF6F8FB), .44f to Color(0xFFCBD2DB), .5f to Color(0xFF98A1AD),
-                    .56f to Color(0xFFD6DCE3), 1f to Color(0xFFEEF1F5), startY = 0f, endY = lens.height))
-                drawOutline(o, Brush.verticalGradient(listOf(Color.White, Color(0xFF59616C)), 0f, lens.height), style = Stroke(1.2.dp.toPx()))
+                // The horizon is a change of tone, never a line: a dark seam at half height struck through the values.
+                val light = if (c.dark) .20f else .62f
+                drawOutline(o, Brush.verticalGradient(0f to lerp(c.lens, Color.White, light), .46f to lerp(c.lens, Color.White, light * .15f),
+                    .54f to lerp(c.lens, Color.Black, .07f), 1f to lerp(c.lens, Color.White, light * .55f), startY = 0f, endY = lens.height))
+                drawOutline(o, Brush.verticalGradient(listOf(lerp(c.lens, Color.White, if (c.dark) .5f else .85f), c.edge), 0f, lens.height), style = Stroke(1.2.dp.toPx()))
             }
         }
         // Layered paper: three cut sheets below, each a little further down and darker.
@@ -238,7 +240,7 @@ internal fun DrawScope.drawLensOverlay(skin: RollerSkin, lens: Rect, o: Outline,
         }
         // Chrome: a hard highlight across the upper half.
         RollerSkin.CHROME -> clipPath(o.path(lens.topLeft)) {
-            drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = .45f), .38f to Color.White.copy(alpha = .08f), .4f to Color.Transparent,
+            drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = if (c.dark) .10f else .34f), .38f to Color.White.copy(alpha = if (c.dark) .02f else .06f), .4f to Color.Transparent,
                 startY = lens.top, endY = lens.bottom), lens.topLeft, lens.size)
         }
         else -> Unit

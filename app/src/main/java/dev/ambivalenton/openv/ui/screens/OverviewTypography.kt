@@ -17,6 +17,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import dev.ambivalenton.openv.ui.components.AppCard
+import dev.ambivalenton.openv.ui.theme.fill
 import dev.ambivalenton.openv.ui.theme.appCorner
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.InlineTextContent
@@ -180,7 +181,7 @@ internal fun OverviewStoryText(
                     if (measured != null && measured.width + horizontalExtra <= widthPx) {
                         val id = "overview-time-$index"
                         val accent = if (highContrast) color else mark.color
-                        val fill = lerp(ground, accent, if (dark) .20f else .14f)
+                        val fill = clockFill(ground, accent, dark)
                         val clockInk = storyInk(ink, fill)
                         val placeholder = with(density) {
                             Placeholder(
@@ -240,13 +241,15 @@ internal val OVERVIEW_LINE_BREAK = LineBreak(LineBreak.Strategy.Balanced, LineBr
 @Composable
 internal fun OverviewStoryBox(modifier: Modifier = Modifier, content: @Composable ColumnScope.(ground: Color) -> Unit) {
     val ground = MaterialTheme.colorScheme.surfaceContainerLow
+    // The card's design may tint its fill; the inks and time capsules are matched to what is really shown.
+    val shown = dev.ambivalenton.openv.ui.theme.languageInk().let { if (it.active) it.fill(ground) else ground }
     AppCard(
         shape = appCorner(28.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         colors = CardDefaults.cardColors(containerColor = ground),
         modifier = modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(horizontal = 22.dp, vertical = 16.dp)) { content(ground) }
+        Column(Modifier.padding(horizontal = 22.dp, vertical = 16.dp)) { content(shown) }
     }
 }
 
@@ -271,3 +274,12 @@ internal fun TextStyle.overviewText(style: OverviewTextStyle, family: androidx.c
     fontFamily = family ?: fontFamily,
     textAlign = if (style.centered) androidx.compose.ui.text.style.TextAlign.Center else textAlign,
 )
+
+/** Fill of a time capsule: tinted with its accent, and tinted further on grounds where that alone would hardly show. */
+internal fun clockFill(ground: Color, accent: Color, dark: Boolean): Color {
+    // On a pane of glass the capsule is solid: translucent like its card, it would vanish into it.
+    if (ground.alpha < 1f) return lerp(ground.copy(alpha = 1f), accent, if (dark) .26f else .24f)
+    var share = if (dark) .20f else .14f
+    while (share < .34f && dev.ambivalenton.openv.ui.theme.contrastRatio(lerp(ground, accent, share), ground) < 1.22) share += .04f
+    return lerp(ground, accent, share)
+}

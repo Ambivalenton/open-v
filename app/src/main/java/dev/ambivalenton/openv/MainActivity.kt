@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 
+import dev.ambivalenton.openv.ui.theme.headerIsBlock
 import dev.ambivalenton.openv.ui.theme.withSessionTheme
 
 import androidx.lifecycle.lifecycleScope
@@ -1102,7 +1103,9 @@ private fun OpenVNavigation(
                             else -> tr("Öpen-V")
                         },modifier=Modifier.testTag("main-screen-title")
                     )
-                    dev.ambivalenton.openv.ui.components.TransitSourceAttribution(compact=true)
+                    dev.ambivalenton.openv.ui.components.TransitSourceAttribution(compact=true,
+                        color=if(dev.ambivalenton.openv.ui.theme.languageInk().headerIsBlock) dev.ambivalenton.openv.ui.theme.systemHeaderInk()
+                            else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 navigationIcon = {

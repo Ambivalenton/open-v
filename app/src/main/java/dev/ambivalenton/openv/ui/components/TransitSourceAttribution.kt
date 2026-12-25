@@ -23,7 +23,9 @@ import dev.ambivalenton.openv.localization.tr
  * A readable source link, also usable from an overlay service without an Activity context.
  */
 @Composable
-fun TransitSourceAttribution(modifier: Modifier = Modifier, compact: Boolean = false) {
+fun TransitSourceAttribution(modifier: Modifier = Modifier, compact: Boolean = false,
+    /** Ink of the surface it stands on; the header of a colour-block design is not the page's background. */
+    color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurfaceVariant) {
     if (!dev.ambivalenton.openv.data.model.TimetableProfile.sourceNotice) return
     val context = LocalContext.current
     Text(
@@ -32,7 +34,7 @@ fun TransitSourceAttribution(modifier: Modifier = Modifier, compact: Boolean = f
             openPublicationLink(context, dev.ambivalenton.openv.data.model.TimetableServices.active.sourceUrl)
         }.padding(vertical = 4.dp),
         style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = color,
     )
 }
 

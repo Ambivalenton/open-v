@@ -60,6 +60,8 @@ private val GroupWave = HeadingWave(stroke = 1.8.dp, gap = 6.dp, amplitude = (HE
 
 /** Build 180: the wave's height on either side of its middle line – small enough to read as a divider. */
 internal const val HEADING_WAVE_AMPLITUDE_DP = 1.4f
+/** The shortest piece of the wave that still reads as a line. */
+internal const val HEADING_WAVE_SHORTEST_DP = 28f
 /** Seconds for the wave to drift by one wavelength; the phase is written about 15 times a second. */
 internal const val HEADING_WAVE_PERIOD_SECONDS = 20f
 private const val HEADING_FRAME_NANOS = 66_000_000L
@@ -151,7 +153,8 @@ private fun WaveHeading(text: String, modifier: Modifier, style: TextStyle, wave
                 // Round caps reach half a line beyond the ends; pull the ends in so each cap ends at the cut.
                 val x0 = piece.start + if (piece.start > 0f) stroke / 2f else 0f
                 val x1 = piece.endInclusive - if (piece.endInclusive < width) stroke / 2f else 0f
-                if (x1 - x0 < 1f) continue
+                // A stub of a few pixels between a long word and its button reads as a stray dash.
+                if (x1 - x0 < HEADING_WAVE_SHORTEST_DP.dp.toPx()) continue
                 if (quiet) {
                     path.reset()
                     path.moveTo(x0, cy)

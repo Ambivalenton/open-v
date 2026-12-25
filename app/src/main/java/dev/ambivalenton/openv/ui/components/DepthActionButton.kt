@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -65,7 +66,9 @@ internal fun DepthActionButton(onClick: () -> Unit, icon: Int, label: String) {
 @Composable
 internal fun DepthActionGlyph(icon: Int, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
-    val accent = scheme.primary
+    // The accent as long as it stands out from its button; poster and clay designs pair two strong colours there.
+    val accent = if (dev.ambivalenton.openv.ui.theme.contrastRatio(scheme.primary, scheme.secondaryContainer.compositeOver(scheme.background)) >= 3.0) scheme.primary
+        else scheme.onSecondaryContainer
     val dark = scheme.background.luminance() < .4f
     val glyph = painterResource(icon)
     Canvas(modifier.size(24.dp).drawWithCache {
