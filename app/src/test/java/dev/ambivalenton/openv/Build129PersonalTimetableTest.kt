@@ -158,6 +158,9 @@ class Build129PersonalTimetableTest {
                 assertTrue("the extract for the saved station", System.currentTimeMillis() < deadline)
                 Thread.sleep(20)
             }
+            // The app uses the real clock, and public holidays have few services: the table itself says what is due.
+            val planned = runBlocking { RegionalTimetable(app).departures(herdecke, System.currentTimeMillis(), 8) }
+            assertTrue("the table has departures now", planned.isNotEmpty())
             vm.loadBoard("herdecke", "Herdecke Bf", herdecke)
             while (vm.state.value.boards["herdecke"]?.rows?.let { it.loading || it.value == null } != false) {
                 shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
@@ -167,8 +170,11 @@ class Build129PersonalTimetableTest {
             val board = vm.state.value.boards.getValue("herdecke")
             assertNotNull(board.rows.error)
             assertTrue(board.scheduled)
-            assertTrue(board.rows.value.orEmpty().size >= 8)
-            assertTrue(board.rows.value.orEmpty().all { it.id.startsWith("gtfs-") && it.delay.departureSeconds == null })
+            val shown = board.rows.value.orEmpty()
+            assertTrue(shown.isNotEmpty())
+            val missing = planned.filter { it.time >= System.currentTimeMillis() }.map { it.id } - shown.map { it.id }.toSet()
+            assertEquals("every departure due next is on the board (${planned.size} in the table)", emptyList<String>(), missing)
+            assertTrue(shown.all { it.id.startsWith("gtfs-") && it.delay.departureSeconds == null })
         } finally { holder.clear() }
     }
 }
