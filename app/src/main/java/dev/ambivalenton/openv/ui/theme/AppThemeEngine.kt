@@ -18,6 +18,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.*
+import dev.ambivalenton.openv.color.utilities.Hct
 import dev.ambivalenton.openv.data.model.*
 import dev.ambivalenton.openv.rendering.isOperatingSystem
 
@@ -70,7 +71,12 @@ fun appThemeScheme(theme: AppTheme,colors:AppThemeColors=theme.defaultColors(),d
     val pc=if(theme==AppTheme.OS_WIN_XP)Color(toneColor(colors.secondary,43.0))else if(theme==AppTheme.BUBBLEGUM && colors==theme.defaultColors()) Color(0xFFF5D9E9) else container(primary)
     val sc=if(theme==AppTheme.BUBBLEGUM && colors==theme.defaultColors()) Color(0xFFD4F3E5) else container(secondary)
     val third=when(theme) {AppTheme.BUBBLEGUM->Color(0xFF67529B);AppTheme.SWISS_METRO->Color(0xFF8B6900);else->secondary}
-    return designLanguageScheme(theme,colors,base.copy(primary=primary,onPrimary=contrastContentColor(primary),primaryContainer=pc,onPrimaryContainer=if(theme==AppTheme.OS_WIN_XP)Color.White else legible(colors.accent,pc),
+    // Warnings stay red but sit in the design: a muted red one step from the surface's brightness instead of Material's
+    // signal red. Set in HCT, because red mixed into a blue or green surface turns grey.
+    val ground=Hct.fromInt(surface.toArgb()).tone;val alarmHue=Hct.fromInt(base.error.toArgb()).hue
+    val alarm=Color(if(dark) Hct.from(alarmHue,34.0,(ground+7).coerceIn(18.0,34.0)).toInt() else Hct.from(alarmHue,15.0,(ground-5).coerceIn(80.0,91.0)).toInt())
+    return designLanguageScheme(theme,colors,base.copy(errorContainer=alarm,onErrorContainer=legible(lerp(base.error,foreground,.55f).toArgb().toLong() and 0xffffffffL,alarm),
+        primary=primary,onPrimary=contrastContentColor(primary),primaryContainer=pc,onPrimaryContainer=if(theme==AppTheme.OS_WIN_XP)Color.White else legible(colors.accent,pc),
         secondary=secondary,onSecondary=contrastContentColor(secondary),secondaryContainer=sc,onSecondaryContainer=legible(colors.secondary,sc),
         tertiary=third,onTertiary=contrastContentColor(third),tertiaryContainer=container(third),onTertiaryContainer=contrastContentColor(container(third)),
         background=bg,onBackground=foreground,surface=bg,onSurface=foreground,surfaceVariant=surface,onSurfaceVariant=foreground,

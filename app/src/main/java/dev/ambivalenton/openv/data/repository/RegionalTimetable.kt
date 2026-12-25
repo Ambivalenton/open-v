@@ -205,13 +205,15 @@ class RegionalTimetable(context: Context) {
         val feed = edition(db) ?: return emptyList()
         val date = Instant.ofEpochMilli(from).atZone(transitZone).toLocalDate()
         // The terminus is no departure; nor is a stop where nobody may board.
+        // The feed can list the same service more than once (seen at Herdecke Bf on 25 December). Copies are
+        // merged below, so more rows are read than asked for: otherwise the copies took the place of later departures.
         val sql = """
             SELECT r.id,r.start,c.dep,c.seq,p.line,p.product,p.direction,s.platform
             FROM stop s JOIN call c ON c.stop=s.id JOIN pattern p ON p.id=c.pattern
             JOIN run r ON r.pattern=p.id JOIN service v ON r.service=v.id
             WHERE s.dhid=? AND c.pickup=1 AND c.seq<p.last AND substr(v.days,?,1)='1'
             AND r.start BETWEEN CAST(? AS INTEGER)-c.dep AND CAST(? AS INTEGER)-c.dep
-            ORDER BY r.start+c.dep, r.id LIMIT $limit
+            ORDER BY r.start+c.dep, r.id LIMIT ${limit * 4}
         """.trimIndent()
         val until = from + 6 * 3600_000L
         val rows = mutableListOf<Departure>()

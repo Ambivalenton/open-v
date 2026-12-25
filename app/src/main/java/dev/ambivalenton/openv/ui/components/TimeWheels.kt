@@ -120,7 +120,9 @@ enum class WheelLook { MODERN, MECHANICAL, DIGITAL }
 fun wheelLook(theme: AppTheme?): WheelLook = when {
     theme == null -> WheelLook.MODERN
     // Glowing digits for command line and neon designs (synthwave included). Build 130: 8-bit has its own skin.
-    theme.language == DesignLanguage.TERMINAL || theme.language == DesignLanguage.NEON ||
+    theme.language == DesignLanguage.TERMINAL ||
+        // Lit digits need a night around them: a light neon design keeps modern rollers with a glowing edge.
+        theme.language == DesignLanguage.NEON && theme.dark ||
         theme == AppTheme.SYNTHWAVE -> WheelLook.DIGITAL
     // Build 135: glass stays glass, also among the decades (Himmelsglanz).
     theme == AppTheme.VINTAGE_TRANSIT || appThemeGroup(theme) == AppThemeGroup.RETRO && theme.language != DesignLanguage.GLASS -> WheelLook.MECHANICAL
@@ -167,7 +169,7 @@ fun rollerSkin(theme: AppTheme?): RollerSkin {
     }
     return when (theme.language) {
         DesignLanguage.GLASS -> RollerSkin.GLASS
-        DesignLanguage.AURORA -> RollerSkin.AURORA
+        DesignLanguage.AURORA, DesignLanguage.NEON -> RollerSkin.AURORA
         DesignLanguage.SOFT -> RollerSkin.SOFT
         DesignLanguage.CLAY -> RollerSkin.CLAY
         DesignLanguage.BRUTAL -> RollerSkin.BRUTAL
@@ -380,7 +382,17 @@ internal data class RollerColors(val ink: Color, val faint: Color, val accent: C
                     else base.copy(lens = s.primary, lensInk = s.onPrimary)
                 RollerSkin.TONAL -> base.copy(lens = s.secondaryContainer, lensInk = s.onSecondaryContainer)
                 RollerSkin.INK -> base.copy(lens = s.onSurface, lensInk = s.surface, faint = s.onSurface)
-                RollerSkin.CHROME -> base.copy(lens = Color(0xFFDCE1E8), lensInk = Color(0xFF15181D), edge = Color(0xFF8A929E))
+                RollerSkin.CHROME -> when {
+                    // Ornament: the lens is gilded in the design's own metal.
+                    theme?.language == DesignLanguage.ORNATE -> {
+                        val metal = dev.ambivalenton.openv.ui.theme.ornateMetal(s.primary, s.secondary)
+                        val lens = lerp(metal, Color.White, if (dark) .12f else .55f)
+                        base.copy(lens = lens, lensInk = dev.ambivalenton.openv.ui.theme.contrastInk(lens), edge = lerp(metal, Color.Black, .3f), dark = false)
+                    }
+                    // Dark metal designs get gunmetal; bright silver was the loudest spot of the page.
+                    dark -> base.copy(lens = lerp(s.surfaceContainerHigh.copy(alpha = 1f), Color.White, .14f), lensInk = s.onSurface, edge = lerp(s.background, Color.Black, .3f))
+                    else -> base.copy(lens = Color(0xFFDCE1E8), lensInk = Color(0xFF15181D), edge = Color(0xFF8A929E))
+                }
                 RollerSkin.PAPER -> base.copy(lens = s.surface, lensInk = s.primary, edge = s.outlineVariant)
                 RollerSkin.STITCH -> base.copy(edge = s.primary)
                 RollerSkin.PIXEL -> base.copy(lens = s.primary, lensInk = s.onPrimary, edge = s.onSurface)
@@ -473,7 +485,7 @@ internal fun DrawScope.drawRollerColon(look: WheelLook, colors: RollerColors, am
                     drawCircle(colors.accent, r * 2.2f, p, alpha = .16f * amount)
                     drawCircle(colors.ink, r, p, alpha = amount)
                 }
-                RollerSkin.CHROME -> drawCircle(Brush.radialGradient(listOf(Color.White, Color(0xFFB8C0CB), Color(0xFF59616C)),
+                RollerSkin.CHROME -> drawCircle(Brush.radialGradient(listOf(Color.White, lerp(colors.lens, Color.Black, .12f), colors.edge),
                     p - Offset(r * .4f, r * .4f), r * 1.5f), r, p, alpha = amount)
                 else -> drawCircle(colors.ink, r, p, alpha = amount)
             }
@@ -755,7 +767,7 @@ private fun DrawScope.drawRoller(position: Float, velocity: Float, pop: Float, c
             val narrow = .9f + .1f * front
             fun part(l: TextLayoutResult, x: Float, top: Float, color: Color) {
                 if (look == WheelLook.MECHANICAL) drawText(l, Color.White.copy(alpha = .5f * front), Offset(x, top + 1.dp.toPx()))
-                if (modern && skin == RollerSkin.CHROME && inside) drawText(l, Color.White.copy(alpha = .7f), Offset(x, top + 1.dp.toPx()))
+                if (modern && skin == RollerSkin.CHROME && inside && !colors.dark) drawText(l, Color.White.copy(alpha = .4f), Offset(x, top + .75.dp.toPx()))
                 if (look == WheelLook.DIGITAL && inside) {
                     // Bloom: the lit digits spill light around them, brighter for a moment when they click in.
                     val strength = 1f + 1.3f * pop

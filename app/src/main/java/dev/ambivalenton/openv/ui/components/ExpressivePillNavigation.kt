@@ -296,7 +296,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
                     LanguageShadow.NONE->Unit
                     LanguageShadow.SOFT->softShadow(Color.Black,1f)
                     LanguageShadow.GLOW->softShadow(scheme.primary,2.2f,dy=0f)
-                    LanguageShadow.CLAY->softShadow(scheme.primary,1.8f,dy=7.dp.toPx())
+                    LanguageShadow.CLAY->softShadow(dev.ambivalenton.openv.ui.theme.tintedShade(scheme.primary,lang.dark),1.8f,dy=7.dp.toPx())
                     LanguageShadow.NEUMORPHIC->{softShadow(Color.Black,if(lang.dark)3f else 1.5f,5.dp.toPx(),5.dp.toPx())
                         softShadow(Color.White,if(lang.dark).6f else 6f,(-4).dp.toPx(),(-4).dp.toPx())}
                     LanguageShadow.HARD,LanguageShadow.STEPPED->{val o=4.dp.toPx();withTransform({translate(o,o)}) {drawPath(outline,lang.hardInk)}}
@@ -324,7 +324,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
                         Offset(inset+slot*flashTab,inset),Size(slot,size.height-2*inset),CornerRadius((size.height-2*inset)/2))
                     if(lang.active && !lang.quiet) inset(0f,-swell,0f,-swell) {when(lang.language) {
                         DesignLanguage.GLASS->drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha=if(lang.dark).10f else .40f),Color.Transparent)))
-                        DesignLanguage.CHROME->drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha=.6f),.5f to Color.White.copy(alpha=.08f),.51f to Color.Transparent,1f to Color.Black.copy(alpha=.05f)))
+                        DesignLanguage.CHROME->drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha=if(lang.dark).14f else .6f),.5f to Color.White.copy(alpha=if(lang.dark).03f else .08f),.58f to Color.Transparent,1f to Color.Black.copy(alpha=.05f)))
                         else->Unit
                     }}
                     val drop=themedPillPath(selectionShape,geometry.capsule,density,direction,strain=if(reduced||quiet)0f else head-tail,roundness=roundness)

@@ -10,8 +10,11 @@ import androidx.compose.ui.unit.dp
 import dev.ambivalenton.openv.data.model.*
 import dev.ambivalenton.openv.ui.theme.drawSeam
 import dev.ambivalenton.openv.ui.theme.drawWeave
+import dev.ambivalenton.openv.ui.theme.ornateGilt
+import dev.ambivalenton.openv.ui.theme.tintedShade
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * Build 110 · the material of the "App-Theme" network plan. The sheet and every station are built
@@ -56,15 +59,18 @@ internal fun planFinishFor(theme: AppTheme?): PlanFinish {
 
 /** Colours a finish needs, taken from the active scheme once per plan. */
 internal data class PlanInk(val paper: Color, val ink: Color, val background: Color, val primary: Color, val secondary: Color,
-    val tertiary: Color, val outline: Color, val dark: Boolean, val quiet: Boolean)
+    val tertiary: Color, val outline: Color, val dark: Boolean, val quiet: Boolean,
+    /** The gold or silver of an ornamental design: its sheet gets a gilded rim instead of a chrome one. */
+    val metal: Color? = null)
 
-/** A blur-free soft shadow: the outline in [steps] widening, fading layers. */
-private fun DrawScope.softShadow(outline: Outline, color: Color, dx: Float, dy: Float, spread: Float, steps: Int = 5) {
+/** A blur-free soft shadow: widening, fading copies that reach equally far beyond every edge, close enough to show no rings. */
+private fun DrawScope.softShadow(outline: Outline, color: Color, dx: Float, dy: Float, spread: Float, least: Int = 5) {
+    val steps = (spread / 1.5f).roundToInt().coerceIn(least, 20)
     val path = Path().apply { addOutline(outline) }
-    val smallest = size.minDimension.coerceAtLeast(1f)
+    val w = size.width.coerceAtLeast(1f); val h = size.height.coerceAtLeast(1f)
     for (step in steps downTo 1) {
-        val grow = 1f + 2f * spread * step / steps / smallest
-        withTransform({ translate(dx, dy); scale(grow, grow, center) }) { drawPath(path, color.copy(alpha = color.alpha / steps)) }
+        val reach = 2f * spread * step / steps
+        withTransform({ translate(dx, dy); scale(1f + reach / w, 1f + reach / h, center) }) { drawPath(path, color.copy(alpha = color.alpha / steps)) }
     }
 }
 
@@ -75,7 +81,7 @@ internal fun DrawScope.drawSheetUnder(finish: PlanFinish, outline: Outline, c: P
         PlanFinish.GLASS -> if (!c.quiet) softShadow(outline, Color.Black.copy(alpha = if (c.dark) .45f else .16f), 0f, 6 * u, 14 * u)
         PlanFinish.AURORA, PlanFinish.NEON -> if (!c.quiet) softShadow(outline, c.primary.copy(alpha = if (c.dark) .5f else .3f), 0f, 0f, 12 * u)
         PlanFinish.BRUTAL, PlanFinish.PIXEL -> translate(5 * u, 5 * u) { drawOutline(outline, if (c.dark) c.primary.copy(alpha = .9f) else c.ink) }
-        PlanFinish.CLAY -> if (!c.quiet) softShadow(outline, lerp(c.primary, Color.Black, .3f).copy(alpha = if (c.dark) .55f else .32f), 0f, 10 * u, 16 * u)
+        PlanFinish.CLAY -> if (!c.quiet) softShadow(outline, tintedShade(c.primary, c.dark).copy(alpha = if (c.dark) .6f else .26f), 0f, 6 * u, 11 * u)
         PlanFinish.CHROME -> if (!c.quiet) softShadow(outline, Color.Black.copy(alpha = if (c.dark) .5f else .22f), 0f, 5 * u, 8 * u)
         PlanFinish.SOFT -> if (!c.quiet) {
             softShadow(outline, Color.Black.copy(alpha = if (c.dark) .6f else .17f), 6 * u, 6 * u, 10 * u)
@@ -135,13 +141,18 @@ internal fun DrawScope.drawSheetOver(finish: PlanFinish, outline: Outline, c: Pl
             drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (c.dark) .1f else .5f), Color.Transparent), 0f, min(h * .22f, 40 * u)))
             drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = if (c.dark) .25f else .07f)), h - min(h * .2f, 36 * u), h))
         }
-        PlanFinish.CHROME -> {
+        PlanFinish.CHROME -> if (c.metal != null) {
+            // Ornament: a gilded rim and an inner hairline, like the cards of these designs.
+            drawOutline(outline, ornateGilt(c.metal), style = Stroke(1.8f * u))
+            withTransform({ scale((w - 9 * u) / w, (h - 9 * u) / h, center) }) { drawOutline(outline, c.metal.copy(alpha = .5f), style = Stroke(.8f * u)) }
+        } else {
             if (!c.quiet) clipPath(path) {
                 var y = 0f; var n = 0
                 while (y < h && n < 600) { drawLine((if (n % 2 == 0) Color.White else Color.Black).copy(alpha = .03f), Offset(0f, y), Offset(w, y), u); y += 2.5f * u; n++ }
                 drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = if (c.dark) .14f else .5f), .18f to Color.White.copy(alpha = 0f), 1f to Color.Transparent))
             }
-            drawOutline(outline, Brush.verticalGradient(listOf(Color.White.copy(alpha = .95f), lerp(c.ink, c.paper, .55f), Color.White.copy(alpha = .8f))), style = Stroke(2.4f * u))
+            drawOutline(outline, Brush.verticalGradient(listOf(Color.White.copy(alpha = if (c.dark) .6f else .95f),
+                lerp(c.ink, c.paper, .55f), Color.White.copy(alpha = if (c.dark) .35f else .8f))), style = Stroke(2.4f * u))
             drawOutline(outline, c.ink.copy(alpha = .25f), style = Stroke(.7f * u))
         }
         PlanFinish.SOFT -> drawOutline(outline, Brush.linearGradient(listOf(Color.White.copy(alpha = if (c.dark) .08f else .8f),
@@ -153,11 +164,9 @@ internal fun DrawScope.drawSheetOver(finish: PlanFinish, outline: Outline, c: Pl
         }
         PlanFinish.OUTLINE -> drawOutline(outline, c.ink.copy(alpha = .8f), style = Stroke(1.2f * u))
         PlanFinish.PRINT -> {
-            drawOutline(outline, c.ink.copy(alpha = .85f), style = Stroke(.9f * u))
-            clipPath(path) {
-                drawRect(c.ink, Offset(14 * u, 7 * u), Size(w - 28 * u, 1.6f * u))
-                drawRect(c.ink.copy(alpha = .6f), Offset(14 * u, 10.5f * u), Size(w - 28 * u, .7f * u))
-            }
+            // The printer's double rule runs round the sheet. Across its top it ran into the uppermost stations.
+            drawOutline(outline, c.ink.copy(alpha = .85f), style = Stroke(1.4f * u))
+            withTransform({ scale((w + 6 * u) / w, (h + 6 * u) / h, center) }) { drawOutline(outline, c.ink.copy(alpha = .5f), style = Stroke(.7f * u)) }
         }
         PlanFinish.TERMINAL -> {
             if (!c.quiet) clipPath(path) {
@@ -205,7 +214,7 @@ internal fun Modifier.stationBody(finish: PlanFinish, shape: Shape, fill: Color,
     val u = 1.dp.toPx(); val w = size.width; val h = size.height
     val lift = if (lifted) 2.2f else 1f
     onDrawBehind {
-        fun drop(color: Color = Color.Black.copy(alpha = if (c.dark) .45f else .22f)) = softShadow(outline, color, 0f, 2.5f * u * lift, 4 * u * lift, 4)
+        fun drop(color: Color = Color.Black.copy(alpha = if (c.dark) .45f else .20f)) = softShadow(outline, color, 0f, 2.5f * u * lift, 4 * u * lift, 4)
         when (finish) {
             PlanFinish.PLAIN -> { drop(); drawOutline(outline, fill); drawOutline(outline, c.background.copy(alpha = .9f), style = Stroke(1.5f * u)) }
             PlanFinish.GLASS -> {
@@ -250,7 +259,7 @@ internal fun Modifier.stationBody(finish: PlanFinish, shape: Shape, fill: Color,
                 drawOutline(outline, c.ink, style = Stroke(2.5f * u))
             }
             PlanFinish.CLAY -> {
-                softShadow(outline, lerp(fill, Color.Black, .35f).copy(alpha = if (c.dark) .6f else .45f), 0f, 4 * u * lift, 5 * u * lift, 5)
+                softShadow(outline, tintedShade(fill, c.dark).copy(alpha = if (c.dark) .6f else .38f), 0f, 4 * u * lift, 5 * u * lift, 5)
                 drawOutline(outline, Brush.verticalGradient(listOf(lerp(fill, Color.White, .28f), fill, lerp(fill, Color.Black, .14f))))
                 if (!c.quiet) clipPath(path) {
                     drawOval(Color.White.copy(alpha = .42f), Offset(w * .2f, h * .07f), Size(w * .6f, h * .24f))

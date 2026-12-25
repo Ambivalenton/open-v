@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.ambivalenton.openv.ui.theme.appField
 import dev.ambivalenton.openv.R
 import java.time.*
 import java.time.format.DateTimeFormatter
@@ -63,7 +64,8 @@ fun SplitDateTimePicker(
     val frame = dev.ambivalenton.openv.ui.theme.appCorner(24.dp)
     Surface(
         // Build 115: the date and time can be changed – a quiet pulse in the first hours of use.
-        modifier.fillMaxWidth().gestureHint(dev.ambivalenton.openv.data.model.GestureHintKeys.SEARCH_TIME, dev.ambivalenton.openv.ui.hints.HintKind.PULSE, 3400L),
+        modifier.fillMaxWidth().gestureHint(dev.ambivalenton.openv.data.model.GestureHintKeys.SEARCH_TIME, dev.ambivalenton.openv.ui.hints.HintKind.PULSE, 3400L)
+            .then(if (housed) Modifier else Modifier.appField(frame)),
         shape = frame,
         color = if (housed) androidx.compose.ui.graphics.Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {

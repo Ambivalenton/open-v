@@ -8,9 +8,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import dev.ambivalenton.openv.data.model.*
@@ -174,16 +176,22 @@ fun appFrameFor(language:ThemeLanguage,dark:Boolean,scheme:ColorScheme):AppFrame
             ReliefShadow(5.dp,Color.White.copy(alpha=if(dark).05f else .85f),Color.Black.copy(alpha=if(dark).55f else .16f)))
         ThemeLanguage.CLAY->AppFrame(language,BorderStroke(1.5.dp,Brush.verticalGradient(listOf(
             Color.White.copy(alpha=if(dark).22f else .85f),Color.White.copy(alpha=0f)))),
-            HaloShadow(9.dp,lerp(scheme.primary,Color.Black,.25f).copy(alpha=if(dark).45f else .26f),.6f))
+            HaloShadow(9.dp,tintedShade(scheme.primary,dark).copy(alpha=if(dark).55f else .24f),.6f))
         ThemeLanguage.OUTLINE->AppFrame(language,BorderStroke(1.25.dp,scheme.outline),null)
         ThemeLanguage.BENTO->AppFrame(language,BorderStroke(1.dp,scheme.outlineVariant),null)
         ThemeLanguage.TONAL,ThemeLanguage.COLOR_BLOCK->AppFrame(language,null,null)
         ThemeLanguage.JAPANDI->AppFrame(language,BorderStroke(1.dp,scheme.outlineVariant),null)
-        ThemeLanguage.ORGANIC->AppFrame(language,null,HaloShadow(7.dp,lerp(scheme.primary,Color.Black,.3f).copy(alpha=if(dark).40f else .18f),.55f))
+        ThemeLanguage.ORGANIC->AppFrame(language,null,HaloShadow(7.dp,tintedShade(scheme.primary,dark).copy(alpha=if(dark).50f else .18f),.55f))
         ThemeLanguage.GLOW_EDGE->AppFrame(language,BorderStroke(1.dp,Brush.verticalGradient(listOf(
             Color.White.copy(alpha=.17f),Color.White.copy(alpha=.05f)))),HaloShadow(10.dp,scheme.primary.copy(alpha=.16f),0f))
     }
 }
+
+/**
+ * A shadow in the accent's hue. On a dark ground a coloured shadow is brighter than the ground and reads as a stain of
+ * light around the card, so there it is nearly black and only keeps a trace of the hue.
+ */
+internal fun tintedShade(accent:Color,dark:Boolean):Color=lerp(accent,Color.Black,if(dark).86f else .3f)
 
 @Composable fun appFrame():AppFrame {
     val theme=LocalAppVisuals.current.theme
@@ -198,7 +206,8 @@ fun appFrameFor(language:ThemeLanguage,dark:Boolean,scheme:ColorScheme):AppFrame
 /** Border of a card: the language border, otherwise whatever the caller used before. */
 fun AppFrame.cardBorder(default:BorderStroke?=null):BorderStroke?=border ?: default
 
-private const val FRAME_SHADOW_STEPS=6
+/** Copies of a drawn soft shadow: about one per 1.5 px of reach, so no rings show (bars and the navigation shell). */
+internal fun frameShadowSteps(reach:Float)=(reach/1.5f).roundToInt().coerceIn(6,18)
 
 /** Shadow of [path], scaled around the path's own centre (works for inset or translated outlines). */
 internal fun DrawScope.drawFrameShadow(path:Path,shadow:FrameShadow) {
@@ -208,23 +217,23 @@ internal fun DrawScope.drawFrameShadow(path:Path,shadow:FrameShadow) {
     when(shadow) {
         is HardShadow->{val o=shadow.offset.toPx();translate(o,o) {drawPath(path,shadow.color)}}
         is ReliefShadow->{
-            val d=shadow.distance.toPx()
-            for(step in FRAME_SHADOW_STEPS downTo 1) {
-                val spread=d*step/FRAME_SHADOW_STEPS
+            val d=shadow.distance.toPx();val steps=frameShadowSteps(d)
+            for(step in steps downTo 1) {
+                val spread=d*step/steps
                 withTransform({translate(d*.7f,d*.8f);scale(1f+2f*spread/w,1f+2f*spread/h,pivot)}) {
-                    drawPath(path,shadow.shade.copy(alpha=shadow.shade.alpha/FRAME_SHADOW_STEPS))
+                    drawPath(path,shadow.shade.copy(alpha=shadow.shade.alpha/steps))
                 }
                 withTransform({translate(-d*.7f,-d*.7f);scale(1f+2f*spread/w,1f+2f*spread/h,pivot)}) {
-                    drawPath(path,shadow.light.copy(alpha=shadow.light.alpha/FRAME_SHADOW_STEPS))
+                    drawPath(path,shadow.light.copy(alpha=shadow.light.alpha/steps))
                 }
             }
         }
         is HaloShadow->{
-            val s=shadow.spread.toPx()
-            for(step in FRAME_SHADOW_STEPS downTo 1) {
-                val spread=s*step/FRAME_SHADOW_STEPS
+            val s=shadow.spread.toPx();val steps=frameShadowSteps(s)
+            for(step in steps downTo 1) {
+                val spread=s*step/steps
                 withTransform({translate(0f,s*shadow.drop);scale(1f+2f*spread/w,1f+2f*spread/h,pivot)}) {
-                    drawPath(path,shadow.color.copy(alpha=shadow.color.alpha/FRAME_SHADOW_STEPS))
+                    drawPath(path,shadow.color.copy(alpha=shadow.color.alpha/steps))
                 }
             }
         }
@@ -232,7 +241,14 @@ internal fun DrawScope.drawFrameShadow(path:Path,shadow:FrameShadow) {
 }
 
 /** Draws the frame shadow behind a composable of the given shape (outside its own clip). */
-fun Modifier.appFrameShadow(frame:AppFrame,shape:Shape):Modifier=frame.shadow?.let {frameShadow(it,shape)} ?: this
+fun Modifier.appFrameShadow(frame:AppFrame,shape:Shape):Modifier=when(val shadow=frame.shadow) {
+    null->this
+    is HardShadow->frameShadow(shadow,shape)
+    // Cards, fields and tiles carry a really blurred shadow (as the design languages do); stacked copies showed as steps.
+    is ReliefShadow->dropShadow(shape,Shadow(radius=shadow.distance*2.2f,offset=DpOffset(shadow.distance*.8f,shadow.distance*.9f),color=shadow.shade))
+        .dropShadow(shape,Shadow(radius=shadow.distance*2.2f,offset=DpOffset(shadow.distance*-.8f,shadow.distance*-.8f),color=shadow.light))
+    is HaloShadow->dropShadow(shape,Shadow(radius=shadow.spread*1.9f,offset=DpOffset(0.dp,shadow.spread*shadow.drop),color=shadow.color))
+}
 
 /** Draws [shadow] behind a composable of the given shape. */
 fun Modifier.frameShadow(shadow:FrameShadow,shape:Shape):Modifier=drawWithCache {
@@ -316,7 +332,8 @@ internal fun DrawScope.drawLanguagePanel(theme:AppTheme,primary:Color,secondary:
             drawRect(Brush.verticalGradient(listOf(Color.Transparent,Color.Black.copy(alpha=if(dark).14f else .05f)),h*.6f,h))
         }
         ThemeLanguage.GLOW_EDGE->drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha=.06f),Color.Transparent),0f,h*.35f))
-        ThemeLanguage.ORGANIC->drawPath(organicBlob(Offset(w*.95f,h*.08f),min(w,h)*.38f,theme.ordinal),secondary.copy(alpha=if(dark).12f else .09f))
+        // Only on panels tall enough to show the form; on bars a cut-off corner of it looked like a flaw.
+        ThemeLanguage.ORGANIC->if(h>=96.dp.toPx()) drawPath(organicBlob(Offset(w*.95f,h*.08f),min(w,h)*.38f,theme.ordinal),secondary.copy(alpha=if(dark).12f else .09f))
         ThemeLanguage.TONAL->drawRect(Brush.verticalGradient(listOf(Color.Transparent,primary.copy(alpha=.05f))))
         else->Unit
     }

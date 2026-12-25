@@ -4,6 +4,15 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+- Feinschliff für alle App-Designs. Namen, Charakter und die gespeicherte Auswahl bleiben gleich.
+  - Schatten laufen weich aus, statt in Stufen abzubrechen. In dunklen Designs sind sie dunkel und leuchten nicht mehr farbig um die Karten.
+  - Startort, Ziel, Zeitwahl und „Abfahrt | Ankunft“ tragen die Kontur ihres Designs: Tinte, feine Linie, Neonrand oder Goldrand.
+  - Die gewählte Seite von „Abfahrt | Ankunft“ hebt sich in jedem Design klar ab. Farbige Kapseln behalten ihren Farbton, statt ins Graue zu kippen, und ihre Schrift ist besser lesbar.
+  - Die Zeiträder passen zu ihrem Design: vergoldet bei „Ornament & Gold“, dunkles Metall in dunklen Chrom-Designs, hell in hellen Neon-Designs. Keine Linie läuft mehr durch die Uhrzeit.
+  - Der Netzplan hat bei gedruckten und verzierten Designs einen sauberen Rahmen, der keine Haltestelle mehr schneidet.
+  - Fehlermeldungen erscheinen in einem gedämpften Rot, das zum Design passt. „Fahrplandaten: VRR“ ist auch auf farbigen Kopfzeilen lesbar.
+- Die Abfahrtstafel ohne Internet füllt alle Zeilen, solange es Abfahrten gibt. Doppelt gelieferte Fahrten im Fahrplan hatten bisher Plätze belegt.
+
 ## [1.2.6.3] (185) · 2026-12-24
 
 - Die Übersicht enthält 1.010 Texte auf Deutsch und Englisch. Die 707 Fakten mit Quellenlink erzählen von Rekorden und kuriosen Fahrten aus aller Welt. In Japan wird ein Bus zum Zug, in der Schweiz klappt man im Herbst eine ganze Eisenbahnbrücke zusammen. Dazu kommen 202 augenzwinkernde Bahnsprüche, 31 Gedanken und 70 freie Reisehaikus.
