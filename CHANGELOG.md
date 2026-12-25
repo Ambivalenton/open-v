@@ -22,6 +22,7 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
   - Die Zeiträder passen zu ihrem Design: vergoldet bei „Ornament & Gold“, dunkles Metall in dunklen Chrom-Designs, hell in hellen Neon-Designs. Keine Linie läuft mehr durch die Uhrzeit.
   - Der Netzplan hat bei gedruckten und verzierten Designs einen sauberen Rahmen, der keine Haltestelle mehr schneidet.
   - Fehlermeldungen erscheinen in einem gedämpften Rot, das zum Design passt. „Fahrplandaten: VRR“ ist auch auf farbigen Kopfzeilen lesbar.
+- Der Pfeil oben rechts in einer geöffneten Verbindung klappt sie wieder ein und führt zur Liste aller Verbindungen. Seit 1.2.5.7 sprang die Ansicht sofort zur Verbindung zurück.
 - Die Abfahrtstafel ohne Internet füllt alle Zeilen, solange es Abfahrten gibt. Doppelt gelieferte Fahrten im Fahrplan hatten bisher Plätze belegt.
 
 ## [1.2.6.3] (185) · 2026-12-24

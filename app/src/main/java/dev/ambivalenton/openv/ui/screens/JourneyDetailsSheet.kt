@@ -126,10 +126,18 @@ fun JourneyDetailsSheet(
                     pageCount = { trips.size },
                 )
             // The adjacent chart can select a different connection while this pager is visible.
-            LaunchedEffect(detailPager, trips.map { it.id }, selectedId) {
+            // While the list replaces it, the pager stays composed until it has faded out. It must not
+            // report its page then: that selected the connection again and closed the list at once.
+            var leftForList by remember { mutableStateOf(false) }
+            LaunchedEffect(detailPager, trips.map { it.id }, selectedId, isListViewVisible) {
+                if (isListViewVisible) {
+                    leftForList = true
+                    return@LaunchedEffect
+                }
                 val target = trips.indexOfFirst { it.id == selectedId }
-                if (embedded && target >= 0 && detailPager.settledPage != target)
+                if ((embedded || leftForList) && target >= 0 && detailPager.settledPage != target)
                     detailPager.scrollToPage(target)
+                leftForList = false
                 snapshotFlow { detailPager.settledPage }
                     .collect { page -> if (!motion.closing) trips.getOrNull(page)?.takeIf { it.id != selectedId }?.let { onSelected(it.id) } }
             }
