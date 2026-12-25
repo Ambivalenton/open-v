@@ -529,6 +529,16 @@ Weitere Regeln ab 1.2.4.8:
 - `ColorSpread.kt`: Jede Palette (App-Design, Anzeigetafel, Zeitstrahl) wird auf einen Kern reduziert (`ColorEssence`: Hintergrund, Fläche, Akzent, zweiter Akzent, Text). `withSpreadColors` trägt ihn in die gewählten Ziele der aktuellen Auswahl; Fehlendes wird abgeleitet (`spreadSecondary`, `spreadSurface`, `spreadText`) oder bleibt beim Ziel. Die Mischpalette zeigt dafür einen eigenen Klecks („Überall“, `palette-spread`), das Blatt `ColorSpreadDialog` lässt Ziele abwählen.
 - Schwebende Flächen: `FrostedLayer(pane)` – angepinnte Karten 1,0 (geschlossen), Navigationsleiste 0,84 (mit Mattglas ab 1.2.1.8 durchlässiger, siehe oben).
 
+## Treppen merken
+
+`data/model/PlatformExits.kt`, `ui/components/PlatformExits.kt`. Nach einer Bahnfahrt (S-, U-Bahn, Regio, Fernverkehr) sagt die Person einmal, in welchem Zugteil und auf welcher Seite sie ausgestiegen ist und wie weit die Treppe war. Alles andere kommt aus der Reise.
+
+- **Erkennen:** `AlightingObserver` liest nur den Zustand des `PinnedJourneyController` (abgeschlossene Fahrten, Ankunft, ohne Standort die Fahrplanzeit) und legt eine offene Frage (`ExitPlace`) ab. Keine eigene Messung, kein Abruf. „Ich bin noch im Fahrzeug“ nimmt sie zurück. Die Frage steht beim Umstieg auf der Reisekarte und nach der Ankunft sechs Stunden in der Übersicht; nach einer Antwort oder zweimal „Nicht jetzt“ kommt sie für diesen Ort nicht wieder.
+- **Wann eine Angabe gilt (`arrivesLike`):** gleicher Bahnhof, gleiches Ankunftsgleis, gleiche Zugart und gleicher Halt davor. Der vorige Halt bestimmt, welches Zugende am Gleis vorn ist; fehlt er, zählt nur dieselbe Linie in derselben Richtung. Das Abfahrtsgleis wird mitgespeichert und angezeigt, entscheidet aber nicht: Für die Lage zur Treppe zählt, wo und wie der Zug ankommt. Fährt der Zug heute auf ein anderes Ankunftsgleis, gibt es statt des Tipps einen Hinweis (`movedAway`).
+- **Bester Zugteil (`bestZone`):** „Direkt da“ ist der eigene Zugteil, „Ein Stück“ einer, „Sehr weit“ zwei weiter. Von vorn führt der Weg nach hinten und umgekehrt; nur aus der Mitte wird die Richtung gefragt. Das ist eine Schätzung ohne Kenntnis der Zuglänge und heißt deshalb „voraussichtlich“.
+- **Anzeige:** Zeitstrahl der Verbindung (schon vor dem Anpinnen), Reisekarte, Reisebenachrichtigung und Einstiegshinweis; vor dem Ausstieg die Türseite.
+- **Speicher:** `StoredState.platformExits`, höchstens 200 Orte, nicht in Sicherungen, beim Import erhalten. Ändern und löschen unter Unterwegs.
+
 ## Früher eingestiegen? (ab 1.2.1.6)
 
 - `EarlyBoarding.kt` ergänzt die strenge, automatische Erkennung eines anderen Kurses (`RideTimingDeviation.kt`) um einen korrigierbaren Verdacht: Die nächste noch nicht bestiegene Fahrt liegt noch vor ihrer Abfahrt (kurz danach nur abseits ihres Korridors), und zwei Standorte (bis 250 m Genauigkeit, mindestens 15 s auseinander) zeigen Fahrzeugtempo weg vom Einstiegshalt – auf dem Korridor oder deutlich näher am Ziel. Der Controller veröffentlicht den Verdacht in `PinnedJourneyState.earlyBoarding`; Karte und Reisebegleiter fragen.

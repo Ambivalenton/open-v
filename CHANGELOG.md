@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 
 ## [Unveröffentlicht]
 
+- Neu im Reisebegleiter: „Treppen merken“. Nach einer Bahnfahrt gibst du einmal an, ob du vorn, in der Mitte oder hinten ausgestiegen bist, auf welcher Seite und wie weit die Treppe war. Zug, Bahnhof, Richtung und Gleise merkt sich die App selbst.
+  - Bei der nächsten Fahrt steht schon in der Verbindung, auf der Reisekarte und in der Benachrichtigung, wo du am besten einsteigst, etwa „Hinten einsteigen“. Vor dem Ausstieg siehst du die Seite.
+  - Der Tipp gilt nur, wenn der Zug aus derselben Richtung am selben Gleis ankommt. Bei einem anderen Ankunftsgleis sagt die App, dass die gemerkte Treppe heute nicht hilft.
+  - Die Angaben bleiben auf dem Gerät. Unter „Unterwegs“ lassen sie sich ändern, löschen und abschalten.
 - „Info & Hilfe“ ist neu gestaltet: App-Symbol, Version und die wichtigsten Zusagen stehen oben, darunter liegen Hilfe, Mitmachen und Rechtliches offen und mit Symbolen. Quellcode und Fehlermeldung sind direkt erreichbar.
 - „Herausgeber & Nutzung“ heißt jetzt „Impressum & Nutzung“ und zeigt Verantwortlichen, Kontakt und Quellcode sofort, ohne Aufklappen. Die englische Fassung enthält dieselben Abschnitte wie die deutsche.
 - Hilfe, Datenschutzerklärung, Lizenzhinweise und Glossar sind sprachlich überarbeitet. Die Hilfe nennt wieder die heutigen Wege durch die Einstellungen.

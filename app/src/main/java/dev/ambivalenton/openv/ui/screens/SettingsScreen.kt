@@ -110,7 +110,8 @@ fun SettingsScreen(ui: AppUiState, vm: AppViewModel,navigation: SettingsNavigati
                         // Build 170: the modes, then the builder and "Gesten & Schnellaktion" as pages of their own.
                         SettingsPage.MODES -> AppModesSettings(settings,vm::settings,
                             more={SettingsMenu(destination,navigation::open)})
-                        SettingsPage.JOURNEY -> JourneySettings(settings,vm::settings,ui.store.dismissedNotices.size,vm::restoreAllNotices)
+                        SettingsPage.JOURNEY -> JourneySettings(settings,vm::settings,ui.store.dismissedNotices.size,vm::restoreAllNotices,
+                            ui.store.platformExits.reports,vm::answerExit,vm::removeExit,vm::clearExits)
                         SettingsPage.DEPARTURES -> DeparturesSettings(ui.store,vm::settings,vm::setBoardNearbySource)
                         SettingsPage.MODES_MORE -> AppModesMoreSettings(settings, vm::settings)
                         SettingsPage.BUILDER -> AppBuilderSettings(settings,vm::settings)

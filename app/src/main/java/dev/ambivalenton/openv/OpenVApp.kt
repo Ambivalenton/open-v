@@ -114,6 +114,17 @@ class OpenVApp : Application() {
         }
         // Build 158: the timetable host is resolved while the app starts (DNS only, no request to the provider).
         runCatching { koin.get<NetworkClient>().warmUp(httpsBase(dev.ambivalenton.openv.data.model.TimetableProfile.endpoint)) }
+        // "Treppen merken": finished rides of the companion, taken from its state; no measuring and no request of its own.
+        policyScope.launch {
+            val observer=dev.ambivalenton.openv.data.model.AlightingObserver()
+            koin.get<PinnedJourneyController>().state.collect {state->
+                val change=observer.onState(state,System.currentTimeMillis())
+                if(change.alighted.isNotEmpty() || change.stillAboard.isNotEmpty())
+                    try {locations.noteAlighted(change.alighted,change.stillAboard)}
+                    catch(e:kotlinx.coroutines.CancellationException) {throw e}
+                    catch(_:Exception) { /* A full or damaged store only means that this ride is not asked about. */ }
+            }
+        }
         // "Planermodus" switches every position request off, also for a running companion.
         policyScope.launch {
             locations.state.map {it.settings.plannerMode}.distinctUntilChanged().catch {}.collect {off->deviceLocation.setLocationOff(off)}

@@ -1558,6 +1558,11 @@ class AppViewModel(
     fun clearPunctuality() = mutate(refreshWidgets=false) {
         locations.clearPunctuality();messages.send(tr("Eigene Pünktlichkeitsangaben gelöscht"))
     }
+    /** Remembered stairs: the one answer after a ride, its correction, and deleting. */
+    fun answerExit(report:ExitReport) = mutate(refreshWidgets=false) {locations.answerExit(report)}
+    fun skipExit(place:ExitPlace) = mutate(refreshWidgets=false) {locations.skipExit(place)}
+    fun removeExit(place:ExitPlace) = mutate(refreshWidgets=false) {locations.removeExit(place)}
+    fun clearExits() = mutate(refreshWidgets=false) {locations.clearExits();messages.send(tr("Gemerkte Treppen gelöscht"))}
     /** Build 115 · foreground time of one visit, counted towards the first hours of hints. */
     fun addGestureHintUse(millis:Long) {if(millis>0) viewModelScope.launch {runCatching {locations.addGestureHintUse(millis,System.currentTimeMillis())}}}
 

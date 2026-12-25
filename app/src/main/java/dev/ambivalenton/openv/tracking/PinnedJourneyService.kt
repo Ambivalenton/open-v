@@ -40,6 +40,8 @@ class PinnedJourneyService : Service() {
     private var alerts: Job? = null
     private var locations:Job?=null
     private var foregroundType:Int?=null
+    /** The remembered stairs as last read from the store, for the notification's text. */
+    private var remembered=PlatformExitMemory()
     private fun updateForegroundType() {
         val device=(application as OpenVApp).deviceLocation
         val available=device.hasPermission() && device.locationEnabled()
@@ -68,11 +70,12 @@ class PinnedJourneyService : Service() {
     }
 
     /** Persist once per session/leg/action across service restarts; content updates remain silent. */
-    internal fun showAlert(state:PinnedJourneyState, suggestAlternatives:Boolean) {
+    internal fun showAlert(state:PinnedJourneyState, suggestAlternatives:Boolean, exits:PlatformExitMemory=PlatformExitMemory()) {
         val manager=getSystemService(NotificationManager::class.java)
         val alert = if (state.status == PinnedTrackingStatus.RUNNING) {
-            state.alert ?: state.session?.takeIf { suggestAlternatives }
-                ?.let { earlierConnectionAlert(it, System.currentTimeMillis(), state.presence) }
+            (state.alert ?: state.session?.takeIf { suggestAlternatives }
+                ?.let { earlierConnectionAlert(it, System.currentTimeMillis(), state.presence) })
+                ?.let { found -> state.session?.let { found.withExit(it, exits) } ?: found }
         } else null
         if(alert==null) {manager.cancel(ALERT_NOTIFICATION);return}
         if(!androidx.core.app.NotificationManagerCompat.from(this).areNotificationsEnabled()) return
@@ -130,12 +133,13 @@ class PinnedJourneyService : Service() {
         if (tracking?.isActive != true) tracking = scope.launch {
             controller.restore()
             if (controller.state.value.session == null) { stopSelf(); return@launch }
+            val exits=(application as OpenVApp).locations.state.map { it.activeExits }.distinctUntilChanged()
             notifications?.cancel()
             notifications = launch {
                 val bubbleMode=(application as OpenVApp).locations.state.map { it.settings.pinnedBubble }.distinctUntilChanged()
                 combine(controller.state.map { state -> state.session?.let { Triple(it.id,compactPinnedNotification(it,System.currentTimeMillis(),state.presence,state.displayFocus),it.bubbleDismissed) } },
-                    bubbleMode) { copy, mode -> copy?.let { it to mode } }
-                    .distinctUntilChanged().collectLatest { value ->
+                    bubbleMode,exits) { copy, mode, stairs -> copy?.let { it to mode }.also { remembered=stairs } to stairs }
+                    .distinctUntilChanged().collectLatest { (value, _) ->
                         if(value==null) stopSelf()
                         else getSystemService(NotificationManager::class.java).notify(NOTIFICATION,
                             notification(controller.state.value,bubbleOffer=value.second && value.first.third && overlayAllowed(this@PinnedJourneyService)))
@@ -144,8 +148,8 @@ class PinnedJourneyService : Service() {
             alerts?.cancel()
             alerts=launch {
                 val suggestions = (application as OpenVApp).locations.state.map { it.settings.alternativeSuggestions }.distinctUntilChanged()
-                combine(controller.state, suggestions) { state, enabled -> state to enabled }
-                    .collectLatest { (state, enabled) -> showAlert(state, enabled) }
+                combine(controller.state, suggestions, exits) { state, enabled, stairs -> Triple(state, enabled, stairs) }
+                    .collectLatest { (state, enabled, stairs) -> showAlert(state, enabled, stairs) }
             }
             telemetry?.cancel()
             telemetry=launch {
@@ -177,6 +181,7 @@ class PinnedJourneyService : Service() {
     internal fun notification(state: PinnedJourneyState, bubbleOffer: Boolean = false): Notification {
         val session = state.session
         val copy = session?.let { compactPinnedNotification(it, System.currentTimeMillis(),state.presence,state.displayFocus) }
+            ?.let { base -> notificationExit(session,state.displayFocus,remembered)?.let { base.copy(text="${base.text} · $it") } ?: base }
         val intent = Intent(this, MainActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             data = "openv://overview".toUri()

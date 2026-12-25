@@ -22,6 +22,8 @@ Pinning a journey starts a visible foreground service with a notification. With 
 
 Available acceleration sensors supplement local walking patterns. No health/fitness database or activity-recognition permission is used. Raw sensor readings and short pulse histories stay in memory and are discarded when guidance ends. Steps alone do not prove that you left a vehicle. Necessary origin, destination, intermediate stops and coordinates can be sent to VRR for refreshes or reachable alternatives. Local observations may change estimates and recommendations.
 
+After a train ride you can say where the stairs were. Your device then stores the station, arrival and departure platform, line, direction, previous stop, time and your answer (part of the train, exit side, stairs), so the next ride can name the best place to board. At most 200 places are kept, plus up to three open questions and 60 skipped places. No location data, no extra request, not part of backups. Switch it off or delete it under On the go → Remember stairs; switching off alone deletes nothing.
+
 Minimising does not end guidance. Removing the pin, selecting End journey in its notification, or a plausible destination arrival ends guidance, location/sensor registration and its transit requests. Notifications are generated locally without a push server; Android 13 and later require separate notification permission.
 
 Installed departure widgets may refresh while the app is closed, roughly every fifteen minutes and only while the screen is on; unlocking refreshes an older stand. With the screen off, Öpen-V makes no widget requests. Öpen-V requests no additional background-location permission for widgets. A fixed stop or last permitted position is used. A new position can be obtained while the app or its explicit refresh screen is visible.
@@ -81,7 +83,7 @@ External providers process data under their own responsibility. This can also ha
 
 Subject to legal conditions, you have rights to access, correction, deletion, restriction, portability, withdrawal of consent and objection where legitimate interests apply. You may complain to a supervisory authority, including [LDI NRW](https://www.ldi.nrw.de/).
 
-- Remove favourites and board stops individually; clear search history in data settings.
+- Remove favourites and board stops individually; clear search history in data settings; delete remembered stairs under On the go.
 - Revoke location, notification or overlay permissions in Android.
 - Clear the app's storage or uninstall it to delete private stored data and caches.
 - Delete your exported copies separately. Contact external operators about their technical logs.

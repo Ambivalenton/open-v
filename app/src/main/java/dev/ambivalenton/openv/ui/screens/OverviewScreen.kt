@@ -175,6 +175,7 @@ fun OverviewScreen(
     val calm = walkingSettings.reduceMotion
     val uri = LocalUriHandler.current
     val rowKeys=overviewRowKeys(ui.entries)
+    val exits=dev.ambivalenton.openv.ui.components.LocalPlatformExits.current
     // Build 141: the sentence each favourite showed last, so its capsules sweep in only when it changed.
     val overviewStorySeen=remember {mutableMapOf<String,String>()}
     val firstReadyIndex=ui.entries.indexOfFirst {it.trip!=null}
@@ -197,6 +198,8 @@ fun OverviewScreen(
             PinnedJourneyCard(pinnedState,onPinnedOpen,onPinnedRemove,onPinnedBubble,onCorrectAlighting,
                 modifier=Modifier.fillMaxWidth(),showSource=false,onEarlyBoarding=onEarlyBoarding)
         }
+        // After the arrival: where were the stairs? Asked once, while no other journey is pinned.
+        if (pinnedState?.session == null) dev.ambivalenton.openv.ui.components.exitQuestionItem(this, exits)
         // M03: an empty overview starts with the question and the main action, above the info text.
         if (ui.ready && !ui.loading && ui.error == null && ui.entries.isEmpty())
             item(key = "overview-empty") { OverviewEmptyView(emptyState ?: OverviewEmptyState(OverviewEmptyKind.NO_FAVORITES), onSearch, onAddFavorite, onShowFavorites) }
