@@ -85,8 +85,9 @@ jobs:
           path: ${{ steps.apk.outputs.file }}
           retention-days: 14
 
-      # Public release notes: what changed in this version (the store changelog of its versionCode,
-      # one line per change) and how the preview installs; German first, English folded below.
+      # Public release notes: first what is new since the last version ("Unveröffentlicht" in CHANGELOG.md; a preview
+      # keeps the version number until the next release), then the store changelog of its versionCode and how the
+      # preview installs; German first, English folded below. Time and commit tell two previews of one version apart.
       - name: Release „vorschau“ aktualisieren
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/vorschau/1.2.0.7')
         env:
@@ -103,6 +104,8 @@ jobs:
             test "$previous" = 'eb327a9605cfa0194c80847b0a623436a191ba53' || test "$previous" = "$GITHUB_SHA"
           fi
           changes() { sed -e 's/^[•*-] */- /' -e '/^[[:space:]]*$/d' "fastlane/metadata/android/$1/changelogs/$CODE.txt"; }
+          unreleased=$(awk '/^## \[/ {on = /^## \[Unveröffentlicht\]/; next} on' CHANGELOG.md | sed '/^[[:space:]]*$/d')
+          built=$(TZ=Europe/Berlin date '+%d.%m.%Y, %H:%M Uhr')
           if [ "$HAS_PREVIEW_KEY" = "true" ]; then
             install_de="Spätere Vorschauversionen lassen sich als Update darüber installieren."
             install_en="Later preview builds install as an update."
@@ -114,7 +117,14 @@ jobs:
           {
             echo "Vorabversion von Öpen-V $VERSION zum Testen vor der nächsten regulären Veröffentlichung."
             echo
-            echo "### Änderungen"
+            echo "**Stand: $built · ${GITHUB_SHA::7}**"
+            echo
+            if [ -n "$unreleased" ]; then
+              echo "### Neu seit $VERSION"
+              printf '%s\n' "$unreleased"
+              echo
+            fi
+            echo "### Änderungen in $VERSION"
             changes de-DE
             echo
             echo "### Installation"
@@ -124,7 +134,11 @@ jobs:
             echo
             echo "Preview build of Öpen-V $VERSION for testing ahead of the next regular release."
             echo
-            echo "**Changes**"
+            if [ -n "$unreleased" ]; then
+              echo "Also contains everything new since $VERSION, listed in German above."
+              echo
+            fi
+            echo "**Changes in $VERSION**"
             echo
             changes en-US
             echo
@@ -134,7 +148,7 @@ jobs:
             echo
             echo "Build $CODE · [${GITHUB_SHA::7}](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA) · [Alle Änderungen](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CHANGELOG.md)"
           } > "$notes"
-          tools/publish_preview.sh "$APK" "Öpen-V · Vorschau $VERSION (Build $CODE)" "$notes"
+          tools/publish_preview.sh "$APK" "Öpen-V · Vorschau $VERSION (Build $CODE · ${GITHUB_SHA::7})" "$notes"
 
       - name: Testberichte bei Fehler sichern
         if: failure()
