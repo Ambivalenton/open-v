@@ -22,6 +22,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -273,8 +274,15 @@ private val TimeModeMinPadding = 6.dp
     val surfacePalette = MaterialTheme.colorScheme.systemSurfacePalette()
     val bg = if (xp) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
     val tones = rememberCapsuleTones(options.size, bg)
-    val capsule = MaterialTheme.colorScheme.primaryContainer
-    val selectedInk = tones?.at((head + tail) / 2)?.ink ?: MaterialTheme.colorScheme.onPrimaryContainer
+    val rim = if (os == null) dev.ambivalenton.openv.ui.theme.fieldBorder() else null
+    val scheme = MaterialTheme.colorScheme
+    // The palette's container often has the bar's own brightness; the chosen side must show without reading.
+    val chosen = remember(os, bg, scheme.primary, scheme.primaryContainer, scheme.onPrimaryContainer, scheme.background) {
+        if (os != null || bg == scheme.primaryContainer) CapsuleTone(scheme.primaryContainer, scheme.onPrimaryContainer)
+        else selectionTone(bg.compositeOver(scheme.background), scheme.primaryContainer.compositeOver(scheme.background), scheme.primary)
+    }
+    val capsule = chosen.fill
+    val selectedInk = tones?.at((head + tail) / 2)?.ink ?: chosen.ink
     val idleInk = if (os != null) Color(systemHeaderForeground(os, surfacePalette)) else MaterialTheme.colorScheme.onSurfaceVariant
     val padding = with(density) { labelPadding.toDp() }
     fun choose(next: Int) {
@@ -338,6 +346,7 @@ private val TimeModeMinPadding = 6.dp
             val drop = themedPillPath(capsuleShape, capsuleRect, density, direction, strain = if (quiet) 0f else head - tail, roundness = roundness)
             drawPath(drop, tones?.at((head + tail) / 2)?.fill ?: capsule)
             if (capsule == bg && tones == null) drawPath(drop, selectedInk.copy(alpha = .6f), style = Stroke(1.dp.toPx()))
+            rim?.let { drawPath(outline, it.brush, style = Stroke(it.width.toPx() * 2f)) }
         }
     }) { measurables, constraints ->
         val inset = ModePillInset.roundToPx()

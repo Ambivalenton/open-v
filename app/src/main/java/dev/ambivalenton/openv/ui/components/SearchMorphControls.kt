@@ -50,6 +50,7 @@ import dev.ambivalenton.openv.data.model.reduceMotion
 import dev.ambivalenton.openv.localization.tr
 import dev.ambivalenton.openv.ui.theme.LocalAppSettings
 import dev.ambivalenton.openv.ui.theme.LocalAppVisuals
+import dev.ambivalenton.openv.ui.theme.appField
 import dev.ambivalenton.openv.ui.theme.corner
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -181,6 +182,7 @@ internal fun <T> morphCloseSpring(visibility: T? = null) = spring(dampingRatio =
             stateDescription = if (open) tr("Ausgeklappt") else tr("Eingeklappt")
         }
         .testTag("origin-morph")
+        .appField(shape)
         .drawWithContent {
             val o = shape.createOutline(size, layoutDirection, this)
             val reveal = progress.value.coerceIn(0f, 1f)

@@ -110,8 +110,8 @@ fun LanguageInk.border():BorderStroke?=when(language) {
     DesignLanguage.AURORA->BorderStroke(spec.border.dp,Brush.linearGradient(listOf(primary,secondary,tertiary)))
     // Build 142: a two-coloured tube of light, brightest where it bends towards the light.
     DesignLanguage.NEON->BorderStroke(1.4.dp,Brush.linearGradient(listOf(primary,lerp(primary,secondary,.5f),secondary,primary.copy(alpha=.85f))))
-    DesignLanguage.CHROME->BorderStroke(1.dp,Brush.verticalGradient(listOf(Color.White.copy(alpha=.95f),
-        lerp(onSurface,background,.55f),Color.White.copy(alpha=.7f))))
+    DesignLanguage.CHROME->BorderStroke(1.dp,Brush.verticalGradient(listOf(Color.White.copy(alpha=if(dark).55f else .95f),
+        lerp(onSurface,background,if(dark).7f else .55f),Color.White.copy(alpha=if(dark).30f else .7f))))
     DesignLanguage.OUTLINE->BorderStroke(1.dp,outline)
     DesignLanguage.BENTO->BorderStroke(1.dp,outlineVariant.copy(alpha=.6f))
     DesignLanguage.BRUTAL,DesignLanguage.INK,DesignLanguage.PIXEL->BorderStroke(spec.border.dp,onSurface)
@@ -133,7 +133,7 @@ fun Modifier.languageShadow(shape:Shape,ink:LanguageInk,lifted:Boolean=true):Mod
             .dropShadow(shape,Shadow(radius=12.dp,offset=DpOffset(5.dp,5.dp),color=Color.Black.copy(alpha=if(ink.dark).50f else .15f)))
             .dropShadow(shape,Shadow(radius=12.dp,offset=DpOffset((-5).dp,(-5).dp),color=Color.White.copy(alpha=if(ink.dark).055f else .92f)))
         LanguageShadow.CLAY->dropShadow(shape,Shadow(radius=18.dp,offset=DpOffset(0.dp,8.dp),
-            color=lerp(ink.primary,Color.Black,.25f).copy(alpha=if(ink.dark).40f else .22f)))
+            color=tintedShade(ink.primary,ink.dark).copy(alpha=if(ink.dark).55f else .22f)))
         LanguageShadow.HARD->hardShadow(shape,ink.hardInk,4f)
         LanguageShadow.STEPPED->hardShadow(shape,ink.hardInk,3f)
         // Build 142: the tube glows twice – close in its own colour, wide and faint in the second one.
@@ -188,8 +188,9 @@ fun Modifier.languageInnerMaterial(shape:Shape,ink:LanguageInk):Modifier {
                 }
                 DesignLanguage.ORNATE->drawOrnateFrame(shape,ink,w,h)
                 DesignLanguage.CHROME->if(!ink.quiet) clipPath(path) {
-                    drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha=.55f),.48f to Color.White.copy(alpha=.10f),
-                        .5f to Color.Transparent,1f to Color.Black.copy(alpha=.06f)))
+                    // On dark metal the light is a sheen, not a white veil: text on it keeps its contrast.
+                    drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha=if(ink.dark).12f else .55f),
+                        .48f to Color.White.copy(alpha=if(ink.dark).03f else .10f),.56f to Color.Transparent,1f to Color.Black.copy(alpha=if(ink.dark).14f else .06f)))
                 }
                 DesignLanguage.SWISS->clipPath(path) {drawRect(ink.primary,size=Size(min(5.dp.toPx(),w*.04f),h))}
                 DesignLanguage.EDITORIAL->{
@@ -315,7 +316,8 @@ internal fun LanguageInk.glassHeaderMaterial(): Color =
     lerp(surface, Color.White, if (dark) .04f else .5f).copy(alpha = if (dark) .45f else .55f)
 
 /** Ink of header text and icons: on the coloured block of Swiss designs it follows the block. */
-fun LanguageInk.headerContent(default:Color):Color=if(active && spec.header==LanguageHeader.BLOCK) contrastContentColor(primary) else default
+val LanguageInk.headerIsBlock:Boolean get()=active && spec.header==LanguageHeader.BLOCK
+fun LanguageInk.headerContent(default:Color):Color=if(headerIsBlock) contrastContentColor(primary) else default
 
 /** A woven ground: fine warp and weft threads every [step]. */
 internal fun DrawScope.drawWeave(thread:Color,step:Float) {

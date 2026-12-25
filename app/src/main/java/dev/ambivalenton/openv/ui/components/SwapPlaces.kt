@@ -159,7 +159,8 @@ private val ArrowSpring = spring<Float>(dampingRatio = .52f, stiffness = 420f)
         }
     }
     val scheme = MaterialTheme.colorScheme
-    val body = scheme.primary
+    val body = if (dev.ambivalenton.openv.ui.theme.contrastRatio(scheme.primary, scheme.secondaryContainer.compositeOver(scheme.background)) >= 3.0) scheme.primary
+        else scheme.onSecondaryContainer
     val dark = scheme.background.luminance() < .4f
     val shadowInk = lerp(Color.Black, scheme.primary, .18f)
     val label = tr("Start und Ziel tauschen")
@@ -185,10 +186,10 @@ private val ArrowSpring = spring<Float>(dampingRatio = .52f, stiffness = 420f)
             onDrawBehind {
                 @Suppress("UNUSED_EXPRESSION") liquidFrame // a new liquid frame redraws (only the drawing, no layout)
                 val readiness = ring.coerceIn(0f, 1f)
-                val idleContainer = scheme.surfaceVariant
+                val idleContainer = scheme.surfaceContainerHigh // the same material as the fields beside it
                 drawPath(liquid.path(center, size.minDimension / 2f), lerp(idleContainer, container, readiness))
                 translate(size.width * .11f, size.height * .11f) {
-                    val idleInk = scheme.onSurfaceVariant.copy(alpha = .46f).compositeOver(idleContainer)
+                    val idleInk = scheme.onSurfaceVariant.copy(alpha = .46f).compositeOver(idleContainer.compositeOver(scheme.background))
                     arrow.draw(this, flip.value, lerp(idleInk, body, readiness), shadowInk.copy(alpha = .42f + .58f * readiness), dark)
                 }
             }

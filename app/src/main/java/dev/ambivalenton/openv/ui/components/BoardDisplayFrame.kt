@@ -31,7 +31,15 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.ambivalenton.openv.data.model.LanguageShadow
+import dev.ambivalenton.openv.data.model.ThemeLanguage
 import dev.ambivalenton.openv.data.model.ThemeShape
+import dev.ambivalenton.openv.data.model.spec
+import dev.ambivalenton.openv.ui.theme.HardShadow
+import dev.ambivalenton.openv.ui.theme.appFrame
+import dev.ambivalenton.openv.ui.theme.frameShadow
+import dev.ambivalenton.openv.ui.theme.hardShadow
+import dev.ambivalenton.openv.ui.theme.languageInk
 import dev.ambivalenton.openv.ui.theme.LocalAppVisuals
 import dev.ambivalenton.openv.ui.theme.appCorner
 
@@ -95,11 +103,28 @@ internal val BOARD_BEZEL: Dp = 5.dp
     // Square and cut themes get a firmer, shorter shadow; round ones a soft, wider one.
     val hard = visuals.theme?.shapeStyle in setOf(ThemeShape.CUT, ThemeShape.BEVEL) || visuals.radiusScale < .3f
     Box(modifier.testTag("board-display-frame")
-        .shapeShadow(outer, if (hard) 4.dp else 7.dp)
+        .boardShadow(outer, if (hard) 4.dp else 7.dp)
         .bezel(outer, bezel)
         .padding(BOARD_BEZEL)
         .glassLip(inner, bezel, screen)
         .clip(inner), content = content)
+}
+
+/**
+ * The housing casts the shadow of its design: offset ink for poster and 8-bit designs, only a short contact shadow for
+ * designs that otherwise draw none, a soft one everywhere else.
+ */
+@Composable private fun Modifier.boardShadow(shape: Shape, soft: Dp): Modifier {
+    val frame = appFrame()
+    if (frame.shadow is HardShadow) return frameShadow(frame.shadow, shape)
+    if (frame.language != ThemeLanguage.STANDARD) return shapeShadow(shape, if (frame.language.flat) 1.5.dp else soft)
+    val ink = languageInk()
+    return when {
+        !ink.active -> shapeShadow(shape, soft)
+        ink.spec.shadow == LanguageShadow.HARD || ink.spec.shadow == LanguageShadow.STEPPED -> hardShadow(shape, ink.hardInk, 4f)
+        ink.spec.shadow == LanguageShadow.NONE -> shapeShadow(shape, 1.5.dp)
+        else -> shapeShadow(shape, soft)
+    }
 }
 
 /** The housing: body, light falling from above, a shade at the bottom and a fine rim. */

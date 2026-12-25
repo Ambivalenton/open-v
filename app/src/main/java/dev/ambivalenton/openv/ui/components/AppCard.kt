@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.dp
 import dev.ambivalenton.openv.ui.theme.*
 
@@ -28,7 +29,10 @@ private enum class CardKind {FILLED,ELEVATED,OUTLINED}
     // The 8-bit outline is only safe without a platform shadow, which a language card never uses.
     val outline=if(visuals.theme?.shapeStyle==dev.ambivalenton.openv.data.model.ThemeShape.PIXEL) visuals.surfaceShape(24.dp) else shape
     val fill=ink.fill(colors.containerColor)
-    return Triple(outline,colors.copy(containerColor=fill,disabledContainerColor=ink.fill(colors.disabledContainerColor)),
+    // The language changes the fill the ink was chosen for (tinted, translucent, plain ground): check it again.
+    val ground=MaterialTheme.colorScheme.background
+    val content=if(contrastRatio(colors.contentColor,fill.compositeOver(ground))>=4.5) colors.contentColor else MaterialTheme.colorScheme.onSurface
+    return Triple(outline,colors.copy(contentColor=content,containerColor=fill,disabledContainerColor=ink.fill(colors.disabledContainerColor)),
         ink.border() ?: border.takeIf {kind==CardKind.OUTLINED})
 }
 

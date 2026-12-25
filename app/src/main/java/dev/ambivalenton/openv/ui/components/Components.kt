@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.ambivalenton.openv.R
+import dev.ambivalenton.openv.ui.theme.fieldLineColor
 import dev.ambivalenton.openv.ui.tutorial.tutorialTarget
 import dev.ambivalenton.openv.data.model.*
 import dev.ambivalenton.openv.ui.errorText
@@ -201,7 +202,7 @@ fun ErrorPanel(message: String, onRetry: (() -> Unit)? = null) {
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(message, color = MaterialTheme.colorScheme.onErrorContainer)
-            onRetry?.let { TextButton(it) { Text(tr("Erneut versuchen")) } }
+            onRetry?.let { TextButton(it, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onErrorContainer)) { Text(tr("Erneut versuchen")) } }
         }
     }
 }
@@ -373,7 +374,8 @@ fun PlaceSearchField(
                         else MaterialTheme.colorScheme.outline,
                     unfocusedBorderColor =
                         if (expressive && outlinedAtRest) MaterialTheme.colorScheme.outline.copy(alpha = .55f)
-                        else if (expressive) androidx.compose.ui.graphics.Color.Transparent
+                        // The contour of the design; the text field itself leaves the gap for the floating label.
+                        else if (expressive) fieldLineColor()
                         else MaterialTheme.colorScheme.outline,
                 ),
             textStyle =
