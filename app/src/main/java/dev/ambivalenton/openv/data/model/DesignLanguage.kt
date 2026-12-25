@@ -46,15 +46,25 @@ enum class DesignLanguage(val titleKey:String) {
     STITCH("Naht & Stoff"),
     /** Build 135 · ornament: a gilded rim, an inner hairline frame with flourished corners, a faint rosette behind. */
     ORNATE("Ornament & Gold"),
+    /** Nacre: a film of interference colours that runs over the surface while it moves (LivingMaterials.kt). */
+    PEARL("Perlmutt"),
+    /** Kintsugi: poured ceramic glaze whose broken corners are mended with gold. */
+    GLAZE("Glasur & Gold"),
+    /** Sky: every surface a gradient of dusk or dawn with a glowing horizon at its foot. */
+    SKY("Himmelslicht"),
 }
 
-enum class LanguageShadow { NONE, SOFT, NEUMORPHIC, CLAY, HARD, STEPPED, GLOW, LAYERED }
+enum class LanguageShadow { NONE, SOFT, NEUMORPHIC, CLAY, HARD, STEPPED, GLOW, LAYERED,
+    /** The horizon's light falling out below the surface. */
+    DAWN }
 enum class LanguageBackdrop { PLAIN, TINT, GLOW, AURORA, HORIZON, CRESCENT, DOTS,
     /** Build 135: one large faint rosette (ornament). */
     MEDALLION,
     /** Build 135: circle, square and triangle in the design's colours (Bauhaus). */
-    SHAPES }
-enum class LanguageHeader { NONE, HAIRLINE, RULE, DOUBLE, BLOCK, GRADIENT, DASHED, GLASS }
+    SHAPES,
+    /** The page of the living materials: nacre light, kiln warmth or a whole sky (LivingMaterials.kt). */
+    LIVING }
+enum class LanguageHeader { NONE, HAIRLINE, RULE, DOUBLE, BLOCK, GRADIENT, DASHED, GLASS, LIVING }
 enum class LanguageFill { CONTAINER, BACKGROUND, GLASS, TINTED, SURFACE }
 
 /** Static description of one language; colours always come from the active scheme. */
@@ -96,6 +106,9 @@ val DesignLanguage.spec:LanguageSpec get()=when(this) {
     DesignLanguage.PAPER->LanguageSpec(LanguageShadow.LAYERED,0f,false,LanguageFill.CONTAINER,LanguageBackdrop.PLAIN,LanguageHeader.HAIRLINE,650,-.005f,.03f)
     DesignLanguage.STITCH->LanguageSpec(LanguageShadow.SOFT,0f,false,LanguageFill.TINTED,LanguageBackdrop.PLAIN,LanguageHeader.DASHED,650,0f,.03f,dashed=true)
     DesignLanguage.ORNATE->LanguageSpec(LanguageShadow.SOFT,1.5f,false,LanguageFill.CONTAINER,LanguageBackdrop.MEDALLION,LanguageHeader.DOUBLE,600,.03f,.08f)
+    DesignLanguage.PEARL->LanguageSpec(LanguageShadow.SOFT,1.2f,false,LanguageFill.CONTAINER,LanguageBackdrop.LIVING,LanguageHeader.LIVING,500,0f,.02f)
+    DesignLanguage.GLAZE->LanguageSpec(LanguageShadow.SOFT,1f,false,LanguageFill.CONTAINER,LanguageBackdrop.LIVING,LanguageHeader.LIVING,600,.005f,.03f)
+    DesignLanguage.SKY->LanguageSpec(LanguageShadow.DAWN,1f,false,LanguageFill.CONTAINER,LanguageBackdrop.LIVING,LanguageHeader.LIVING,600,-.01f,.02f)
 }
 
 /** Languages whose ride bars and time chips carry a solid ink contour (build 74 "graphic" borders). */
@@ -122,4 +135,7 @@ fun DesignLanguage.defaultDisplay(dark:Boolean):BoardDisplayTechnology?=when(thi
     DesignLanguage.PAPER->BoardDisplayTechnology.SEGMENT_LED
     DesignLanguage.STITCH->if(dark)BoardDisplayTechnology.E_INK else BoardDisplayTechnology.VFD
     DesignLanguage.ORNATE->if(dark)BoardDisplayTechnology.E_INK else BoardDisplayTechnology.NIXIE
+    DesignLanguage.PEARL->BoardDisplayTechnology.TFT_LCD
+    DesignLanguage.GLAZE->BoardDisplayTechnology.E_INK
+    DesignLanguage.SKY->BoardDisplayTechnology.MICRO_LED
 }

@@ -55,6 +55,11 @@ internal val wallpaperMotifs = listOf(
     // Build 155 · "Facettenglas".
     motif("gem-facets", "Edelsteinschliff", FACETS, MotifForm.FACET, 0xFF141A2E, 0xFFB39CFF, 0xFF6FE0D2, .70f, .36f, .58f, 1.30f),
     motif("quartz-light", "Quarzlicht", FACETS, MotifForm.FACET, 0xFFF4ECF2, 0xFFD196B8, 0xFF9FB8E8, .26f, .70f, -.46f, 1.12f),
+    // Living materials.
+    motif("mother-of-pearl", "Perlmuttschimmer", PEARL, MotifForm.RIBBON, 0xFFF3EEF2, 0xFFC79BC4, 0xFF86C6BC, .68f, .44f, .40f, 1.10f),
+    motif("raven-sheen", "Rabenglanz", PEARL, MotifForm.HAZE, 0xFF0F1420, 0xFF4E7FC4, 0xFF9468D0, .30f, .60f, -.52f, 1.12f),
+    motif("last-light", "Letztes Licht", SKY, MotifForm.TERRACES, 0xFF1E1638, 0xFFC25F7C, 0xFFF0A070, .66f, .74f, .22f, 1.16f),
+    motif("morning-haze", "Morgendunst", SKY, MotifForm.HAZE, 0xFFEFF0FA, 0xFFA9B4E4, 0xFFEFB9B4, .40f, .72f, -.30f),
     // Kräftig & grafisch
     motif("concrete-terrace", "Betonterrasse", ARCHITECTURE, MotifForm.TERRACES, 0xFFDBDBD8, 0xFF909EAF, 0xFFCAA585, .73f, .68f, .52f),
     motif("signal-coral", "Signalkoralle", NEO_BRUTAL, MotifForm.FACET, 0xFFF5C2B5, 0xFFD75265, 0xFFE5AD43, .82f, .59f, -.19f, 1.38f),
@@ -71,6 +76,8 @@ internal val wallpaperMotifs = listOf(
     motif("pastel-spectrum", "Pastellspektrum", RAINBOWS, MotifForm.RIBBON, 0xFFF7DCEB, 0xFFD765A3, 0xFF58B2D2, .20f, .54f, -.24f, 1.34f),
     motif("marshmallow", "Wolkenzucker", PLAY, MotifForm.FOLD, 0xFFFCE6DF, 0xFFD49BC7, 0xFFD0B6E9, .69f, .48f, .82f, .92f),
     // Natur & Handwerk
+    motif("kiln-blue", "Ofenblau", KINTSUGI, MotifForm.FOLD, 0xFF101E44, 0xFF4F78CC, 0xFFD9B667, .72f, .46f, .54f, 1.08f),
+    motif("celadon-bowl", "Seladonschale", KINTSUGI, MotifForm.LENS, 0xFFE3EDE3, 0xFF8FB8A2, 0xFFCDB777, .30f, .62f, -.36f),
     motif("salt-marsh", "Salzwiese", NATURE, MotifForm.FOLD, 0xFFDFE9D7, 0xFF8EA486, 0xFFB6C7AB, .24f, .77f, .20f),
     motif("dune-light", "Dünenlicht", NATURE, MotifForm.FAN, 0xFFF4DEC0, 0xFFC39A71, 0xFFCFBDA1, .79f, .81f, .30f),
     motif("rice-paper", "Reispapier", PAPER, MotifForm.FOLD, 0xFFF7F2DD, 0xFFBDB18D, 0xFFD3C5AC, .78f, .46f, -.74f, .86f),

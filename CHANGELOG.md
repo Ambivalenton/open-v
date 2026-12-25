@@ -7,6 +7,10 @@ Alle nennenswerten Änderungen an Öpen-V. Versionen folgen [Semantic Versioning
 - „Info & Hilfe“ ist neu gestaltet: App-Symbol, Version und die wichtigsten Zusagen stehen oben, darunter liegen Hilfe, Mitmachen und Rechtliches offen und mit Symbolen. Quellcode und Fehlermeldung sind direkt erreichbar.
 - „Herausgeber & Nutzung“ heißt jetzt „Impressum & Nutzung“ und zeigt Verantwortlichen, Kontakt und Quellcode sofort, ohne Aufklappen. Die englische Fassung enthält dieselben Abschnitte wie die deutsche.
 - Hilfe, Datenschutzerklärung, Lizenzhinweise und Glossar sind sprachlich überarbeitet. Die Hilfe nennt wieder die heutigen Wege durch die Einstellungen.
+- Drei neue Design-Gruppen mit 18 Designs. Ihr Licht hängt davon ab, wo eine Fläche auf dem Bildschirm steht: Beim Scrollen und Wischen wandern Farben, Goldglanz und Sonne mit. In Ruhe steht alles still, ohne Dauer-Animation. Der Ruhemodus und hoher Textkontrast lassen die Effekte weg.
+  - „Perlmutt & Schiller“: Perlmutt, Opal und Seifenhaut mit zart schillernden Flächen (Austernperle, Rabenfeder, Seifenblase, Schwarzer Opal, Milchopal, Rosenkäfer).
+  - „Kintsugi & Keramik“: gegossene Glasuren, deren gesprungene Ecken mit Gold geflickt sind (Goldriss, Kobaltbrand, Seladon, Tenmoku, Kirschblütenglasur, Raku).
+  - „Himmel & Horizont“: Jede Fläche ist ein Stück Himmel mit glühendem Horizont (Alpenglühen, Erstes Licht, Erdaufgang, Sommerhimmel, Mitternachtssonne, Gewitterfront).
 - Feinschliff für alle App-Designs. Namen, Charakter und die gespeicherte Auswahl bleiben gleich.
   - Schatten laufen weich aus, statt in Stufen abzubrechen. In dunklen Designs sind sie dunkel und leuchten nicht mehr farbig um die Karten.
   - Startort, Ziel, Zeitwahl und „Abfahrt | Ankunft“ tragen die Kontur ihres Designs: Tinte, feine Linie, Neonrand oder Goldrand.

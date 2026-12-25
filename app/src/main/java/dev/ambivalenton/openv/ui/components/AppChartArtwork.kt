@@ -194,6 +194,22 @@ private fun DrawScope.drawLanguageChartBar(language:DesignLanguage,path:Path,ink
             DesignLanguage.PAPER->{drawRect(c)
                 if(!quiet){val fold=min(8.dp.toPx(),min(w,h)*.22f)
                     drawPath(Path().apply {moveTo(w-fold,h);lineTo(w-fold,h-fold);lineTo(w,h-fold);close()},lerp(c,Color.Black,.18f))}}
+            DesignLanguage.PEARL->{drawRect(c)
+                // The film again, mixed into the line's own colour.
+                if(!quiet) {drawRect(Brush.linearGradient(pearlRim(LivingTones(language,dark,c,line,art.scheme.secondary)).map {it.copy(alpha=if(dark).30f else .32f)},Offset.Zero,Offset(w,min(h,w*3f)),TileMode.Mirror))
+                    drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha=if(dark).14f else .5f),Color.Transparent),endY=min(h*.4f,26.dp.toPx())))}}
+            DesignLanguage.GLAZE->{drawRect(c)
+                if(!quiet) {drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha=if(dark).16f else .45f),Color.Transparent),endY=min(h*.4f,22.dp.toPx())))
+                    drawRect(Brush.verticalGradient(listOf(Color.Transparent,Color.Black.copy(alpha=if(dark).22f else .09f)),startY=h-min(h*.4f,26.dp.toPx())))}
+                val tones=LivingTones(language,dark,c,art.scheme.primary,art.scheme.secondary);val u=1.dp.toPx()
+                // One gold crack at the side, halfway down: times stand at both ends, the line's name in the middle.
+                if(!quiet && h>=30*u) {val reach=min(26*u,h*.32f);val m=h/2
+                    drawPath(Path().apply {moveTo(w,m-reach);lineTo(w*.90f,m-reach*.42f);lineTo(w*.94f,m-reach*.1f);lineTo(w*.87f,m+reach*.35f);lineTo(w,m+reach)},
+                        goldGlint(seamGold(tones),.5f,Offset(w,m-reach),Offset(w,m+reach)),style=Stroke(1.5f*u,join=StrokeJoin.Round))}}
+            // The ride's own colour as a sky: deep at the departure, bright at the arrival.
+            DesignLanguage.SKY->{if(quiet) drawRect(c) else {
+                drawRect(Brush.verticalGradient(listOf(lerp(c,bg,if(dark).28f else .30f),c,lerp(c,art.scheme.primary,.30f))))
+                val u=1.dp.toPx();drawRect(lerp(art.scheme.primary,Color.White,if(dark).4f else .1f).copy(alpha=.9f),Offset(0f,h-min(1.6f*u,h/6f)),Size(w,min(1.6f*u,h/6f)))}}
             // Build 135: a gilded band along the top of the bar and a fine gold line at its foot.
             DesignLanguage.ORNATE->{drawRect(c)
                 val metal=dev.ambivalenton.openv.ui.theme.ornateMetal(art.scheme.primary,art.scheme.secondary)
@@ -211,6 +227,8 @@ private fun DrawScope.drawLanguageChartBar(language:DesignLanguage,path:Path,ink
             DesignLanguage.TERMINAL->drawPath(path,line,style=Stroke(2.dp.toPx(),pathEffect=PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(),3.dp.toPx()))))
             DesignLanguage.BENTO->stroke(lerp(c,Color.White,.35f).copy(alpha=.7f),1.dp.toPx())
             DesignLanguage.CHROME->stroke(Brush.verticalGradient(listOf(Color.White,lerp(onSurface,bg,.5f),Color.White)),1.dp.toPx())
+            DesignLanguage.PEARL->stroke(Brush.linearGradient(pearlRim(LivingTones(language,dark,c,line,art.scheme.secondary)),Offset.Zero,Offset(w,min(h,w*3f)),TileMode.Mirror),1.1.dp.toPx())
+            DesignLanguage.GLAZE->stroke(Color.White.copy(alpha=if(dark).20f else .7f),.8.dp.toPx())
             DesignLanguage.ORNATE->stroke(dev.ambivalenton.openv.ui.theme.ornateGilt(dev.ambivalenton.openv.ui.theme.ornateMetal(art.scheme.primary,art.scheme.secondary)),1.2.dp.toPx())
             else->Unit
         }

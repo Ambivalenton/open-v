@@ -28,7 +28,8 @@ class Build81DesignTest {
         // Build 140: six more in "Mattglas"; build 141: six in "Lichtspuren"; build 142: six in "Neon".
         // Build 153: ten in "Nachtadel".
         // Build 155: seven in "Facettenglas".
-        assertEquals(163,redesigned.size)
+        // Living materials: 18 in "Perlmutt & Schiller", "Kintsugi & Keramik" and "Himmel & Horizont".
+        assertEquals(181,redesigned.size)
         val fontIds=appFonts.map {it.id}.toSet()
         redesigned.forEach {t->
             assertNotEquals(t.name,DesignLanguage.MATERIAL,t.language)
@@ -51,7 +52,8 @@ class Build81DesignTest {
         val groups=groupedAppThemes().filter {(g,_)->g !in catalog && g !in designLanguageThemeGroups}
         groups.forEach {(g,themes)->
             // Build 135: "Glas & Licht" is glass throughout and "Prunk & Ornament" ornate throughout, on purpose (as is "Facettenglas", Build 155).
-            if(g !in setOf(AppThemeGroup.GLASS,AppThemeGroup.FROST,AppThemeGroup.TRAILS,AppThemeGroup.NEON,AppThemeGroup.ORNATE,AppThemeGroup.FACETS)) assertTrue("${g.name} mixes languages",themes.map {it.language}.distinct().size>=2)
+            if(g !in setOf(AppThemeGroup.GLASS,AppThemeGroup.FROST,AppThemeGroup.TRAILS,AppThemeGroup.NEON,AppThemeGroup.ORNATE,AppThemeGroup.FACETS,
+                    AppThemeGroup.PEARL,AppThemeGroup.KINTSUGI,AppThemeGroup.SKY)) assertTrue("${g.name} mixes languages",themes.map {it.language}.distinct().size>=2)
             assertTrue("${g.name} light and dark",themes.any {it.dark} && themes.any {!it.dark} || g in setOf(AppThemeGroup.BOLD,AppThemeGroup.SOFT))
         }
         // Every language is spoken; "Naht & Stoff" (build 110) by the textile collection.

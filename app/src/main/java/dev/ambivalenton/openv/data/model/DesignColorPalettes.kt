@@ -151,6 +151,19 @@ fun appColorFamily(theme:AppTheme):DesignColorFamily=when(theme) {
     AppTheme.FACET_SAPPHIRE->DesignColorFamily.ICE
     AppTheme.FACET_OBSIDIAN->DesignColorFamily.ORBIT
     AppTheme.FACET_CITRINE->DesignColorFamily.AMBER
+    // Living materials: "Perlmutt & Schiller", "Kintsugi & Keramik", "Himmel & Horizont".
+    AppTheme.PEARL_OYSTER,AppTheme.PEARL_BUBBLE->DesignColorFamily.CANDY
+    AppTheme.PEARL_OPAL->DesignColorFamily.EARTH
+    AppTheme.PEARL_RAVEN,AppTheme.PEARL_BLACKOPAL->DesignColorFamily.ORBIT
+    AppTheme.PEARL_SCARAB->DesignColorFamily.CITRUS
+    AppTheme.GLAZE_PORCELAIN,AppTheme.GLAZE_COBALT->DesignColorFamily.ICE
+    AppTheme.GLAZE_CELADON->DesignColorFamily.MEADOW
+    AppTheme.GLAZE_SAKURA->DesignColorFamily.CANDY
+    AppTheme.GLAZE_TENMOKU,AppTheme.GLAZE_RAKU->DesignColorFamily.COPPER
+    AppTheme.SKY_ALPENGLOW,AppTheme.SKY_STORM->DesignColorFamily.ORBIT
+    AppTheme.SKY_EARTHRISE,AppTheme.SKY_SUMMER->DesignColorFamily.ICE
+    AppTheme.SKY_MIDNIGHTSUN->DesignColorFamily.AMBER
+    AppTheme.SKY_DAWN->DesignColorFamily.CANDY
 }
 
 fun boardColorFamily(design:BoardDesign,app:AppTheme?):DesignColorFamily=when(design) {

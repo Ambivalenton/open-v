@@ -81,7 +81,8 @@ fun appThemeScheme(theme: AppTheme,colors:AppThemeColors=theme.defaultColors(),d
         tertiary=third,onTertiary=contrastContentColor(third),tertiaryContainer=container(third),onTertiaryContainer=contrastContentColor(container(third)),
         background=bg,onBackground=foreground,surface=bg,onSurface=foreground,surfaceVariant=surface,onSurfaceVariant=foreground,
         surfaceContainerLowest=bg,surfaceContainerLow=surface.copy(alpha=theme.glassOpacity),surfaceContainer=surface.copy(alpha=theme.glassOpacity),
-        surfaceContainerHigh=container(secondary).copy(alpha=(theme.glassOpacity+.02f).coerceAtMost(1f)),
+        // Fields of a glaze take the glaze's hue: its second colour is the gold of the cracks.
+        surfaceContainerHigh=(if(theme.language==DesignLanguage.GLAZE) lerp(surface,primary,.08f) else container(secondary)).copy(alpha=(theme.glassOpacity+.02f).coerceAtMost(1f)),
         surfaceContainerHighest=container(primary).copy(alpha=(theme.glassOpacity+.04f).coerceAtMost(1f)),surfaceDim=bg,surfaceBright=surface,
         outline=if(theme in setOf(AppTheme.INDUSTRIAL,AppTheme.COMIC_POP,AppTheme.BRUTALIST)||theme.language.spec.inkBorder&&theme.language!=DesignLanguage.MATERIAL) foreground else lerp(foreground,bg,.35f),
         outlineVariant=if(theme in setOf(AppTheme.INDUSTRIAL,AppTheme.COMIC_POP,AppTheme.BRUTALIST)||theme.language.spec.inkBorder&&theme.language!=DesignLanguage.MATERIAL) foreground else lerp(foreground,bg,.65f),surfaceTint=Color.Transparent,
@@ -157,7 +158,7 @@ fun appTypography(visuals: AppVisuals): Typography {
         val previousArt = previousMotif?.takeIf { canSpread }?.let { createWallpaperMotifArtwork(it, size, foreground) }
         val followsPager = capture && !quiet && !highContrast && (currentArt!=null || previousArt!=null ||
             now is WallpaperLook.Picture || before is WallpaperLook.Picture ||
-            languageBackdrop && theme.glassField.drifts)
+            languageBackdrop && theme.glassField.drifts || now==null && theme?.language?.living==true)
         fun DrawScope.paintLook(look: WallpaperLook?, art: WallpaperMotifArtwork?, shift: Float, motifOffset: Float) {
             if (look != null) {
                 drawWallpaperLook(look, bg, shift, art, motifOffset)

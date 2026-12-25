@@ -38,7 +38,7 @@ import dev.ambivalenton.openv.data.model.*
         DesignLanguage.EDITORIAL->BorderStroke(.8.dp,scheme.onSurface.copy(alpha=.38f))
         DesignLanguage.TERMINAL,DesignLanguage.NEON->BorderStroke(1.dp,scheme.primary.copy(alpha=.55f))
         DesignLanguage.ORNATE->BorderStroke(1.dp,ornateGilt(ornateMetal(scheme.primary,scheme.secondary)))
-        DesignLanguage.OUTLINE,DesignLanguage.GLASS,DesignLanguage.CHROME->ink.border()
+        DesignLanguage.OUTLINE,DesignLanguage.GLASS,DesignLanguage.CHROME,DesignLanguage.PEARL,DesignLanguage.GLAZE,DesignLanguage.SKY->ink.border()
         else->null
     }
 }

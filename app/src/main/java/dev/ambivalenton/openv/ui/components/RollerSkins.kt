@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -22,6 +23,16 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import dev.ambivalenton.openv.data.model.DesignLanguage
+import dev.ambivalenton.openv.ui.theme.LivingTones
+import dev.ambivalenton.openv.ui.theme.drawHorizon
+import dev.ambivalenton.openv.ui.theme.glazeBody
+import dev.ambivalenton.openv.ui.theme.goldGlint
+import dev.ambivalenton.openv.ui.theme.livingRim
+import dev.ambivalenton.openv.ui.theme.pearlFilm
+import dev.ambivalenton.openv.ui.theme.pearlRim
+import dev.ambivalenton.openv.ui.theme.seamGold
+import dev.ambivalenton.openv.ui.theme.skyLight
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -170,6 +181,43 @@ internal fun DrawScope.drawLensBody(skin: RollerSkin, lens: Rect, o: Outline, c:
                         c.edge.copy(alpha = .75f), style = Stroke(1.2.dp.toPx(),
                             pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))))
                 }
+            }
+        }
+        // Nacre: the film's colours turn with the drum, under one soft light.
+        RollerSkin.PEARL -> {
+            val tones = LivingTones(DesignLanguage.PEARL, c.dark, c.lens, c.accent, c.edge)
+            drop(Color.Black.copy(alpha = if (c.dark) .16f else .06f), 3, 1.2.dp)
+            body {
+                val film = pearlFilm(tones); val at = lens.width * .22f * (position - floor(position / 4f) * 4f)
+                drawOutline(o, c.lens)
+                drawOutline(o, Brush.linearGradient(film + film.first(), Offset(-at, 0f), Offset(lens.width * .88f - at, lens.height * .8f), TileMode.Repeated))
+                drawOutline(o, Brush.verticalGradient(0f to Color.White.copy(alpha = if (c.dark) .12f else .6f), .6f to Color.Transparent, startY = 0f, endY = lens.height))
+                drawOutline(o, Brush.linearGradient(pearlRim(tones), Offset.Zero, Offset(lens.width, lens.height)), style = Stroke((1.3f + .5f * pop).dp.toPx()))
+            }
+        }
+        // Glaze: a small tile, pooled at the foot, its edge drawn in gold; the gold glints as the drum turns.
+        RollerSkin.GLAZE -> {
+            val tones = LivingTones(DesignLanguage.GLAZE, c.dark, c.lens, c.accent, c.edge)
+            drop(Color.Black.copy(alpha = if (c.dark) .2f else .08f), 3, 1.2.dp)
+            body {
+                val glaze = glazeBody(tones)
+                drawOutline(o, Brush.verticalGradient(0f to glaze[0], .5f to c.lens, 1f to glaze[2], startY = 0f, endY = lens.height))
+                val turn = abs((position / 6f - floor(position / 6f)) * 2f - 1f)
+                drawOutline(o, goldGlint(seamGold(tones), turn, Offset.Zero, Offset(lens.width, lens.height)), style = Stroke(1.4.dp.toPx()))
+            }
+        }
+        // Sky: a small window; the sun runs along its horizon while the drum turns.
+        RollerSkin.SKY -> {
+            val tones = LivingTones(DesignLanguage.SKY, c.dark, c.lens, c.accent, c.edge); val sky = skyLight(tones)
+            drop(c.accent.copy(alpha = if (c.dark) .10f else .08f), 3, 1.6.dp)
+            body {
+                clipPath(o.path(Offset.Zero)) {
+                    drawRect(Brush.verticalGradient(sky.stops, 0f, lens.height), size = lens.size)
+                    val sun = lens.width * (.5f + .3f * sin(position * .8f)); val r = lens.width * .5f
+                    drawCircle(Brush.radialGradient(listOf(sky.glow.copy(alpha = .42f + .2f * pop), Color.Transparent), Offset(sun, lens.height * 1.25f), r), r, Offset(sun, lens.height * 1.25f))
+                    drawHorizon(sky, sun, lens.height, lens.width, 1.dp.toPx(), c.dark)
+                }
+                drawOutline(o, livingRim(tones), style = Stroke(1.dp.toPx()))
             }
         }
         // 8-bit: stepped pixel corners, a solid outline and a stepped shadow one pixel step down and right.

@@ -36,9 +36,13 @@ private enum class CardKind {FILLED,ELEVATED,OUTLINED}
         ink.border() ?: border.takeIf {kind==CardKind.OUTLINED})
 }
 
-@Composable private fun LanguageCardBody(shape:Shape,content:@Composable ColumnScope.()->Unit) {
+@Composable private fun LanguageCardBody(shape:Shape,colors:CardColors,content:@Composable ColumnScope.()->Unit) {
     val ink=languageInk()
-    if(!ink.active) Column(content=content) else Column(Modifier.languageInnerMaterial(shape,ink),content=content)
+    // The living materials replace the fill; a card in a colour of its own (warnings, selections) keeps that colour.
+    val scheme=MaterialTheme.colorScheme
+    val covered=ink.language.living && colors.containerColor !in setOf(scheme.surface,scheme.surfaceVariant,scheme.surfaceBright,
+        scheme.surfaceContainerLowest,scheme.surfaceContainerLow,scheme.surfaceContainer,scheme.surfaceContainerHigh,scheme.surfaceContainerHighest)
+    if(!ink.active || covered) Column(content=content) else Column(Modifier.languageInnerMaterial(shape,ink),content=content)
 }
 
 @Composable private fun AppCardImpl(kind:CardKind,onClick:(()->Unit)?,modifier:Modifier,enabled:Boolean,shape:Shape,colors:CardColors,
@@ -62,8 +66,8 @@ private enum class CardKind {FILLED,ELEVATED,OUTLINED}
     val frosted=frost!=null && ink.active && c.containerColor.alpha<.995f &&
         (if(above) theme?.frostedChrome==true else theme?.frostedCards==true && !ink.quiet)
     val m=(if(ink.active) modifier.languageShadow(s,ink) else modifier).let {if(frosted) it.frostedGlass(frost,s,above,theme) else it}
-    if(onClick==null) Card(m,s,c,e,b) {LanguageCardBody(s,content)}
-    else Card(onClick,m,enabled,s,c,e,b,interactionSource) {LanguageCardBody(s,content)}
+    if(onClick==null) Card(m,s,c,e,b) {LanguageCardBody(s,c,content)}
+    else Card(onClick,m,enabled,s,c,e,b,interactionSource) {LanguageCardBody(s,c,content)}
 }
 
 @Composable fun AppCard(modifier:Modifier=Modifier,shape:Shape=CardDefaults.shape,colors:CardColors=CardDefaults.cardColors(),

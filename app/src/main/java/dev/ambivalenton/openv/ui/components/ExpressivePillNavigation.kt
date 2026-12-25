@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package dev.ambivalenton.openv.ui.components
 
+import dev.ambivalenton.openv.ui.theme.livingTones
 import dev.ambivalenton.openv.data.model.appColorFamily
 import dev.ambivalenton.openv.rendering.isOperatingSystem
 
@@ -252,6 +253,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
         ?.takeIf {dev.ambivalenton.openv.ui.theme.LocalFrostAbove.current && visuals.theme?.frostedChrome==true}
     val pane=dev.ambivalenton.openv.ui.theme.LocalFloatingSurface.current ?: 1f
     val liquid=lang.language==DesignLanguage.GLASS && !lang.quiet
+    val livingBar=remember(lang) {LivingBar(lang)}
     val barFrost=androidx.compose.ui.graphics.rememberGraphicsLayer()
     val dropFrost=androidx.compose.ui.graphics.rememberGraphicsLayer()
     var barOrigin by remember {mutableStateOf(Offset.Unspecified)}
@@ -300,6 +302,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
                     LanguageShadow.NEUMORPHIC->{softShadow(Color.Black,if(lang.dark)3f else 1.5f,5.dp.toPx(),5.dp.toPx())
                         softShadow(Color.White,if(lang.dark).6f else 6f,(-4).dp.toPx(),(-4).dp.toPx())}
                     LanguageShadow.HARD,LanguageShadow.STEPPED->{val o=4.dp.toPx();withTransform({translate(o,o)}) {drawPath(outline,lang.hardInk)}}
+                    LanguageShadow.DAWN->{softShadow(Color.Black,1f);softShadow(scheme.primary,if(lang.dark)1f else .35f,dy=8.dp.toPx())}
                     LanguageShadow.LAYERED->{
                         val bx=5.dp.toPx();val by=6.dp.toPx();val mx=2.5.dp.toPx();val my=3.dp.toPx()
                         withTransform({translate(bx,by)}) {drawPath(outline,androidx.compose.ui.graphics.lerp(scheme.background,scheme.secondary,.22f))}
@@ -324,6 +327,7 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
                         Offset(inset+slot*flashTab,inset),Size(slot,size.height-2*inset),CornerRadius((size.height-2*inset)/2))
                     if(lang.active && !lang.quiet) inset(0f,-swell,0f,-swell) {when(lang.language) {
                         DesignLanguage.GLASS->drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha=if(lang.dark).10f else .40f),Color.Transparent)))
+                        DesignLanguage.PEARL,DesignLanguage.GLAZE,DesignLanguage.SKY->livingBar.run {draw(size)}
                         DesignLanguage.CHROME->drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha=if(lang.dark).14f else .6f),.5f to Color.White.copy(alpha=if(lang.dark).03f else .08f),.58f to Color.Transparent,1f to Color.Black.copy(alpha=.05f)))
                         else->Unit
                     }}
@@ -436,6 +440,18 @@ internal val PillNavigationTop=PillNavigationPadding+PillNavigationInset
             }
             }
         }
+    }
+}
+
+/** The bar's living material: it stays in place, so it is worked out once per size. */
+private class LivingBar(private val ink:dev.ambivalenton.openv.ui.theme.LanguageInk) {
+    private var surface:dev.ambivalenton.openv.ui.theme.LivingSurface?=null
+    private var of=Size.Unspecified
+    fun androidx.compose.ui.graphics.drawscope.DrawScope.draw(box:Size) {
+        if(surface==null || abs(of.width-box.width)>.5f || abs(of.height-box.height)>.5f) {
+            of=box;surface=dev.ambivalenton.openv.ui.theme.LivingSurface(ink.livingTones(),box,density,cut=1f)
+        }
+        surface?.run {draw(Offset(0f,box.height*10f),Size(box.width,box.height*12f))}
     }
 }
 

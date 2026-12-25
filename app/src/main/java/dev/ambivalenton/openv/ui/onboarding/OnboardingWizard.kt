@@ -576,6 +576,7 @@ private val onboardingMoods: List<AppTheme> = listOf(AppTheme.SEA_GLASS,AppTheme
 private val onboardingGroupFaces: Map<AppThemeGroup,AppTheme> = mapOf(
     AppThemeGroup.CLEAN to AppTheme.LINEA_LIGHT,AppThemeGroup.FROST to AppTheme.SATIN_NIGHT,
     AppThemeGroup.TRAILS to AppTheme.TRAIL_NIGHT,AppThemeGroup.FACETS to AppTheme.FACET_SAPPHIRE,
+    AppThemeGroup.PEARL to AppTheme.PEARL_OYSTER,AppThemeGroup.KINTSUGI to AppTheme.GLAZE_COBALT,AppThemeGroup.SKY to AppTheme.SKY_ALPENGLOW,
     AppThemeGroup.NEON to AppTheme.TUBE_RAIN,AppThemeGroup.ORNATE to AppTheme.ORNATE_MARBLE,
     AppThemeGroup.NOCTURNE to AppTheme.NOCTURNE_ROSE,AppThemeGroup.FESTIVALS to AppTheme.FESTIVAL_LUNAR,
 )
